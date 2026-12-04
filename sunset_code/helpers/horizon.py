@@ -12,6 +12,8 @@ SAME_VIEW = 0.6      # scenery fingerprints this alike (0-1) are the same camera
 STILL = 0.9          # an edge is scenery if it is in this share of the photos
 MIN_PHOTOS = 3       # fewer photos of the view than this: no horizon (use hsv_score.json "sky")
 MAX_PHOTOS = 20      # the most recent photos of the view that are used
+BELOW = 12           # rows (of 270) checked under an edge: land keeps having edges below the horizon,
+DENSE = 0.22         # a cable, a mast top or a cloud band doesn't (this share of those rows must be edges)
 W, H = 480, 270      # photos are shrunk to this size first
 
 
@@ -76,16 +78,21 @@ def find_horizon(photo_file):
     if len(same_view) < MIN_PHOTOS:
         return None
 
-    # Scenery: edges in nearly every photo. For each column, the highest scenery edge (below the top 10%,
-    # where cameras print their name and the time); the horizon is one flat row at the 45th percentile of
-    # those, so a tree or a flagpole poking up doesn't lift it.
+    # Scenery: edges in nearly every photo. For each column, the highest scenery edge that has more scenery
+    # under it (skipping the top 10%, where cameras print their name and the time); the horizon is one flat
+    # row at the 45th percentile of those, so a tree or a flagpole poking up doesn't lift it.
     scenery = np.mean(same_view, axis=0) >= STILL
     tops = []
     for x in range(0, W, 4):
-        rows = np.flatnonzero(scenery[int(H * 0.1):, x])
-        tops.append(rows[0] + int(H * 0.1) if len(rows) else H)
+        column = scenery[:, x]
+        top = H
+        for y in np.flatnonzero(column[int(H * 0.1):]) + int(H * 0.1):
+            if column[y:y + BELOW].mean() >= DENSE:
+                top = y
+                break
+        tops.append(top)
     horizon = np.percentile(tops, 45) / H
 
-    if horizon >= 0.9:
+    if horizon >= 0.8:
         return None  # no scenery found
     return float(horizon)

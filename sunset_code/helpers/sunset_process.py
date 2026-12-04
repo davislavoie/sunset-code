@@ -35,11 +35,13 @@ def rank_sunset(frame, camera=None):
         return None
 
     # Where the sky ends: found from recent photos of the same view (horizon.py), else hsv_score.json "sky".
+    # hsv_score.json "horizon_range": where a camera's horizon can be, so a chairlift cable can't count as it.
     horizon = find_horizon(frame)
     if horizon is None:
         horizon_y = sky_height(img, camera)
     else:
-        horizon_y = int(img.shape[0] * horizon)
+        low, high = CONFIG.get("horizon_range", {}).get(camera, [0, 1])
+        horizon_y = int(img.shape[0] * min(max(horizon, low), high))
     sky_image = img[:horizon_y, :]
 
     hsv = cv2.cvtColor(sky_image, cv2.COLOR_BGR2HSV)
