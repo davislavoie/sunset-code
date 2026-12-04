@@ -10,6 +10,7 @@ import DayDetail, { captureName } from "../DayDetail.jsx";
 import { ForecastCard } from "../Forecast.jsx";
 import { CALL_TONE, horizonOf } from "../forecast.js";
 import Img, { SIZES, sizeForLabel } from "../Img.jsx";
+import MinuteChart from "../MinuteChart.jsx";
 import Reveal from "../Reveal.jsx";
 import SunsetHero from "../SunsetHero.jsx";
 import Thumbs, { exclusionFor, FlagPill, GlassPill } from "../Thumbs.jsx";
@@ -183,6 +184,7 @@ function DayView({ date, goTo, allData, camera, admin, best }) {
           <div ref={heroRef} className="detail-scroll-target">
             <SunsetHero shots={dayImages} index={shown} onSelect={setSelected} best={best} camera={camera} date={date} />
           </div>
+          <MinuteChart camera={camera} date={date} dayImages={dayImages} event={event} />
           <ForecastCard date={date} dayImages={dayImages} allData={allData} event={event} />
           <div className="detail day-captures">
             <div className="detail-title">

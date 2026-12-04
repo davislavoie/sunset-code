@@ -16,7 +16,8 @@ const isSpecial = (img) => /ranked|histogram/i.test(img.Label);
 export function captureName(label, event = "sunset") {
   const name = label?.split("/").pop() ?? "";
   const m = /^\d+_(\d+)(m|h)_(pre|post)/.exec(name);
-  if (m) return `${m[1]} ${m[2] === "h" ? "hr" : "min"} ${m[3] === "pre" ? "before" : "after"} ${event}`;
+  // 13_12m_post_best: the night's best minute frame (sunset_code/helpers/minute_frames.py)
+  if (m) return `${name.includes("_best") ? "Best frame · " : ""}${m[1]} ${m[2] === "h" ? "hr" : "min"} ${m[3] === "pre" ? "before" : "after"} ${event}`;
   const at = /^\d+_(sunset|sunrise)/.exec(name);
   if (at) return `At ${at[1]}`;
   if (/ranked/i.test(name)) return "Ranked image";

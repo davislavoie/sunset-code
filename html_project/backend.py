@@ -1,6 +1,6 @@
 from flask import Flask, jsonify, request, send_file, send_from_directory, Response
 from influxdb import InfluxDBClient
-from datetime import datetime
+from datetime import datetime, timedelta
 from urllib.parse import quote, unquote, urlsplit
 from pathlib import Path
 import os
@@ -724,6 +724,16 @@ def get_scoring_config():
         return Response(SCORE_CONFIG.read_text(), mimetype="application/json")
     except OSError as e:
         return jsonify({"error": str(e)}), 404
+
+
+@app.route("/api/minutes")
+def get_minutes():
+    """One local day's minute-by-minute scores around sunset/sunrise (sunset_code/helpers/minute_frames.py)."""
+    day = local_tz.localize(datetime.strptime(request.args.get("date", ""), "%Y-%m-%d"))
+    start, end = (d.astimezone(pytz.utc).strftime("%Y-%m-%dT%H:%M:%SZ") for d in (day, day + timedelta(days=1)))
+    rows = client.query("SELECT * FROM sunset_minutes WHERE camera = $camera AND time >= $start AND time < $end",
+                        bind_params={"camera": request.args.get("camera", ""), "start": start, "end": end}).get_points()
+    return jsonify(list(rows))
 
 
 @app.route("/api/hist")
