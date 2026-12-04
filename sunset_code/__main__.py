@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from sunset_code.helpers.helpers import sunset_time, influxdb_push
 from sunset_code.helpers.get_photo import get_photo
 from sunset_code.helpers.sunset_process import rank_sunset
+from sunset_code.helpers.minute_frames import in_window, minute_times, minute_capture, minute_push, check_best, save_best_frame
 # generate_ranked_image is no longer called: see the note at the end of main().
 from datetime import datetime
 import os
@@ -14,6 +15,11 @@ import traceback
 
 def main(youtube_url, lat, lon, altitude, timezone_str, camera_tag, mode='sunset'):
     intervals = sunset_time(lat=lat, lon=lon, altitude=altitude, timezone_str=timezone_str, mode=mode)
+
+    # Minute frames around sunset/sunrise (minute_frames.py): added to the same schedule.
+    target_epoch = intervals.get("07_sunset") or intervals.get("07_sunrise")
+    intervals.update(minute_times(intervals, target_epoch))
+    best = {"score": -1}
 
     for photo_interval, epoch_time in sorted(intervals.items(), key=lambda x: x[1]):
         now = time.time()
@@ -25,7 +31,12 @@ def main(youtube_url, lat, lon, altitude, timezone_str, camera_tag, mode='sunset
         sleep_time = epoch_time - now
         print(f"[{photo_interval}] Sleeping for {int(sleep_time)}s until capture...")
         time.sleep(sleep_time)
-        
+
+        minutes = round((epoch_time - target_epoch) / 60)
+        if photo_interval.startswith("m"):
+            minute_capture(photo_interval, epoch_time, minutes, youtube_url, camera_tag, best)
+            continue
+
         try:
             frame, photo_filename = get_photo(photo_interval, youtube_url, camera_tag)
 
@@ -35,11 +46,18 @@ def main(youtube_url, lat, lon, altitude, timezone_str, camera_tag, mode='sunset
 
             print(f"[{photo_interval}] Score: {score} | Pushed to InfluxDB")
 
+            # Normal captures in the minute window go on the minute timeline too, and can be the night's best.
+            if in_window(minutes):
+                minute_push(camera_tag, epoch_time, minutes, score, fields)
+                check_best(best, photo_interval, epoch_time, minutes, score, fields, hist, photo_filename)
+
         except Exception as e:
             print(f"[{photo_interval}] ERROR: {e}")
             #Error feedback - removed Frame print to avoid massive array output
             print(f"Photo Filename: {photo_filename}")
             traceback.print_exc()
+
+    save_best_frame(best, camera_tag)
 
     # Ranked image + histogram PNGs (11_ranked / 12_histogram) are turned off (2026-10-13). The dashboard
     # works out each day's best shot from the captures' scores, draws the colour overlay in the browser and
