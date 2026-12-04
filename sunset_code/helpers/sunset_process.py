@@ -5,6 +5,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from sunset_code.helpers.horizon import find_horizon
+
 # Every number in the score (hue bands, weights, contrast, soft cap) lives in hsv_score.json, which the
 # dashboard reads too (overlay colours, Ranking explained), so a tweak is one edit in one place.
 CONFIG = json.loads((Path(__file__).parent / "hsv_score.json").read_text())
@@ -32,8 +34,12 @@ def rank_sunset(frame, camera=None):
         print(f"Error: Could not load image '{frame}'")
         return None
 
-    #horizon_img, horizon_y = find_horizon(img)
-    horizon_y = sky_height(img, camera)
+    # Where the sky ends: found from recent photos of the same view (horizon.py), else hsv_score.json "sky".
+    horizon = find_horizon(frame)
+    if horizon is None:
+        horizon_y = sky_height(img, camera)
+    else:
+        horizon_y = int(img.shape[0] * horizon)
     sky_image = img[:horizon_y, :]
 
     hsv = cv2.cvtColor(sky_image, cv2.COLOR_BGR2HSV)
@@ -80,6 +86,8 @@ def rank_sunset(frame, camera=None):
     # Soft cap instead of min(100, score): fitted to the My ranking scores (analysis/my_rank.md, refitted in
     # hsv_tuning.md). Same order, closer to how good the days look, and big days no longer all tie at 100.
     score = round(100 * (1 - np.exp(-score / CONFIG["soft_cap"])), 2)
+
+    fields["horizon"] = float(horizon_y / img.shape[0])  # the dashboard cuts the sky at the same row
 
     return score, fields, hist
 
@@ -137,35 +145,6 @@ def put_text_with_opacity_bg(image, texts,  bg_colors, position=(5, 50),font_sca
         cv2.putText(img, text, (x, y_pos), font, font_scale, text_color, thickness, cv2.LINE_AA)
         
     return img
-def find_horizon(image):
-    def get_horizon_line(img, min_line_length):
-        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        edges = cv2.Canny(gray, 50, 150, apertureSize=3)
-        lines = cv2.HoughLinesP(edges, 1, np.pi/180, threshold=16, minLineLength=min_line_length, maxLineGap=15)
-        best_line = None
-        max_length = 0
-        horizon_y = None
-        if lines is not None:
-            for line in lines:
-                x1, y1, x2, y2 = line[0]
-                dy = abs(y2 - y1)
-                dx = abs(x2 - x1)
-                length = np.hypot(dx, dy)
-                if dy < 5 and length > max_length and min(y1, y2) > img.shape[0] * 0.15 and max(y1, y2) < img.shape[0] * 0.85:
-                    max_length = length
-                    best_line = (x1, y1, x2, y2)
-            if best_line:
-                horizon_y = int((best_line[1] + best_line[3]) / 2)
-                cv2.line(img, (0, horizon_y), (img.shape[1], horizon_y), (0,255,0), 2)
-        return img, horizon_y
-
-    min_line_length = 500
-    result_img, horizon_y = get_horizon_line(image, min_line_length)
-    while horizon_y is None and min_line_length > 250:
-        min_line_length -= 50
-        result_img, horizon_y = get_horizon_line(image, min_line_length)
-    return result_img, horizon_y
-
 def calculate_saturation_weighted_score(mask, s, total_pixels, power=2.0, bin_size=32):
     """
     Calculate score based on saturation
