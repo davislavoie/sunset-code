@@ -34,8 +34,10 @@ function rgbToHsv(r, g, b) {
  * @returns {{overlay: Uint8ClampedArray, coverage: Record<string, number>}} overlay is RGBA pixels with the
  *   bands blended in; coverage is each band's share of the whole image (0-1), as sunset_process.py stores it.
  */
-/** Share of the frame, from the top, that the score counts as sky (same as sunset_process.sky_height). */
-export function skyShare(config, camera) {
+/** Share of the frame, from the top, that the score counts as sky: the capture's stored horizon (horizon.py),
+ *  else hsv_score.json's per-camera share (sunset_process.sky_height). */
+export function skyShare(config, camera, horizon) {
+  if (horizon) return horizon;
   const sky = config.sky ?? { default: 0.5 };
   return sky[camera] ?? sky.default;
 }
@@ -53,8 +55,8 @@ function bandOf(bands, r, g, b) {
 }
 
 /** Saturation and value histograms (0-255) of each band's counted pixels, as shares of the sky's pixels. */
-export function bandHistograms({ data, width, height }, config, camera) {
-  const n = Math.floor(height * skyShare(config, camera)) * width;
+export function bandHistograms({ data, width, height }, config, camera, horizon) {
+  const n = Math.floor(height * skyShare(config, camera, horizon)) * width;
   const out = Object.fromEntries(COLORS.map((c) => [c, { saturation: new Array(256).fill(0), value: new Array(256).fill(0) }]));
   for (let i = 0; i < n * 4; i += 4) {
     const m = bandOf(config.bands, data[i], data[i + 1], data[i + 2]);
@@ -65,10 +67,10 @@ export function bandHistograms({ data, width, height }, config, camera) {
   return out;
 }
 
-export function paintMasks({ data, width, height }, config, camera, show = COLORS) {
+export function paintMasks({ data, width, height }, config, camera, show = COLORS, horizon) {
   const { bands } = config;
   const paint = new Set(show);
-  const skyHeight = Math.floor(height * skyShare(config, camera));
+  const skyHeight = Math.floor(height * skyShare(config, camera, horizon));
   const overlay = new Uint8ClampedArray(data);
   const counts = Object.fromEntries(COLORS.map((c) => [c, 0]));
 

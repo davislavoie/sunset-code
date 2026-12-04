@@ -18,7 +18,8 @@ import Tip from "./Tip.jsx";
 const WIDTH = 960;
 
 /** onShow: told which colors are painted right now (hovered or pinned), e.g. to mark them on the histogram. */
-export default function ScoreOverlay({ imageUrl, camera, interactive = false, onShow }) {
+/** horizon: where the score cut the sky for this capture (its Horizon), if stored. */
+export default function ScoreOverlay({ imageUrl, camera, horizon, interactive = false, onShow }) {
   const ref = useRef(null);
   const canvasRef = useRef(null);
   const source = useRef(null); // { image, config }: the unpainted photo, kept to repaint on toggle
@@ -31,7 +32,7 @@ export default function ScoreOverlay({ imageUrl, camera, interactive = false, on
 
   const paint = (show) => {
     const { image, config } = source.current;
-    const result = paintMasks(image, config, camera, show);
+    const result = paintMasks(image, config, camera, show, horizon);
     const canvas = canvasRef.current;
     canvas.width = image.width;
     canvas.height = image.height;
@@ -55,7 +56,7 @@ export default function ScoreOverlay({ imageUrl, camera, interactive = false, on
           source.current = { image: ctx.getImageData(0, 0, width, height), config };
           const result = paint(shown);
           // coverage is a share of the whole frame; the scorer only looks above the horizon.
-          const share = Math.floor(height * skyShare(config, camera)) / height;
+          const share = Math.floor(height * skyShare(config, camera, horizon)) / height;
           setSky(Object.fromEntries(COLORS.map((c) => [c, result.coverage[c] / share])));
         })
         .catch(() => live && setError(true));

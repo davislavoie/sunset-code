@@ -162,7 +162,7 @@ function PointDetail({ row, camera }) {
         <div><strong>Date:</strong> {new Date(row.dt_local).toLocaleString()}</div>
       </div>
       <div className="images">
-        <ScoreOverlay imageUrl={row["Raw Image"]} camera={camera} />
+        <ScoreOverlay imageUrl={row["Raw Image"]} camera={camera} horizon={row.Horizon} />
         <figure>
           {row["Raw Image"] ? (
             <>

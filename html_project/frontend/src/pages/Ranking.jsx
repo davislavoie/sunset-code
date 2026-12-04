@@ -139,8 +139,8 @@ function RankingRow({ row, camera, votes, onVoted, event, allData, onLoadToHsv }
           </div>
         </div>
         <div className="ranking-row">
-          <ScoreOverlay imageUrl={rawUrl} camera={camera} interactive onShow={setLit} />
-          <HsvHistogram imageUrl={rawUrl} camera={camera} ts={row.ts} highlight={lit} />
+          <ScoreOverlay imageUrl={rawUrl} camera={camera} horizon={row.Horizon} interactive onShow={setLit} />
+          <HsvHistogram imageUrl={rawUrl} camera={camera} ts={row.ts} horizon={row.Horizon} highlight={lit} />
           <div className="rank-media">
             <div className="hsv-hist-title">Clouds toward the sun{row.Weather && (
               <span className="cp-source" title={thicknessNote(row.Weather) ?? undefined}>

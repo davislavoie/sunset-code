@@ -99,6 +99,7 @@ def fetch_camera_data(camera_tag):
             "Weather": weather_fields(point),
             "Forecast": forecast_fields(point),
             "Sky": sky_fields(point),
+            "Horizon": point.get("horizon"),  # where rank_sunset cut the sky (share of the height)
         }
 
         all_data.append(data_item)
@@ -130,6 +131,7 @@ def fetch_camera_data(camera_tag):
             "ts": point["time"],
             "Excluded": item["Excluded"],
             "Weather": item["Weather"],
+            "Horizon": item["Horizon"],
         })
 
     return {"sunset_data": sunset_data, "all_data": all_data, "ranked_images": ranked_images}

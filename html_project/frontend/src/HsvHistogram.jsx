@@ -31,7 +31,7 @@ export function hsvHistograms({ data, width, height }) {
 
 /** highlight: score colors (scoring.js COLORS): their hue range is shaded, and the saturation and value
  *  strips switch to only the pixels counted as those colors. */
-export default function HsvHistogram({ imageUrl, camera, ts, highlight = [] }) {
+export default function HsvHistogram({ imageUrl, camera, ts, horizon, highlight = [] }) {
   const ref = useRef(null);
   const [hist, setHist] = useState(null);
   const [error, setError] = useState(false);
@@ -47,10 +47,10 @@ export default function HsvHistogram({ imageUrl, camera, ts, highlight = [] }) {
     let live = true;
     loadImage(thumb(imageUrl, 960)).then((img) => {
       const ctx = toResizedCanvas(img, SAMPLE_WIDTH).getContext("2d");
-      if (live) setByColor(bandHistograms(ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height), config, camera));
+      if (live) setByColor(bandHistograms(ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height), config, camera, horizon));
     }, () => {});
     return () => { live = false; };
-  }, [wanted, config, imageUrl, camera]);
+  }, [wanted, config, imageUrl, camera, horizon]);
   useEffect(() => setByColor(null), [imageUrl]);
 
   // Only fetch and crunch the photo once the row scrolls near the screen.
