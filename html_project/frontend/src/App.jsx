@@ -217,10 +217,7 @@ export default function App() {
             <Route path="/" element={<Navigate to="/calendar" replace />} />
             {/* The latest sunset lives in the calendar's Day tab now. /sunset/<camera>/<date>
                 stays as the shareable permalink (Flask adds link previews), then opens it here. */}
-            <Route path="/sunset" element={<Navigate to="/calendar?view=day" replace />} />
             <Route path="/sunset/:camera/:date" element={<SunsetPermalink />} />
-            <Route path="/compare" element={<Navigate to="/calendar" replace />} />
-            <Route path="/hsv-tuner" element={<Navigate to="/admin/hsv-tuner" replace />} />
             <Route
               path="/calendar"
               element={withData((d) => <Calendar data={d} camera={dataCamera} admin={isAdmin} onLoadToHsv={isAdmin ? loadToHsv : undefined} />, "calendar")}
@@ -253,14 +250,12 @@ export default function App() {
             <Route path="/ranking-explained" element={<RankingExplained />} />
             {/* Cameras: the config list (read-only, with a request form) over the map; /admin/config is the same page with editing. */}
             <Route path="/cameras" element={<Config />} />
-            <Route path="/map" element={<Navigate to="/cameras" replace />} />
             <Route
               path="/admin/my-ranking"
               element={withData((d) => <MyRanking data={d} camera={dataCamera} />, "rows")}
             />
             <Route path="/admin/config" element={<Config admin />} />
             {/* Multipliers live in sunset_code/helpers/hsv_score.json now; the old admin editor is gone. */}
-            <Route path="/admin/scoring" element={<Navigate to="/ranking-explained" replace />} />
             <Route path="*" element={<div className="empty">Page not found.</div>} />
           </Routes>
           )}

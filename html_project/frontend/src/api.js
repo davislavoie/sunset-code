@@ -1,6 +1,6 @@
 // Fetch helpers shared by the app shell and pages that load other cameras' data.
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 export async function getJson(url) {
   const res = await fetch(url);
@@ -45,23 +45,6 @@ export const proxied = (url) => `/api/image-proxy?url=${encodeURIComponent(url)}
 export const photo = (url) => (/^https?:\/\//.test(url || "") ? proxied(url) : url);
 /** A small copy of one of our photos (480 px wide for tiles and filmstrips, 960 for mid-size); the full photo is url itself. */
 export const thumb = (url, w = 480) => (url ? `/api/thumb?w=${w}&url=${encodeURIComponent(url)}` : url);
-
-/** { data, error } for any camera, independent of the sidebar's selection. */
-export function useCameraData(camera) {
-  const [state, setState] = useState({ camera: null, data: null, error: null });
-  useEffect(() => {
-    if (!camera) return;
-    let live = true;
-    fetchCameraData(camera).then(
-      (data) => live && setState({ camera, data, error: null }),
-      (e) => live && setState({ camera, data: null, error: e.message }),
-    );
-    return () => {
-      live = false;
-    };
-  }, [camera]);
-  return state.camera === camera ? state : { data: null, error: null };
-}
 
 export function useDocumentTitle(title) {
   useEffect(() => {

@@ -111,11 +111,6 @@ def local_path(point):
     return os.path.join(pictures, *url[len(base) + 1:].split("/"))
 
 
-def save_fields(client, point, fields):
-    """Merge fields into an existing point (same measurement, tags and time)."""
-    client.write_points([field_point(point, fields)])
-
-
 def field_point(point, fields):
     return {
         "measurement": MEASUREMENT,

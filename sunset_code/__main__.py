@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from sunset_code.helpers.helpers import sunset_time, influxdb_push
 from sunset_code.helpers.get_photo import get_photo
 from sunset_code.helpers.sunset_process import rank_sunset
-from sunset_code.helpers.minute_frames import in_window, minute_times, minute_capture, minute_push, check_best, save_best_frame
+from sunset_code.helpers.minute_frames import WINDOW_START, WINDOW_END, minute_times, minute_capture, minute_push, check_best, save_best_frame
 # generate_ranked_image is no longer called: see the note at the end of main().
 from datetime import datetime
 import os
@@ -47,7 +47,7 @@ def main(youtube_url, lat, lon, altitude, timezone_str, camera_tag, mode='sunset
             print(f"[{photo_interval}] Score: {score} | Pushed to InfluxDB")
 
             # Normal captures in the minute window go on the minute timeline too, and can be the night's best.
-            if in_window(minutes):
+            if WINDOW_START <= minutes <= WINDOW_END:
                 minute_push(camera_tag, epoch_time, minutes, score, fields)
                 check_best(best, photo_interval, epoch_time, minutes, score, fields, hist, photo_filename)
 

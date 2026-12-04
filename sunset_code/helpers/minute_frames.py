@@ -13,10 +13,6 @@ WINDOW_START = -15
 WINDOW_END = 30
 
 
-def in_window(minutes):
-    return WINDOW_START <= minutes <= WINDOW_END
-
-
 def minute_times(intervals, target_epoch):
 
     """ One entry per minute in the window ("m-14", "m+12", ...), skipping minutes that already have

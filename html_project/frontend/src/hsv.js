@@ -64,10 +64,3 @@ export function loadImage(src) {
     img.src = src;
   });
 }
-
-/** Loads an image and returns its full-size pixels (ImageData). */
-export async function loadImageData(src) {
-  const img = await loadImage(src);
-  const ctx = toResizedCanvas(img, null).getContext("2d");
-  return ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height);
-}
