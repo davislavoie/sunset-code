@@ -2,8 +2,6 @@
 // sunset_code/helpers/sunset_process.py (stored with each capture); this only needs the band limits,
 // which come from the same file the Python reads (hsv_score.json, served at /api/scoring-config).
 
-import { rgbToOpenCvHsv } from "./hsv.js";
-
 export const COLORS = ["red", "orange", "yellow", "pink"];
 
 const OVERLAY_RGB = {
@@ -13,6 +11,19 @@ const OVERLAY_RGB = {
   pink: [255, 0, 255],
 };
 const OVERLAY_OPACITY = { red: 0.5, orange: 0.65, yellow: 0.5, pink: 0.5 };
+
+function rgbToHsv(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  const d = max - min;
+  let h = 0;
+  if (d !== 0) {
+    if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+    else if (max === g) h = ((b - r) / d + 2) / 6;
+    else h = ((r - g) / d + 4) / 6;
+  }
+  return [h, max === 0 ? 0 : d / max, max];
+}
 
 /**
  * Paints the counted pixels of the sky (above the camera's horizon, hsv_score.json "sky") of an image.
@@ -32,8 +43,8 @@ export function skyShare(config, camera) {
 // The band a pixel counts toward, or undefined. Rounds like OpenCV's 8-bit HSV conversion so boundary
 // pixels land in the same band as in Python.
 function bandOf(bands, r, g, b) {
-  const [h, s, v] = rgbToOpenCvHsv(r, g, b);
-  const hue = Math.round(h) % 180, sat = Math.round(s), val = Math.round(v);
+  const [h, s, v] = rgbToHsv(r, g, b);
+  const hue = Math.round(h * 180) % 180, sat = Math.round(s * 255), val = Math.round(v * 255);
   const color = COLORS.find((c) => {
     const band = bands[c];
     return hue >= band.hue[0] && hue <= band.hue[1] && sat >= band.sat_min && val >= band.val_min;
