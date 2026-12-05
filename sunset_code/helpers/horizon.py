@@ -1,6 +1,5 @@
 import glob
 import os
-import re
 from functools import lru_cache
 
 import cv2
@@ -12,9 +11,6 @@ LOOKBACK_DAYS = 60   # how many days back to look for photos of the same view
 SAME_VIEW = 0.6      # scenery fingerprints this alike (0-1) are the same camera view
 STILL = 0.9          # an edge is scenery if it is in this share of the photos
 MIN_PHOTOS = 3       # fewer photos of the view than this: no horizon (use hsv_score.json "sky")
-MIN_SPAN = 30        # ...and from one day, they must span this many minutes: photos minutes apart share their
-                     # clouds, which then look as still as the scenery (btv 2025-05-29 08_5m_post: 06/07/08,
-                     # 10 min apart, put the line on a cloud band). A sunrise camera's morning spans 30 (0 to +30).
 MAX_PHOTOS = 20      # the most recent photos of the view that are used
 BELOW = 12           # rows (of 270) checked under an edge: land keeps having edges below the horizon,
 DENSE = 0.22         # a cable, a mast top or a cloud band doesn't (this share of those rows must be edges)
@@ -44,17 +40,6 @@ def scenery_edges(photo_file):
     if size < 1e-6:
         return None  # a black or blank frame
     return edges, fp / size, float(small.mean()) < DARK
-
-
-def minutes(photo_file):
-    """ Minutes from sunset/sunrise, from the label: 01_2h_pre -120, 07_sunset 0, 13_4m_pre_best -4, 08_5m_post 5. """
-
-    name = os.path.basename(photo_file)
-    found = re.match(r"\d+_(\d+)(h|hr|m)_(pre|post)", name)
-    if not found:
-        return 0  # 07_sunset / 07_sunrise
-    n = int(found.group(1)) * (60 if found.group(2).startswith("h") else 1)
-    return -n if found.group(3) == "pre" else n
 
 
 def daylight_photos(day_folder, sunrise):
@@ -91,7 +76,6 @@ def find_horizon(photo_file):
 
     # Dark photos don't vote: their only edges are lights, not the scenery's outline.
     same_view = [] if this[2] else [this[0]]
-    taken = [] if this[2] else [(os.path.normpath(os.path.dirname(photo_file)), minutes(photo_file))]
     for day_folder in reversed(recent):
         for other in reversed(daylight_photos(day_folder, sunrise)):
             if other == photo_file or len(same_view) >= MAX_PHOTOS:
@@ -99,11 +83,8 @@ def find_horizon(photo_file):
             found = scenery_edges(other)
             if found is not None and not found[2] and float(found[1] @ this[1]) >= SAME_VIEW:
                 same_view.append(found[0])
-                taken.append((os.path.normpath(day_folder), minutes(other)))
 
-    one_evening = len({day for day, _ in taken}) == 1
-    span = max(m for _, m in taken) - min(m for _, m in taken) if taken else 0
-    if len(same_view) < MIN_PHOTOS or (one_evening and span < MIN_SPAN):
+    if len(same_view) < MIN_PHOTOS:
         return None
 
     # Scenery: edges in nearly every photo. For each column, the highest scenery edge that has more scenery
