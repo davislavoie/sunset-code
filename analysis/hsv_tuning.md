@@ -66,3 +66,21 @@ Closer: 2025-12-02 22 / 58 / 4, 2026-04-14 25 / 68 / 34, 2026-03-08 14 / 59 / 38
 - Tuned on one camera (btv_echo_cam); the other cameras' scores move too. Check them once some days are ranked there.
 - Stored scores keep the old formula until rescored (`python -m ai_analysis rescore --camera all`); not run. The zoomed-day
   -40 offset in `backend.py` is unchanged.
+
+## Recheck 2026-12-05: horizon and pink saturation floor
+
+After horizon.py (the sky ends at the horizon found from recent photos of the same view, not at half height),
+the pink saturation floor was retried, since days of pale mauve (2026-04-09: yours 61, scored 79) looked too
+high. 116 ranked days (the four zoomed-in days left out), 1,191 frames scored with the current sunset_process.py
+on the NUC; Spearman rho of the day's best frame with your score; cv = 5-fold over days, 20 splits.
+
+| pink sat_min | 20 | 30 | 35 | 40 | 45 | 50 | 55 | 60 |
+|---|---|---|---|---|---|---|---|---|
+| sky = top half | 0.872 | 0.864 | 0.852 | 0.847 | 0.843 | 0.831 | 0.799 | 0.787 |
+| sky = found horizon | **0.886** | 0.892 | 0.892 | 0.886 | 0.876 | 0.860 | 0.827 | 0.812 |
+
+- The horizon helps (0.872 -> 0.886): rescore stored scores. 2026-09-10 (yours 75) goes 54 -> 68: its red was
+  at the horizon, under the half-height cut.
+- The pink floor still doesn't: 30-35 is a hair better in sample, but picked inside the folds it's no better
+  (cv 0.865 vs 0.866 at 20), and 45 (which fixes 2026-04-09: 77 -> 54) is worse overall. Kept at 20. Pale pink
+  days scoring high stays a known miss.

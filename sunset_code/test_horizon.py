@@ -38,6 +38,27 @@ class Horizon(unittest.TestCase):
         self.assertAlmostEqual(horizon, 0.6, delta=0.02)
         self.assertIsNone(find_horizon(other))  # too few photos of its view: falls back to hsv_score.json
 
+    def test_pre_dawn_shots_on_a_sunrise_camera_dont_make_a_horizon(self):
+        # Two mornings with daylight shots at and after sunrise (land from 60% down)...
+        cam = tempfile.mkdtemp()
+        for day in (1, 2):
+            folder = os.path.join(cam, "2026", "01-January", f"01-0{day}-2026")
+            for i, label in enumerate(("07_sunrise", "08_5m_post", "09_15m_post")):
+                photo(os.path.join(folder, f"{label}_01-0{day}-2026.jpg"), land_seed=1, sky_seed=10 * day + i)
+        # ...then a morning that so far only has dark pre-dawn shots: black, with the same town lights lower
+        # down. Before 07_sunrise was taken these were counted as daylight, and the lights became the horizon.
+        folder = os.path.join(cam, "2026", "01-January", "01-03-2026")
+        os.makedirs(folder)
+        lights = np.random.default_rng(5).integers(0, 960 * 140, 400)
+        for label in ("01_2h_pre", "02_1h_pre", "03_45m_pre"):
+            img = np.full((540, 960, 3), 40, np.uint8)
+            for p in lights:
+                cv2.circle(img, (int(p % 960), 400 + int(p // 960)), 3, (200, 230, 255), -1)
+            cv2.imwrite(os.path.join(folder, f"{label}_01-03-2026.jpg"), img)
+
+        horizon = find_horizon(os.path.join(folder, "03_45m_pre_01-03-2026.jpg"))
+        self.assertTrue(horizon is None or abs(horizon - 0.6) < 0.02, horizon)
+
 
 if __name__ == "__main__":
     unittest.main()

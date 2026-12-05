@@ -2671,6 +2671,7 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
 .myrank-score { width: 3.6em; font-size: 1.5em; font-weight: 700; font-variant-numeric: tabular-nums; padding: 0; border: none; border-bottom: 1px dashed var(--border); background: none; color: var(--text); font-family: inherit; }
 .myrank-score:focus { outline: none; border-bottom-color: var(--ink); }
 .myrank-score-row input[type="range"] { flex: 1; }
+.myrank-algo { color: var(--text-muted); font-weight: 300; font-size: 0.9em; font-variant-numeric: tabular-nums; }
 .myrank-actions { display: flex; align-items: center; gap: 6px; flex: none; }
 .myrank-actions .btn { display: inline-flex; align-items: center; gap: 6px; }
 .myrank-picker { margin: -4px 0 16px; padding: 12px; border-radius: 8px; background: var(--card); box-shadow: var(--shadow-card); outline: none; }

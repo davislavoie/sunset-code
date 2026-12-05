@@ -11,6 +11,6 @@
   "divisor": 40,
   "contrast": {"hue_base": 0.36, "hue_slope": 2.5, "lit_base": 0.93, "lit_slope": 0.0086},
   "soft_cap": 66.9,
-  "horizon_range": {"_comment": "Where each camera's horizon can be (share of the height from the top). The horizon found from the photos (horizon.py) is kept inside this range, so a chairlift cable or a cloud band can't count as the horizon. Cameras not listed: anywhere.", "bolton_summit_cam": [0.24, 0.35], "wcax_tower_sunset": [0.3, 0.6], "wcax_tower_sunrise": [0.3, 0.6]},
+  "horizon_range": {"_comment": "Where each camera's horizon can be (share of the height from the top). The horizon found from the photos (horizon.py) is kept inside this range, so a chairlift cable or a cloud band can't count as the horizon. Cameras not listed: anywhere.", "bolton_summit_cam": [0.15, 0.5], "wcax_tower_sunset": [0.3, 0.6], "wcax_tower_sunrise": [0.3, 0.6]},
   "sky": {"_comment": "Share of the frame, from the top, that is sky: the score only looks above it. Per camera where the horizon isn't at the middle of the photo.", "default": 0.5, "bolton_summit_cam": 0.255}
 }

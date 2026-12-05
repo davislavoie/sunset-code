@@ -9,7 +9,7 @@ import { captureName } from "../DayDetail.jsx";
 import Img, { SIZES } from "../Img.jsx";
 import Reveal from "../Reveal.jsx";
 import Tip from "../Tip.jsx";
-import { byScore, step, withAuto } from "../myRank.js";
+import { autoScores, byScore, step, withAuto } from "../myRank.js";
 
 const PAGE_SIZE = 20;
 // The card an arrow just moved and where it was on screen, so the page scrolls to keep it under
@@ -52,6 +52,7 @@ export default function MyRanking({ data, camera }) {
   for (const list of Object.values(frames)) list.sort((a, b) => (a.ts < b.ts ? -1 : 1));
 
   const all = withAuto(ranks, frames, data.ranked_images);
+  const algo = autoScores(data.ranked_images);
   const rows = all.filter((r) => filter === "all" || (filter === "auto") === !!r.auto).sort(byScore);
 
   async function save({ auto, ...row }) {
@@ -91,7 +92,7 @@ export default function MyRanking({ data, camera }) {
       {!rows.length && <div className="empty">No days here.</div>}
       <div className="myrank-list">
         {rows.slice(0, visible).map((r, i) => (
-          <RankCard key={r.date} r={r} place={i + 1} frames={frames[r.date] ?? []} save={save}
+          <RankCard key={r.date} r={r} place={i + 1} algo={algo[r.date]} frames={frames[r.date] ?? []} save={save}
             onMove={(dir, el) => {
               anchor = { date: r.date, top: el.getBoundingClientRect().top };
               save({ ...r, score: step(r.score, dir) });
@@ -108,7 +109,7 @@ export default function MyRanking({ data, camera }) {
   );
 }
 
-function RankCard({ r, place, frames, save, onMove }) {
+function RankCard({ r, place, algo, frames, save, onMove }) {
   const [score, setScore] = useState(r.score);
   const [choosing, setChoosing] = useState(false);
   const card = useRef(null);
@@ -144,6 +145,7 @@ function RankCard({ r, place, frames, save, onMove }) {
             <input type="range" min="0" max="100" step="0.5" value={score || 0} aria-label={`Score slider for ${r.date}`}
               onChange={(e) => setScore(Number(e.target.value))} onPointerUp={commit} onKeyUp={commit} />
           </div>
+          {algo != null && <div className="myrank-algo">Algorithm {Math.round(algo)}</div>}
         </div>
         <div className="myrank-actions">
           <Tip label="Score +0.5">

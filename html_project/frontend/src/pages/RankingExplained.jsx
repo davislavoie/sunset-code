@@ -116,6 +116,72 @@ export default function RankingExplained() {
           </tbody>
         </table>
       </section>
+
+      <hr />
+
+      <section>
+        <h3>Clouds toward the sun</h3>
+        <p>
+          The score only looks at the photo. The cloud readings saved with each capture don&apos;t change it; they
+          are there to show why a sunset lit up or didn&apos;t. (The &quot;cloud contrast&quot; factor above is
+          measured from the photo&apos;s own pixels, not from these readings.)
+        </p>
+
+        <h4>Where they come from</h4>
+        <ul>
+          <li>
+            <strong>Satellite (preferred)</strong>: NOAA&apos;s GOES-East satellite scans the US every 5 minutes. For
+            each capture the latest scan before it is read, and the share of cloudy pixels is worked out in three
+            zones along the sun&apos;s direction (a wedge 30° either side of the sunset or sunrise bearing):
+            <ul>
+              <li><strong>Overhead</strong>: within about 6 mi of the camera</li>
+              <li><strong>3–25 mi</strong>: the near sky toward the sun</li>
+              <li><strong>50–190 mi</strong>: far toward the sun, the cloud that blocks or lets through the last light</li>
+            </ul>
+            Two more satellite products add how high the cloud tops are (only the top layer: low cloud under high
+            cloud is missed) and how thick the cloud is. Thickness can only be measured while the sun is up, so
+            shots near and after sunset carry the last daylight reading, marked &quot;thickness N min earlier&quot;.
+          </li>
+          <li>
+            <strong>Forecast (fallback)</strong>: when there&apos;s no satellite reading, Open-Meteo&apos;s weather
+            model gives low, mid and high cloud cover overhead and at 8, 25 and 50 mi along the sun&apos;s bearing.
+            The map on the Cameras page shows where those points fall.
+          </li>
+          <li>
+            <strong>Airport</strong>: the latest report from Burlington airport (KBTV) gives the observed sky and
+            weather at capture time. It only reports cloud up to 12,000 ft.
+          </li>
+        </ul>
+        <p>
+          Cloud readings are filled in by the analysis service shortly after each capture, so a brand new photo may
+          show none for a few minutes.
+        </p>
+
+        <h4>How they are displayed</h4>
+        <ul>
+          <li>
+            <strong>Clouds toward the sun panel</strong> (beside each photo on Ranked images and on a day in the Sunset calendar): a
+            side view from the camera out to the sun. Its title says <em>Satellite</em> or <em>Forecast</em>.
+            <ul>
+              <li>Satellite: one bar per zone, as tall as the cloudy share, with the cloud-top height underneath
+                (e.g. &quot;31k ft&quot;) and thin / medium / thick. Thicker cloud draws a darker bar; thin cloud
+                (the sun shines through) is faint, a solid deck is darkest.</li>
+              <li>Forecast: a grid of high, mid and low cloud for overhead, 8, 25 and 50 mi.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Ranked images</strong> can sort by <em>Cloud toward the sun</em>: the cloudy share of the whole
+            satellite wedge, 3–190 mi out, shown as &quot;N% overall&quot; in the panel title.
+          </li>
+          <li>
+            <strong>Score tracker</strong> plots the score against any cloud reading and lists the readings per
+            capture, to see which clouds go with good sunsets.
+          </li>
+          <li>
+            The <strong>Sunset calendar</strong> week cards show the forecast&apos;s total cloud overhead.
+          </li>
+        </ul>
+      </section>
     </>
   );
 }

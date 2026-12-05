@@ -15,11 +15,14 @@ MAX_PHOTOS = 20      # the most recent photos of the view that are used
 BELOW = 12           # rows (of 270) checked under an edge: land keeps having edges below the horizon,
 DENSE = 0.22         # a cable, a mast top or a cloud band doesn't (this share of those rows must be edges)
 W, H = 480, 270      # photos are shrunk to this size first
+DARK = 55            # mean brightness (0-255) under which a photo is too dark to show scenery: pre-dawn shots
+                     # are 40-47, the darkest dusk shots ~75 (the cameras brighten their exposure at dusk)
 
 
 @lru_cache(maxsize=1000)
 def scenery_edges(photo_file):
-    """ The photo's edges (480x270) and a fingerprint of its lower part, or None if it can't be read. """
+    """ The photo's edges (480x270), a fingerprint of its lower part and whether it is too dark to show
+    scenery, or None if it can't be read. """
 
     img = cv2.imread(photo_file, cv2.IMREAD_GRAYSCALE)
     if img is None:
@@ -36,14 +39,14 @@ def scenery_edges(photo_file):
     size = np.linalg.norm(fp)
     if size < 1e-6:
         return None  # a black or blank frame
-    return edges, fp / size
+    return edges, fp / size, float(small.mean()) < DARK
 
 
-def daylight_photos(day_folder):
-    """ The day's photos taken in daylight: before and at sunset, or at and after sunrise. """
+def daylight_photos(day_folder, sunrise):
+    """ The day's photos taken in daylight: at and after sunrise (sunrise cameras), else before and at sunset. """
 
     photos = sorted(glob.glob(os.path.join(day_folder, "*.jpg")))
-    if any(os.path.basename(p).startswith("07_sunrise") for p in photos):
+    if sunrise:
         keep = ("07", "08", "09", "10")
     else:
         keep = ("01", "02", "03", "04", "05", "06", "07")
@@ -66,13 +69,19 @@ def find_horizon(photo_file):
     today = day_folders.index(os.path.dirname(photo_file)) if os.path.dirname(photo_file) in day_folders else len(day_folders) - 1
     recent = day_folders[max(0, today - LOOKBACK_DAYS):today + 1]
 
-    same_view = [this[0]]
+    # A sunrise camera, from its other days: on the morning itself the pre-dawn shots are taken before
+    # 07_sunrise exists, and they are dark (deciding from today's folder alone counted them as daylight
+    # and found a horizon in the town lights).
+    sunrise = any(glob.glob(os.path.join(day_folder, "07_sunrise*.jpg")) for day_folder in recent)
+
+    # Dark photos don't vote: their only edges are lights, not the scenery's outline.
+    same_view = [] if this[2] else [this[0]]
     for day_folder in reversed(recent):
-        for other in reversed(daylight_photos(day_folder)):
+        for other in reversed(daylight_photos(day_folder, sunrise)):
             if other == photo_file or len(same_view) >= MAX_PHOTOS:
                 continue
             found = scenery_edges(other)
-            if found is not None and float(found[1] @ this[1]) >= SAME_VIEW:
+            if found is not None and not found[2] and float(found[1] @ this[1]) >= SAME_VIEW:
                 same_view.append(found[0])
 
     if len(same_view) < MIN_PHOTOS:
