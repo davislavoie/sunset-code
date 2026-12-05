@@ -38,6 +38,20 @@ class Horizon(unittest.TestCase):
         self.assertAlmostEqual(horizon, 0.6, delta=0.02)
         self.assertIsNone(find_horizon(other))  # too few photos of its view: falls back to hsv_score.json
 
+    def test_photos_from_one_evening_dont_make_a_horizon(self):
+        # A new view with only one evening of photos: minutes apart, the clouds hardly move, so they look as
+        # still as the land (2025-05-29: the line landed on a cloud band). One day isn't enough to tell.
+        cam = tempfile.mkdtemp()
+        folder = os.path.join(cam, "2026", "01-January", "01-01-2026")
+        for label in ("06_5m_pre", "07_sunset", "08_5m_post"):
+            photo(os.path.join(folder, f"{label}_01-01-2026.jpg"), land_seed=1, sky_seed=7)  # same clouds
+        self.assertIsNone(find_horizon(os.path.join(folder, "08_5m_post_01-01-2026.jpg")))
+
+        # Over two hours of the same evening the clouds move, so one evening is enough.
+        for i, label in enumerate(("01_2h_pre", "02_1h_pre", "04_30m_pre")):
+            photo(os.path.join(folder, f"{label}_01-01-2026.jpg"), land_seed=1, sky_seed=20 + i)
+        self.assertAlmostEqual(find_horizon(os.path.join(folder, "08_5m_post_01-01-2026.jpg")), 0.6, delta=0.02)
+
     def test_pre_dawn_shots_on_a_sunrise_camera_dont_make_a_horizon(self):
         # Two mornings with daylight shots at and after sunrise (land from 60% down)...
         cam = tempfile.mkdtemp()
