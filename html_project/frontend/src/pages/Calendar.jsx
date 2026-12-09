@@ -44,10 +44,9 @@ function shiftDate(isoStr, { days = 0, months = 0, years = 0 }) {
 const isoFor = (year, month, day) =>
   `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 
-// Labels are formatted like "01_2h_pre_...", "07_sunset_..." or "07_sunrise_...", "11_ranked_...",
-// "12_histogram_..." -- the leading number is the true capture order.
-const labelOrder = (label) => parseInt(label.slice(0, 2), 10);
-const byLabelOrder = (a, b) => labelOrder(a.Label) - labelOrder(b.Label);
+// Captures in the order they were taken (ts is UTC ISO, so it sorts as text). Not by label number: a minute
+// frame's best (13_12m_post_best) belongs between the 5 and 15 min after shots, not at the end.
+const byTime = (a, b) => (a.ts < b.ts ? -1 : 1);
 
 export default function Calendar({ data, camera, onLoadToHsv, admin = false }) {
   // Shots that don't count (thumbs down, bad view) still show, scored 0% with a pill saying why.
@@ -152,7 +151,7 @@ function CalendarHeader({ title, onPrev, onNext, prevDisabled, nextDisabled, pre
 // breakdown, then every capture from that day. Arrows jump between captured days.
 // ---------------------------------------------------------------------------
 function DayView({ date, goTo, allData, camera, admin, best }) {
-  const dayImages = allData.filter((img) => img.Date === date).sort(byLabelOrder);
+  const dayImages = allData.filter((img) => img.Date === date).sort(byTime);
   const capturedDays = useMemo(() => [...new Set(allData.map((img) => img.Date))].sort(), [allData]);
   const prev = capturedDays.filter((d) => d < date).at(-1);
   const next = capturedDays.find((d) => d > date);
@@ -287,7 +286,7 @@ function WeekView({ date, goTo, byDate, rankedByDate, allData, onLoadToHsv, perm
     dayDate.setDate(weekStart.getDate() + i);
     const iso = toISODate(dayDate);
     // The day's best shot; before one is picked (today, mid-capture), the sunset shot or the latest capture.
-    const shot = rankedByDate.get(iso) ?? byDate.get(iso) ?? allData.filter((img) => img.Date === iso).sort(byLabelOrder).at(-1);
+    const shot = rankedByDate.get(iso) ?? byDate.get(iso) ?? allData.filter((img) => img.Date === iso).sort(byTime).at(-1);
     return { iso, weekday, day: dayDate.getDate(), shot, image: shot?.["Raw Image"] ?? shot?.Image };
   });
   const open = days.find((d) => d.iso === expanded && d.shot);

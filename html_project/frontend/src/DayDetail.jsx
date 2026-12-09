@@ -29,7 +29,7 @@ export function captureName(label, event = "sunset") {
 export default function DayDetail({ date, allData, onClose, onLoadToHsv, permalink, start }) {
   const dateImages = allData.filter((img) => img.Date === date);
   const images = [
-    ...dateImages.filter((img) => !isSpecial(img)).sort((a, b) => (a.Time > b.Time ? 1 : -1)),
+    ...dateImages.filter((img) => !isSpecial(img)).sort((a, b) => (a.ts < b.ts ? -1 : 1)),
     ...dateImages.filter(isSpecial),
   ];
   const [index, setIndex] = useState(() => Math.max(0, images.findIndex((img) => img.Image === start)));
