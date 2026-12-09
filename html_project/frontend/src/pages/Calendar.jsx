@@ -11,7 +11,7 @@ import Dropdown from "../Dropdown.jsx";
 import { ForecastCard } from "../Forecast.jsx";
 import { CALL_TONE, horizonOf } from "../forecast.js";
 import Img, { SIZES, sizeForLabel } from "../Img.jsx";
-import MinuteChart from "../MinuteChart.jsx";
+import MinuteChart, { ScoreSparkline } from "../MinuteChart.jsx";
 import Reveal from "../Reveal.jsx";
 import SunsetHero from "../SunsetHero.jsx";
 import Thumbs, { exclusionFor, FlagPill, GlassPill } from "../Thumbs.jsx";
@@ -287,7 +287,8 @@ function WeekView({ date, goTo, byDate, rankedByDate, allData, onLoadToHsv, perm
     const iso = toISODate(dayDate);
     // The day's best shot; before one is picked (today, mid-capture), the sunset shot or the latest capture.
     const shot = rankedByDate.get(iso) ?? byDate.get(iso) ?? allData.filter((img) => img.Date === iso).sort(byTime).at(-1);
-    return { iso, weekday, day: dayDate.getDate(), shot, image: shot?.["Raw Image"] ?? shot?.Image };
+    const captures = allData.filter((img) => img.Date === iso);
+    return { iso, weekday, day: dayDate.getDate(), shot, captures, image: shot?.["Raw Image"] ?? shot?.Image };
   });
   const open = days.find((d) => d.iso === expanded && d.shot);
 
@@ -304,7 +305,7 @@ function WeekView({ date, goTo, byDate, rankedByDate, allData, onLoadToHsv, perm
         nextTitle="Next week"
       />
       <div className="week-grid">
-        {days.map(({ iso, weekday, day, shot, image }) => {
+        {days.map(({ iso, weekday, day, shot, captures, image }) => {
           const head = (
             <div className="week-card-head">
               <span>{weekday}</span>
@@ -363,6 +364,7 @@ function WeekView({ date, goTo, byDate, rankedByDate, allData, onLoadToHsv, perm
                   ))}
                 </dl>
               )}
+              <ScoreSparkline dayImages={captures} event={event} />
             </div>
           );
         })}

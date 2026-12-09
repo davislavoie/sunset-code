@@ -464,6 +464,11 @@ main#content {
 .week-score { font-size: 1.6em; font-weight: 600; letter-spacing: -0.02em; line-height: 1; color: var(--sun); }
 .week-meta, .week-empty { font-size: 0.8em; color: var(--text-muted); }
 .week-card .bubble { align-self: flex-start; text-transform: capitalize; }
+/* Mini score-through-sunset line at the bottom of each card (MinuteChart.jsx ScoreSparkline). */
+.week-spark { display: block; width: 100%; height: auto; margin-top: auto; overflow: visible; }
+.week-spark polyline { fill: none; stroke: var(--sun); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.week-spark circle { fill: var(--sun); }
+.week-spark-zero { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; }
 .week-stats { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; margin: 0; font-size: 0.8em; }
 .week-stats dt { color: var(--text-muted); }
 .week-stats dd { margin: 0; text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }

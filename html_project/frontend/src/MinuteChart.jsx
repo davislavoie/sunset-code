@@ -122,3 +122,25 @@ export default function MinuteChart({ camera, date, dayImages, current, onSelect
     </div>
   );
 }
+
+/** Week view: a tiny version of the chart from the day's captures alone, on the same -2 h to +30 min, 0-100
+ *  scale on every card so days compare at a glance. A tick marks sunset/sunrise and a dot the peak. */
+export function ScoreSparkline({ dayImages, event }) {
+  const zero = Date.parse(dayImages.find((img) => /^07_/.test(img.Label))?.ts ?? "");
+  if (Number.isNaN(zero)) return null;
+  const points = dayImages
+    .map((img) => ({ minutes: (Date.parse(img.ts) - zero) / 60000, score: img["HSV Score"] ?? img.Score }))
+    .filter((p) => p.minutes >= -125 && p.minutes <= 35)
+    .sort((a, b) => a.minutes - b.minutes);
+  if (points.length < 2) return null;
+  const x = (m) => ((m + 120) / 150) * 150, y = (s) => 38 - (s / 100) * 34;
+  const best = points.reduce((a, b) => (b.score > a.score ? b : a));
+  return (
+    <svg className="week-spark" viewBox="0 0 150 40" role="img"
+      aria-label={`Score through the ${event}: peak ${best.score.toFixed(0)}%`}>
+      <line className="week-spark-zero" x1={x(0)} x2={x(0)} y1={0} y2={40} />
+      <polyline points={points.map((p) => `${x(p.minutes)},${y(p.score)}`).join(" ")} />
+      <circle cx={x(best.minutes)} cy={y(best.score)} r={2.5} />
+    </svg>
+  );
+}
