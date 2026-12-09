@@ -521,7 +521,7 @@ main#content {
   cursor: pointer;
   border: 2px solid transparent;
 }
-.year-mini-cell.selected { border-color: var(--ink); }
+.year-mini-cell.selected { border-color: var(--sun); }
 /* Leave room for the floating menu button when the viewer scrolls into view. */
 .year-detail-anchor { scroll-margin-top: 64px; }
 /* Month view: the open day's viewer spans the grid, right under its week. */

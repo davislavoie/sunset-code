@@ -82,7 +82,10 @@ export default function Calendar({ data, camera, onLoadToHsv, admin = false }) {
     });
   const goTo = (newDate) => update({ date: newDate, open: null, mark: null });
 
-  const viewProps = { date, goTo, byDate, allData, onLoadToHsv, permalinkFor: dayPath };
+  // mark: the day you came from (outlined in orange) after switching from Day to Week, Month or Year, until
+  // you move to another week/month/year or pick another day.
+  const mark = params.get("mark");
+  const viewProps = { date, goTo, byDate, allData, onLoadToHsv, permalinkFor: dayPath, mark };
 
   return (
     <>
@@ -94,21 +97,15 @@ export default function Calendar({ data, camera, onLoadToHsv, admin = false }) {
             <button
               key={key}
               className={`btn view-tab-btn${view === key ? " active" : ""}`}
-              onClick={() => update({ view: key, open: null })}
+              onClick={() => update({ view: key, open: null, mark: view === "day" ? date : mark })}
             >
               {label}
             </button>
           ))}
         </div>
-        <div className="view-tab-group">
-          {/* mark: the day the month view outlines, until you move to another month or day */}
-          {view === "day" && (
-            <button className="btn" onClick={() => update({ view: "month", date, mark: date })}>Show in month</button>
-          )}
-          <button className="btn today-btn" onClick={() => goTo(toISODate(new Date()))}>
-            Today
-          </button>
-        </div>
+        <button className="btn today-btn" onClick={() => goTo(toISODate(new Date()))}>
+          Today
+        </button>
       </div>
 
       {view === "day" && <DayView key={date} {...viewProps} camera={camera} admin={admin} best={rankedByDate.get(date)} />}
@@ -120,7 +117,6 @@ export default function Calendar({ data, camera, onLoadToHsv, admin = false }) {
         <MonthView
           {...viewProps}
           expanded={expanded}
-          mark={params.get("mark")}
           setExpanded={(d) => update({ open: d, mark: null })}
         />
       )}
@@ -267,7 +263,7 @@ export function CaptureCard({ img, camera, admin = false, event = "sunset", sele
 // Week view -- one card per day, a cut-down Day view: the best shot, its score, the 1 hr
 // forecast and the weather. A card opens that day's captures under the week (as in the month view).
 // ---------------------------------------------------------------------------
-function WeekView({ date, goTo, byDate, rankedByDate, allData, openDay }) {
+function WeekView({ date, goTo, byDate, rankedByDate, allData, mark, openDay }) {
   const focus = fromISODate(date);
   const weekStart = new Date(focus);
   weekStart.setDate(focus.getDate() - focus.getDay());
@@ -329,7 +325,7 @@ function WeekView({ date, goTo, byDate, rankedByDate, allData, openDay }) {
           return (
             <div
               key={iso}
-              className={`week-card has-image${iso === today ? " today" : ""}`}
+              className={`week-card has-image${iso === today ? " today" : ""}${iso === mark ? " selected" : ""}`}
               role="button"
               tabIndex={0}
               aria-label={`Open ${weekday} ${iso}`}
@@ -375,11 +371,15 @@ function WeekView({ date, goTo, byDate, rankedByDate, allData, openDay }) {
 // Year view -- one row per month, month name on the left, then only the days
 // that actually have a capture, laid out left-to-right (missing days and months skipped).
 // ---------------------------------------------------------------------------
-function YearView({ date, goTo, byDate, allData, onLoadToHsv, permalinkFor }) {
+function YearView({ date, goTo, byDate, allData, onLoadToHsv, permalinkFor, mark }) {
   const year = fromISODate(date).getFullYear();
   const captured = [...byDate.keys()];
   const months = MONTH_NAMES.map((name, m) => [name, m])
     .filter(([, m]) => captured.some((iso) => iso.startsWith(isoFor(year, m, 1).slice(0, 7))));
+  // The year is a long page: bring the day you came from into view.
+  useEffect(() => {
+    document.querySelector(".year-mini-cell.selected")?.scrollIntoView({ block: "center" });
+  }, [mark]);
 
   return (
     <div>
@@ -392,14 +392,14 @@ function YearView({ date, goTo, byDate, allData, onLoadToHsv, permalinkFor }) {
       <div className="year-view-list">
         {!months.length && <div className="empty">No captures this year.</div>}
         {months.map(([name, m]) => (
-          <YearMonthRow key={`${year}-${m}`} {...{ year, month: m, name, byDate, allData, onLoadToHsv, permalinkFor }} />
+          <YearMonthRow key={`${year}-${m}`} {...{ year, month: m, name, byDate, allData, onLoadToHsv, permalinkFor, mark }} />
         ))}
       </div>
     </div>
   );
 }
 
-function YearMonthRow({ year, month, name, byDate, allData, onLoadToHsv, permalinkFor }) {
+function YearMonthRow({ year, month, name, byDate, allData, onLoadToHsv, permalinkFor, mark }) {
   const [openDate, setOpenDate] = useState(null);
   const detailRef = useRef(null);
   // The viewer opens below the whole month, which on a phone is often off-screen: bring it into view.
@@ -422,7 +422,7 @@ function YearMonthRow({ year, month, name, byDate, allData, onLoadToHsv, permali
           {days.map(({ iso, entry }) => (
             <div
               key={iso}
-              className={`year-mini-cell has-image${entry.Excluded ? " flagged" : ""}${iso === openDate ? " selected" : ""}`}
+              className={`year-mini-cell has-image${entry.Excluded ? " flagged" : ""}${iso === (openDate ?? mark) ? " selected" : ""}`}
               onClick={() => setOpenDate(iso === openDate ? null : iso)}
             >
               <Tip label={`${iso} · ${entry.Score.toFixed(0)}%${entry.Excluded ? ` · doesn't count: ${entry.Excluded}` : ""}`}>
