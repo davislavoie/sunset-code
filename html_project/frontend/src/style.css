@@ -2295,7 +2295,17 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
 
 /* Score Tracker (bklit line chart) */
 .score-chart { height: 420px; cursor: pointer; }
-.minute-chart-plot { height: 240px; }
+.minute-chart-plot { height: 240px; position: relative; cursor: crosshair; }
+.minute-chart-plot svg { display: block; user-select: none; }
+.minute-chart-legend { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 6px 0 2px; font-size: 12px; color: var(--text-muted); }
+.minute-chart-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.minute-chart-dot { fill: var(--card); stroke: var(--sun); stroke-width: 2; }
+/* The photo shown above: eases along the line instead of jumping. */
+.minute-chart-now { transition: transform 400ms var(--ease-out); pointer-events: none; }
+.minute-chart-now line { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
+.minute-chart-now circle { fill: var(--sun); stroke: var(--card); stroke-width: 2; transition: cy 400ms var(--ease-out); }
+.minute-chart-tip { pointer-events: none; }
+.minute-chart-hint { color: var(--text-muted); font-size: 11px; margin-top: 2px; }
 .zoom-setting { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .chart-hint { color: var(--text-muted); font-size: 0.85em; margin: 0 0 8px; }
 

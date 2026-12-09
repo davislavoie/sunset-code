@@ -185,7 +185,7 @@ function DayView({ date, goTo, allData, camera, admin, best }) {
           <div ref={heroRef} className="detail-scroll-target">
             <SunsetHero shots={dayImages} index={shown} onSelect={setSelected} best={best} camera={camera} date={date} />
           </div>
-          <MinuteChart camera={camera} date={date} dayImages={dayImages} event={event} />
+          <MinuteChart camera={camera} date={date} dayImages={dayImages} current={dayImages[shown]} onSelect={setSelected} event={event} />
           <ForecastCard date={date} dayImages={dayImages} allData={allData} event={event} />
           <div className="detail day-captures">
             <div className="detail-title">

@@ -1,69 +1,123 @@
-// A night's score every minute from 15 min before to 30 min after sunset (sunset_code's minute frames),
-// with each color's share of the photo under it, so a one-minute blow-up shows as a spike.
+// The day's score over time around sunset/sunrise: every capture, plus a frame every minute from 15 min before
+// to 30 min after where sunset_code's minute frames ran. Thin lines under it: each color's share of the photo.
+// A marker follows the photo shown above; clicking a capture's dot shows that photo.
 
 import { useEffect, useState } from "react";
-import { curveLinear } from "@visx/curve";
-import { Grid } from "@/components/charts/grid";
-import { Line, LineChart } from "@/components/charts/line-chart";
-import { ChartTooltip } from "@/components/charts/tooltip";
-import { TooltipContent } from "@/components/charts/tooltip/tooltip-content";
-import { XAxis } from "@/components/charts/x-axis";
-import { YAxis } from "@/components/charts/y-axis";
-import { GRID_STYLE, INSTANT_TOOLTIP } from "./chartTheme.js";
+import { LinePath } from "@visx/shape";
+import { scaleLinear } from "@visx/scale";
+import { ParentSize } from "@visx/responsive";
 import { getJson } from "./api.js";
 import { captureName } from "./DayDetail.jsx";
 import { COLOR_META } from "./ScoreBreakdown.jsx";
 import { COLORS } from "./scoring.js";
 
-const TICKS = [0, 20, 40, 60, 80, 100];
-const ago = (m) => (m === 0 ? "at" : `${Math.abs(m)} min ${m < 0 ? "before" : "after"}`);
+const M = { top: 10, right: 12, bottom: 34, left: 44 };
+const Y_TICKS = [0, 25, 50, 75, 100];
+const when = (m, event) => (m === 0 ? `at ${event}` : `${Math.abs(m)} min ${m < 0 ? "before" : "after"} ${event}`);
 
-/** dayImages: the day's captures, to name the minutes that were also normal captures. */
-export default function MinuteChart({ camera, date, dayImages, event }) {
+/** dayImages: the day's captures (sorted); current: the one shown above; onSelect(index) shows another. */
+export default function MinuteChart({ camera, date, dayImages, current, onSelect, event }) {
   const [rows, setRows] = useState([]);
+  const [hover, setHover] = useState(null);
   useEffect(() => {
     getJson(`/api/minutes?camera=${encodeURIComponent(camera)}&date=${date}`).then(setRows, () => setRows([]));
   }, [camera, date]);
-  if (rows.length < 2) return null;
 
-  const named = new Map(dayImages.map((img) => [img.ts, img.Label]));
-  const points = rows.map((r) => ({
-    date: new Date(r.time),
-    minutes: r.minutes,
-    score: r.score,
-    label: named.get(r.time),
-    ...Object.fromEntries(COLORS.map((c) => [c, 100 * (r[`${c}_coverage`] ?? 0)])),
-  }));
-  const zero = points[0].date.getTime() - points[0].minutes * 60000; // sunset/sunrise
-  const tickDates = [-15, -10, -5, 0, 5, 10, 15, 20, 25, 30].map((m) => new Date(zero + m * 60000));
+  // Minutes are counted from the at-sunset/sunrise capture.
+  const zero = Date.parse(dayImages.find((img) => /^07_/.test(img.Label))?.ts ?? "");
+  if (Number.isNaN(zero)) return null;
+  const minuteOf = (ts) => Math.round((Date.parse(ts) - zero) / 60000);
+
+  const byMinute = new Map();
+  for (const r of rows) {
+    byMinute.set(minuteOf(r.time), { score: r.score, colors: COLORS.map((c) => 100 * (r[`${c}_coverage`] ?? 0)) });
+  }
+  dayImages.forEach((img, index) => {
+    const b = img.Breakdown;
+    byMinute.set(minuteOf(img.ts), {
+      score: img["HSV Score"] ?? img.Score,
+      colors: COLORS.map((c) => 100 * (b?.[`${c}_coverage`] ?? 0)),
+      label: img.Label,
+      index,
+    });
+  });
+  const points = [...byMinute].map(([minutes, p]) => ({ minutes, ...p })).sort((a, b) => a.minutes - b.minutes);
+  if (points.length < 2) return null;
+
   const best = points.reduce((a, b) => (b.score > a.score ? b : a));
-  const tipRows = (p) => [
-    { color: "var(--sun)", label: "Score", value: `${p.score.toFixed(1)}%` },
-    ...COLORS.map((c) => ({ color: COLOR_META[c].swatch, label: COLOR_META[c].label, value: `${p[c].toFixed(1)}%` })),
-  ];
+  const now = current ? points.find((p) => p.minutes === minuteOf(current.ts)) : null;
+  const first = points[0].minutes, last = points.at(-1).minutes;
+  const xTicks = [];
+  for (let m = Math.ceil(first / 15) * 15; m <= last; m += 15) xTicks.push(m);
 
   return (
     <div className="detail minute-chart">
       <div className="detail-title">
-        <h3>Every minute</h3>
-        <span>{`Peak ${best.score.toFixed(1)}% ${ago(best.minutes)} ${event} · lines under it: each color's share of the photo`}</span>
+        <h3>{`Score through the ${event}`}</h3>
+        <span>{`Peak ${best.score.toFixed(1)}% ${when(best.minutes, event)}${rows.length ? " · a frame every minute from 15 before to 30 after" : ""}`}</span>
+      </div>
+      <div className="minute-chart-legend">
+        <span><i style={{ background: "var(--sun)" }} /> Score</span>
+        {COLORS.map((c, k) => <span key={c}><i style={{ background: COLOR_META[c].swatch }} /> {COLOR_META[c].label} {k === 0 ? "(% of photo)" : ""}</span>)}
       </div>
       <div className="minute-chart-plot">
-        <LineChart data={points} aspectRatio="" className="h-full" margin={{ left: 40, right: 16, top: 12 }} yDomain={[0, 100]}>
-          <Grid {...GRID_STYLE} horizontal rowTickValues={TICKS} />
-          {COLORS.map((c) => (
-            <Line key={c} dataKey={c} stroke={COLOR_META[c].swatch} strokeWidth={1} curve={curveLinear} />
-          ))}
-          <Line dataKey="score" stroke="var(--sun)" strokeWidth={2} curve={curveLinear} />
-          <YAxis tickValues={TICKS} formatValue={(v) => `${v}`} />
-          <XAxis tickDates={tickDates} formatTick={(d) => { const m = Math.round((d - zero) / 60000); return m === 0 ? event : `${m > 0 ? "+" : ""}${m}`; }} />
-          <ChartTooltip
-            {...INSTANT_TOOLTIP}
-            showDatePill={false}
-            rows={tipRows}
-            content={({ point: p }) => <TooltipContent title={p.label ? captureName(p.label, event) : `${ago(p.minutes)} ${event}`} rows={tipRows(p)} />}
-          />
-        </LineChart>
+        <ParentSize>
+          {({ width, height }) => {
+            if (!width) return null;
+            const x = scaleLinear({ domain: [first, last], range: [M.left, width - M.right] });
+            const y = scaleLinear({ domain: [0, 100], range: [height - M.bottom, M.top] });
+            const nearest = (e) => {
+              const m = x.invert(e.clientX - e.currentTarget.getBoundingClientRect().left);
+              return points.reduce((a, b) => (Math.abs(b.minutes - m) < Math.abs(a.minutes - m) ? b : a));
+            };
+            return (
+              <>
+                <svg width={width} height={height} onMouseMove={(e) => setHover(nearest(e))} onMouseLeave={() => setHover(null)}
+                  onClick={(e) => { const p = nearest(e); if (p.index != null) onSelect?.(p.index); }}>
+                  {Y_TICKS.map((t) => (
+                    <g key={t}>
+                      <line className="hsv-hist-grid" x1={M.left} x2={width - M.right} y1={y(t)} y2={y(t)} />
+                      <text className="hsv-hist-tick" x={M.left - 6} y={y(t) + 3} textAnchor="end">{t}</text>
+                    </g>
+                  ))}
+                  {xTicks.map((t) => (
+                    <g key={t}>
+                      <line className="hsv-hist-grid" x1={x(t)} x2={x(t)} y1={M.top} y2={height - M.bottom} />
+                      <text className="hsv-hist-tick" x={x(t)} y={height - M.bottom + 13} textAnchor="middle">{t === 0 ? event : t > 0 ? `+${t}` : t}</text>
+                    </g>
+                  ))}
+                  <text className="hsv-hist-axis-label" x={(M.left + width - M.right) / 2} y={height - 3} textAnchor="middle">{`Minutes from ${event}`}</text>
+                  <text className="hsv-hist-axis-label" transform={`translate(11 ${(M.top + height - M.bottom) / 2}) rotate(-90)`} textAnchor="middle">Score (0-100)</text>
+
+                  {COLORS.map((c, k) => (
+                    <LinePath key={c} data={points} x={(p) => x(p.minutes)} y={(p) => y(p.colors[k])} stroke={COLOR_META[c].swatch} strokeWidth={1} strokeOpacity={0.7} />
+                  ))}
+                  <LinePath data={points} x={(p) => x(p.minutes)} y={(p) => y(p.score)} stroke="var(--sun)" strokeWidth={2} />
+                  {points.filter((p) => p.label).map((p) => (
+                    <circle key={p.minutes} className="minute-chart-dot" cx={x(p.minutes)} cy={y(p.score)} r={3.5} />
+                  ))}
+
+                  {/* The photo shown above: slides along when you click through them. */}
+                  {now && (
+                    <g className="minute-chart-now" style={{ transform: `translate(${x(now.minutes)}px, 0)` }}>
+                      <line x1={0} x2={0} y1={M.top} y2={height - M.bottom} />
+                      <circle cx={0} cy={y(now.score)} r={5.5} />
+                    </g>
+                  )}
+                  {hover && <line className="hsv-hist-cursor" x1={x(hover.minutes)} x2={x(hover.minutes)} y1={M.top} y2={height - M.bottom} />}
+                </svg>
+                {hover && (
+                  <div className="scatter-tip minute-chart-tip" style={x(hover.minutes) > width / 2 ? { right: width - x(hover.minutes) + 10, top: 4 } : { left: x(hover.minutes) + 10, top: 4 }}>
+                    <div className="scatter-tip-title">{hover.label ? captureName(hover.label, event) : when(hover.minutes, event)}</div>
+                    <div><span>Score</span><b>{`${hover.score.toFixed(1)}%`}</b></div>
+                    {COLORS.map((c, k) => <div key={c}><span>{COLOR_META[c].label}</span><b>{`${hover.colors[k].toFixed(1)}%`}</b></div>)}
+                    {hover.index != null && <div className="minute-chart-hint">Click to show this photo</div>}
+                  </div>
+                )}
+              </>
+            );
+          }}
+        </ParentSize>
       </div>
     </div>
   );
