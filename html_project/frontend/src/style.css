@@ -465,14 +465,20 @@ main#content {
 .week-meta, .week-empty { font-size: 0.8em; color: var(--text-muted); }
 .week-card .bubble { align-self: flex-start; text-transform: capitalize; }
 /* Mini score-through-sunset line at the bottom of each card (MinuteChart.jsx ScoreSparkline). */
-.week-spark { display: block; width: 100%; height: auto; margin-top: auto; overflow: visible; }
+.week-spark-wrap { margin: auto 0 0; display: grid; grid-template-columns: auto 1fr; column-gap: 4px; font-size: 10px; color: var(--text-muted); }
+.week-spark-wrap figcaption { grid-column: 1 / -1; margin-bottom: 2px; font-size: 11px; color: var(--text-secondary); }
+.week-spark-y { display: flex; flex-direction: column; justify-content: space-between; text-align: right; line-height: 1; }
+.week-spark-x { grid-column: 2; position: relative; height: 12px; }
+.week-spark-x span { position: absolute; top: 1px; }
+.week-spark-x span:first-child { left: 0; }
+.week-spark-x span + span { transform: translateX(-50%); }
+.week-spark { display: block; width: 100%; height: auto; overflow: visible; }
 .week-spark polyline { fill: none; stroke: var(--sun); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .week-spark circle { fill: var(--sun); }
 .week-spark-zero { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; }
 .week-stats { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; margin: 0; font-size: 0.8em; }
 .week-stats dt { color: var(--text-muted); }
 .week-stats dd { margin: 0; text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
-.week-grid + .cal-inline-detail { margin-top: 16px; }
 
 /* Too narrow for seven columns: one day per row, photo on the left. */
 @media (max-width: 1100px) {

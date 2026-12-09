@@ -136,11 +136,17 @@ export function ScoreSparkline({ dayImages, event }) {
   const x = (m) => ((m + 120) / 150) * 150, y = (s) => 38 - (s / 100) * 34;
   const best = points.reduce((a, b) => (b.score > a.score ? b : a));
   return (
-    <svg className="week-spark" viewBox="0 0 150 40" role="img"
-      aria-label={`Score through the ${event}: peak ${best.score.toFixed(0)}%`}>
-      <line className="week-spark-zero" x1={x(0)} x2={x(0)} y1={0} y2={40} />
-      <polyline points={points.map((p) => `${x(p.minutes)},${y(p.score)}`).join(" ")} />
-      <circle cx={x(best.minutes)} cy={y(best.score)} r={2.5} />
-    </svg>
+    <figure className="week-spark-wrap">
+      <figcaption>{`Score through the ${event}`}</figcaption>
+      <div className="week-spark-y" aria-hidden="true"><span>100</span><span>0</span></div>
+      <svg className="week-spark" viewBox="0 0 150 40" role="img"
+        aria-label={`Score through the ${event}: peak ${best.score.toFixed(0)}%`}>
+        <line className="week-spark-zero" x1={x(0)} x2={x(0)} y1={0} y2={40} />
+        <polyline points={points.map((p) => `${x(p.minutes)},${y(p.score)}`).join(" ")} />
+        <circle cx={x(best.minutes)} cy={y(best.score)} r={2.5} />
+      </svg>
+      {/* x labels at -2 h, -1 h and the event (120/150 of the way across; the line runs on to +30 min) */}
+      <div className="week-spark-x" aria-hidden="true"><span>−2h</span><span style={{ left: "40%" }}>−1h</span><span style={{ left: "80%" }}>{event}</span></div>
+    </figure>
   );
 }

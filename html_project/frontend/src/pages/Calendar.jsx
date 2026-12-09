@@ -113,7 +113,7 @@ export default function Calendar({ data, camera, onLoadToHsv, admin = false }) {
 
       {view === "day" && <DayView key={date} {...viewProps} camera={camera} admin={admin} best={rankedByDate.get(date)} />}
       {view === "week" && (
-        <WeekView {...viewProps} rankedByDate={rankedByDate} expanded={expanded} setExpanded={(d) => update({ open: d })} />
+        <WeekView {...viewProps} rankedByDate={rankedByDate} openDay={(d) => update({ view: "day", date: d, open: null })} />
       )}
       {view === "year" && <YearView {...viewProps} />}
       {view === "month" && (
@@ -267,7 +267,7 @@ export function CaptureCard({ img, camera, admin = false, event = "sunset", sele
 // Week view -- one card per day, a cut-down Day view: the best shot, its score, the 1 hr
 // forecast and the weather. A card opens that day's captures under the week (as in the month view).
 // ---------------------------------------------------------------------------
-function WeekView({ date, goTo, byDate, rankedByDate, allData, onLoadToHsv, permalinkFor, expanded, setExpanded }) {
+function WeekView({ date, goTo, byDate, rankedByDate, allData, openDay }) {
   const focus = fromISODate(date);
   const weekStart = new Date(focus);
   weekStart.setDate(focus.getDate() - focus.getDay());
@@ -290,7 +290,6 @@ function WeekView({ date, goTo, byDate, rankedByDate, allData, onLoadToHsv, perm
     const captures = allData.filter((img) => img.Date === iso);
     return { iso, weekday, day: dayDate.getDate(), shot, captures, image: shot?.["Raw Image"] ?? shot?.Image };
   });
-  const open = days.find((d) => d.iso === expanded && d.shot);
 
   const fmt = (d) => d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
 
@@ -320,7 +319,6 @@ function WeekView({ date, goTo, byDate, rankedByDate, allData, onLoadToHsv, perm
               </div>
             );
           }
-          const toggle = () => setExpanded(iso === expanded ? null : iso);
           const w = shot.Weather;
           const call = forecasts.get(iso)?.call;
           const stats = [
@@ -331,15 +329,15 @@ function WeekView({ date, goTo, byDate, rankedByDate, allData, onLoadToHsv, perm
           return (
             <div
               key={iso}
-              className={`week-card has-image${iso === today ? " today" : ""}${iso === expanded ? " selected" : ""}`}
+              className={`week-card has-image${iso === today ? " today" : ""}`}
               role="button"
               tabIndex={0}
-              aria-expanded={iso === expanded}
-              onClick={toggle}
+              aria-label={`Open ${weekday} ${iso}`}
+              onClick={() => openDay(iso)}
               onKeyDown={(e) => {
                 if (e.key !== "Enter" && e.key !== " ") return;
                 e.preventDefault();
-                toggle();
+                openDay(iso);
               }}
             >
               {head}
@@ -369,19 +367,6 @@ function WeekView({ date, goTo, byDate, rankedByDate, allData, onLoadToHsv, perm
           );
         })}
       </div>
-      {open && (
-        <div className="cal-inline-detail">
-          <DayDetail
-            key={open.iso}
-            date={open.iso}
-            start={open.image}
-            allData={allData}
-            onClose={() => setExpanded(null)}
-            onLoadToHsv={onLoadToHsv}
-            permalink={permalinkFor(open.iso)}
-          />
-        </div>
-      )}
     </div>
   );
 }
