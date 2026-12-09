@@ -2296,6 +2296,7 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
 /* Score Tracker (bklit line chart) */
 .score-chart { height: 420px; cursor: pointer; }
 .minute-chart-plot { height: 240px; }
+.zoom-setting { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .chart-hint { color: var(--text-muted); font-size: 0.85em; margin: 0 0 8px; }
 
 /* ---- Sliders (RangeSlider.jsx, Base UI Slider) ---- */

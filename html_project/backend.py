@@ -68,6 +68,7 @@ def fetch_camera_data(camera_tag):
     sunset_data = []
     all_data = []
     days = {}  # date -> [(point, data_item)] for picking each day's best shot
+    zooms = {**ZOOMED_DAYS.get(camera_tag, {}), **day_zooms(camera_tag)}  # admin settings win over the defaults
 
     for point in results.get_points():
         # 11_ranked / 12_histogram points are the pipeline's old ranked images; the best shot is worked
@@ -80,7 +81,7 @@ def fetch_camera_data(camera_tag):
         time_str = dt_local.strftime("%I:%M %p")
 
         hsv_score = 0 if point["score"] is None else point["score"]
-        zoom = ZOOMED_DAYS.get(camera_tag, {}).get(date_str, 0)
+        zoom = zooms.get(date_str, 0)
         data_item = {
             "Date": date_str,
             "Time": time_str,
@@ -189,6 +190,15 @@ ZOOMED_DAYS = {
     # 09-23, 09-24 and 10-06 are only slightly zoomed (~1.2-1.3x), so they get a smaller offset.
     "wcax_tower_sunset": {"2026-09-14": -40, "2026-09-23": -15, "2026-09-24": -15, "2026-10-06": -15},
 }
+
+
+ZOOM_OFFSETS = (0, -15, -40)  # not zoomed, slightly zoomed (~1.2-1.3x), zoomed in on the sun (~3-4x)
+
+
+def day_zooms(camera):
+    """Zoom offsets set by an admin on the Day view (day_zoom measurement), {date: offset}."""
+    rows = client.query("SELECT zoom FROM day_zoom WHERE camera = $camera", bind_params={"camera": camera}).get_points()
+    return {r["time"][:10]: int(r["zoom"]) for r in rows}
 
 
 def shown_score(hsv, point, zoom=0):
@@ -419,6 +429,23 @@ def parse_env_file(filepath):
                 key, value = line.split("=", 1)
                 config[key.strip()] = value.strip()
     return config
+
+
+@app.route("/api/admin/zoom", methods=["POST"])
+def set_zoom():
+    """Set a day's zoom offset (0, -15 or -40) for one camera; it replaces any ZOOMED_DAYS default."""
+    body = request.json or {}
+    camera, date, zoom = body.get("camera"), body.get("date"), body.get("zoom")
+    if zoom not in ZOOM_OFFSETS or not isinstance(camera, str):
+        return jsonify({"error": f"camera and zoom (one of {ZOOM_OFFSETS}) required"}), 400
+    try:
+        datetime.strptime(date or "", "%Y-%m-%d")
+    except ValueError:
+        return jsonify({"error": "date must look like 2026-10-27"}), 400
+    client.write_points([{"measurement": "day_zoom", "tags": {"camera": camera}, "time": f"{date}T00:00:00Z",
+                          "fields": {"zoom": float(zoom)}}])
+    _cache.pop(camera, None)
+    return jsonify({"ok": True})
 
 
 @app.route("/api/admin/thumb", methods=["POST"])

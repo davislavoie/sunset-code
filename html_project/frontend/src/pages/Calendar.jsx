@@ -7,6 +7,7 @@ import { useSearchParams } from "react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { dayPath, thumb as small, useDocumentTitle } from "../api.js";
 import DayDetail, { captureName } from "../DayDetail.jsx";
+import Dropdown from "../Dropdown.jsx";
 import { ForecastCard } from "../Forecast.jsx";
 import { CALL_TONE, horizonOf } from "../forecast.js";
 import Img, { SIZES, sizeForLabel } from "../Img.jsx";
@@ -190,6 +191,7 @@ function DayView({ date, goTo, allData, camera, admin, best }) {
             <div className="detail-title">
               <h3>All captures</h3>
               <span>{`${dayImages.length} from ${title}`}</span>
+              {admin && <ZoomSetting camera={camera} date={date} zoom={dayImages[0].Zoom ?? 0} />}
             </div>
             <div className="day-view-grid">
             {dayImages.map((img, i) => (
@@ -210,6 +212,29 @@ function DayView({ date, goTo, allData, camera, admin, best }) {
           </div>
         </>
       )}
+    </div>
+  );
+}
+
+// Admin: take points off a day the camera was zoomed in (the sky fills the frame, so colors score too high).
+const ZOOMS = { "Not zoomed": 0, "Slightly zoomed (−15)": -15, "Zoomed in (−40)": -40 };
+
+function ZoomSetting({ camera, date, zoom }) {
+  const [error, setError] = useState(null);
+  const save = async (label) => {
+    setError(null);
+    const res = await fetch("/api/admin/zoom", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ camera, date, zoom: ZOOMS[label] }),
+    }).catch((e) => ({ ok: false, statusText: e.message }));
+    if (!res.ok) return setError(`Couldn't save: ${res.statusText || res.status}`);
+    location.reload(); // every score on the page changes
+  };
+  return (
+    <div className="zoom-setting">
+      <Dropdown label="Zoom" options={Object.keys(ZOOMS)} value={Object.keys(ZOOMS).find((k) => ZOOMS[k] === zoom) ?? "Not zoomed"} onChange={save} />
+      {error && <span className="error">{error}</span>}
     </div>
   );
 }
