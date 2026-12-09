@@ -7,6 +7,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { thumb } from "./api.js";
 import Img, { sizeForLabel } from "./Img.jsx";
 import { Zoomable } from "./lightbox.jsx";
+import MinuteChart from "./MinuteChart.jsx";
 import { FlagPill, GlassPill } from "./Thumbs.jsx";
 import Tip from "./Tip.jsx";
 
@@ -25,8 +26,9 @@ export function captureName(label, event = "sunset") {
   return name.split(".")[0];
 }
 
-/** start: the image url to open on (the photo that was clicked); the day's first frame otherwise. */
-export default function DayDetail({ date, allData, onClose, onLoadToHsv, permalink, start }) {
+/** start: the image url to open on (the photo that was clicked); the day's first frame otherwise.
+ *  camera: shows the score-through-sunset chart under the photo, following the capture shown (Ranked). */
+export default function DayDetail({ date, allData, onClose, onLoadToHsv, permalink, start, camera }) {
   const dateImages = allData.filter((img) => img.Date === date);
   const images = [
     ...dateImages.filter((img) => !isSpecial(img)).sort((a, b) => (a.ts < b.ts ? -1 : 1)),
@@ -88,6 +90,8 @@ export default function DayDetail({ date, allData, onClose, onLoadToHsv, permali
         </Tip>
         <div className="hero-count">{`${i + 1} / ${images.length}`}</div>
       </div>
+
+      {camera && <MinuteChart camera={camera} date={date} dayImages={images} current={current} onSelect={setIndex} event={event} />}
 
       <div className="detail-strip-title">All captures from {date}</div>
       <div className="thumb-strip" style={{ gridTemplateColumns: `repeat(${images.length}, 1fr)` }}>

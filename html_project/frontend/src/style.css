@@ -695,6 +695,11 @@ button {
 }
 .rank-media-empty { color: var(--text-muted); font-size: 0.85em; }
 .ranking-title span { color: var(--text-muted); font-weight: 500; }
+/* Mini score-through-sunset line in the row header (MinuteChart.jsx ScoreSparkline). */
+.ranking-spark { width: 200px; padding-left: 14px; border-left: 1px solid var(--border); }
+.ranking-spark .week-spark-wrap span, .ranking-spark .week-spark-wrap figcaption { font-weight: 400; }
+/* Full chart inside a Ranked row's expanded captures: part of that card, not a card of its own. */
+.detail .minute-chart { margin: 12px 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
 .ranking-row {
   display: grid;
   /* photo + color picker, HSV histogram, clouds, weather */

@@ -7,6 +7,7 @@ import { dayPath, getJson } from "../api.js";
 import DayDetail, { captureName } from "../DayDetail.jsx";
 import { ForecastMetric } from "../Forecast.jsx";
 import HsvHistogram from "../HsvHistogram.jsx";
+import { ScoreSparkline } from "../MinuteChart.jsx";
 import Reveal from "../Reveal.jsx";
 import ScoreOverlay from "../ScoreOverlay.jsx";
 import { CloudProfile, WeatherStats, cloudSource, cloudTowardSun, thicknessNote } from "../Weather.jsx";
@@ -128,6 +129,7 @@ function RankingRow({ row, camera, votes, onVoted, event, allData, onLoadToHsv }
             <GlassPill glass={row.Glass} hsv={row["HSV Score"]} />
           </div>
           <ForecastMetric date={row.Date} allData={allData} />
+          <div className="ranking-spark"><ScoreSparkline dayImages={allData.filter((img) => img.Date === row.Date)} event={event} /></div>
           <div className="ranking-actions">
             <button className="btn" aria-expanded={showDay} onClick={() => setShowDay(!showDay)}>
               {showDay ? "Hide captures" : "Expand all captures"}
@@ -157,7 +159,7 @@ function RankingRow({ row, camera, votes, onVoted, event, allData, onLoadToHsv }
         </div>
       </div>
       <Reveal show={showDay}>
-        <DayDetail date={row.Date} start={rawUrl} allData={allData} onClose={() => setShowDay(false)} onLoadToHsv={onLoadToHsv} />
+        <DayDetail date={row.Date} start={rawUrl} allData={allData} camera={camera} onClose={() => setShowDay(false)} onLoadToHsv={onLoadToHsv} />
       </Reveal>
     </>
   );
