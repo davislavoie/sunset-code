@@ -1,4 +1,6 @@
 # Use this file if you have an existing InfluxDB and photos folder.
+# Photos live in PICTURES_HOST_DIR (.env), default ~/Pictures. A missing folder stops the containers
+# instead of writing to the system drive, e.g. when the photo drive isn't mounted.
 # Run with: docker compose -f docker-compose.existing-infra.yml up -d --build --remove-orphans
 
 services:
@@ -16,7 +18,11 @@ services:
     working_dir: /pictures
     command: ["python3", "-m", "http.server", "8080"]
     volumes:
-      - ${HOME}/Pictures:/pictures:ro
+      - type: bind
+        source: ${PICTURES_HOST_DIR:-${HOME}/Pictures}
+        target: /pictures
+        read_only: true
+        bind: {create_host_path: false}
     ports:
       - "8080:8080"
 
@@ -33,7 +39,10 @@ services:
       PICTURES_DIR: /pictures
       IMAGE_BASE_URL: ${IMAGE_BASE_URL:-http://localhost:8080}
     volumes:
-      - ${HOME}/Pictures:/pictures
+      - type: bind
+        source: ${PICTURES_HOST_DIR:-${HOME}/Pictures}
+        target: /pictures
+        bind: {create_host_path: false}
 
   capture-btv_echo_cam:
     build: .   # the one shared image (Dockerfile); its default command is the capture loop
@@ -48,7 +57,10 @@ services:
       PICTURES_DIR: /pictures
       IMAGE_BASE_URL: ${IMAGE_BASE_URL:-http://localhost:8080}
     volumes:
-      - ${HOME}/Pictures:/pictures
+      - type: bind
+        source: ${PICTURES_HOST_DIR:-${HOME}/Pictures}
+        target: /pictures
+        bind: {create_host_path: false}
 
   capture-wcax_tower_sunrise:
     build: .   # the one shared image (Dockerfile); its default command is the capture loop
@@ -63,7 +75,10 @@ services:
       PICTURES_DIR: /pictures
       IMAGE_BASE_URL: ${IMAGE_BASE_URL:-http://localhost:8080}
     volumes:
-      - ${HOME}/Pictures:/pictures
+      - type: bind
+        source: ${PICTURES_HOST_DIR:-${HOME}/Pictures}
+        target: /pictures
+        bind: {create_host_path: false}
 
   capture-wcax_tower_sunset:
     build: .   # the one shared image (Dockerfile); its default command is the capture loop
@@ -78,7 +93,10 @@ services:
       PICTURES_DIR: /pictures
       IMAGE_BASE_URL: ${IMAGE_BASE_URL:-http://localhost:8080}
     volumes:
-      - ${HOME}/Pictures:/pictures
+      - type: bind
+        source: ${PICTURES_HOST_DIR:-${HOME}/Pictures}
+        target: /pictures
+        bind: {create_host_path: false}
 
   dashboard:
     build: .
@@ -91,7 +109,7 @@ services:
       INFLUXDB_HOST: influxdb
       INFLUXDB_PORT: "8086"
       IMAGE_BASE_URL: ${IMAGE_BASE_URL:-http://localhost:8080}
-      PICTURES_PATH: ${HOME}/Pictures
+      PICTURES_PATH: ${PICTURES_HOST_DIR:-${HOME}/Pictures}
       REBUILD_WEBHOOK_URL: http://rebuild-webhook:9999/rebuild
       REBUILD_TOKEN: ${REBUILD_TOKEN:-changeme}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}   # in .env; gates /admin and /api/admin
@@ -99,7 +117,11 @@ services:
       - ./config:/app/config
       - ./docker-compose.existing-infra.yml:/app/docker-compose.yml
       - ./sunset_code:/app/sunset_code:ro   # hsv_score.json: the score's numbers, read live by the dashboard
-      - ${HOME}/Pictures:/pictures:ro   # photos read straight off disk for thumbnails / the image proxy
+      - type: bind   # photos read straight off disk for thumbnails / the image proxy
+        source: ${PICTURES_HOST_DIR:-${HOME}/Pictures}
+        target: /pictures
+        read_only: true
+        bind: {create_host_path: false}
       - thumb-cache:/cache              # thumbnails made from them (/api/thumb)
     ports:
       - "8502:8502"
@@ -140,7 +162,10 @@ services:
       TIMEZONE: ${TIMEZONE:-America/New_York}
       CONFIG_DIR: /app/config        # camera LAT/LON for weather
     volumes:
-      - ${HOME}/Pictures:/pictures   # same folder the capture containers use
+      - type: bind   # same folder the capture containers use
+        source: ${PICTURES_HOST_DIR:-${HOME}/Pictures}
+        target: /pictures
+        bind: {create_host_path: false}
       - ./config:/app/config:ro
 
   rebuild-webhook:
