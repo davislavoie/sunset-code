@@ -5,7 +5,7 @@
 
 services:
   influxdb:
-    image: influxdb:1.8
+    image: influxdb:1.8.10
     restart: unless-stopped
     volumes:
       - influxdb-storage:/var/lib/influxdb
@@ -13,7 +13,7 @@ services:
       - "8086:8086"
 
   imageserver:
-    image: python:3.12-slim
+    image: python:3.12.16-slim-trixie
     restart: unless-stopped
     working_dir: /pictures
     command: ["python3", "-m", "http.server", "8080"]
@@ -130,7 +130,7 @@ services:
   # check to each capture in InfluxDB, applies thumbs up/down, and rescores after a score change.
   # Ollama serves the local vision model for the sky read.
   ollama:
-    image: ollama/ollama:latest   # needs >= 0.12.7 for qwen3-vl
+    image: ollama/ollama:0.40.22   # needs >= 0.12.7 for qwen3-vl
     restart: unless-stopped
     volumes:
       - ollama-models:/root/.ollama
@@ -169,7 +169,7 @@ services:
       - ./config:/app/config:ro
 
   rebuild-webhook:
-    image: docker:cli
+    image: docker:29.10.2-cli
     restart: unless-stopped
     working_dir: /app
     environment:

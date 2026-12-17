@@ -1,6 +1,6 @@
 services:
   influxdb:
-    image: influxdb:1.8
+    image: influxdb:1.8.10
     restart: unless-stopped
     environment:
       INFLUXDB_DB: sunset_images
@@ -10,7 +10,7 @@ services:
       - "8086:8086"
 
   imageserver:
-    image: python:3.12-slim
+    image: python:3.12.16-slim-trixie
     restart: unless-stopped
     working_dir: /pictures
     command: ["python3", "-m", "http.server", "8080"]
