@@ -16,6 +16,10 @@ Inputs are only what's known at that shot (analysis/REPORT.md, analysis/horizons
 predict_coefs.json (fitted by analysis/horizons.py) holds one straight line per horizon for each
 feature set, best first; a shot uses the first set it has every input for (no GOES or ICON yet:
 the plain weather line). The day's actual score is its best shot from 15m pre to 30m post.
+
+At the 2h and 1h shots the bucket-first forecast (buckets.py, bucket_model.json) takes over when its file is
+there, for days after the ones it was trained on (so the dashboard's accuracy stays honest). It also writes
+bucket_forecast (the likeliest sunset bucket) and bucket_probs (JSON: {bucket: chance}).
 """
 
 import bisect
@@ -23,7 +27,7 @@ import json
 import logging
 from pathlib import Path
 
-from . import store
+from . import buckets, store
 
 log = logging.getLogger(__name__)
 
@@ -88,8 +92,24 @@ def daily_bests(points):
     return best
 
 
+def bucket_forecast(model, horizon, point, camera, shot_pct, one_h, day):
+    """(pct 0..1, variant name, extra fields) from the bucket model, or None where it doesn't apply."""
+    if not model or str(day) <= model.get("trained_through", ""):
+        return None
+    # Only the 1h shot itself may use the 1h sky read: at 2h it hasn't happened yet.
+    x = buckets.features(point, camera, 100 * shot_pct, one_h if horizon == "02_1h_pre" else None)
+    found = buckets.pick(model, horizon, x)
+    if not found:
+        return None
+    name, spec = found
+    pct, probs = buckets.forecast(spec, x)
+    return pct, name, {"bucket_forecast": max(probs, key=probs.get),
+                       "bucket_probs": json.dumps({b: round(v, 3) for b, v in probs.items()})}
+
+
 def fill(client, camera, since=None, before=None, refill=False):
     """Add the forecast to pre shots that have weather but no forecast yet."""
+    model = buckets.load()
     points = store.captures(client, camera)
     bests = daily_bests(points)
     writes = []
@@ -101,11 +121,16 @@ def fill(client, camera, since=None, before=None, refill=False):
         if len(history) < MIN_DAYS:
             continue
         seen = 0
+        one_h = next((p for p in day_points if label_of(p) == "02_1h_pre"), None)
         for p in sorted((p for p in day_points if label_of(p)), key=lambda p: HORIZONS.index(label_of(p))):
             # A shot that can't be the day's best (thumbs down, blocked view) counts as 0, as on the dashboard.
             shot = 0 if store.exclusion(p) else p.get("score") or 0
             seen = max(seen, shot)
             pct, used = forecast(label_of(p), features(p, percentile(history, shot), percentile(history, seen)))
+            extra = {}
+            if pct is not None and (b := bucket_forecast(model, label_of(p), p, camera, percentile(history, shot),
+                                                         one_h, day)):
+                pct, used, extra = b
             # Redo a forecast only when asked, or when a better input set has arrived since (e.g. GOES
             # was late); forecasts from before predicted_with existed are kept as they were made.
             done = p.get("predicted_pct") is not None and p.get("predicted_with", used) == used
@@ -114,7 +139,7 @@ def fill(client, camera, since=None, before=None, refill=False):
             score = history[min(len(history) - 1, int(pct * len(history)))]
             writes.append(store.field_point(p, {"predicted_pct": round(100 * pct, 1),
                                                 "predicted_score": round(float(score), 2),
-                                                "predicted_call": call(pct), "predicted_with": used}))
+                                                "predicted_call": call(pct), "predicted_with": used, **extra}))
     if writes:
         client.write_points(writes, batch_size=1000)
     log.info("%s: forecast added to %d pre shots", camera, len(writes))

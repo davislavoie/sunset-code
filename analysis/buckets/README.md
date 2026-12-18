@@ -79,7 +79,9 @@ Readings at 1 h before, 326 days (since 2026-09-16). Spearman ρ with the HSV pe
 ## 3. Forecasts compared (full history, ~780 days, leave-one-month-out)
 
 "sky_a" = the camera's own sky type at the 1h shot (from the tagger). Live, it would need a vision call on the 1h
-photo, like the existing qwen `sky_*` step.
+photo, like the existing qwen `sky_*` step. **Correction:** the 2h "+ sky_a" figures used the 1h shot's tag, which
+doesn't exist yet at 2h, so they are not a fair 2h forecast. At 2h, read the rows without sky_a. The live model uses
+the sky read at the 1h shot only.
 
 | model | 2h ρ / AUC (HSV) | 1h ρ / AUC (HSV) | 1h ρ beauty | 2h ρ your rank | 1h ρ your rank |
 |---|---|---|---|---|---|
@@ -134,6 +136,42 @@ GOES cloud along the sun line > 15%
    how you rank.
 5. **Retag new days** (it takes minutes with the agents) and rerun `bucket_models.py`. Puffy and towering
    need more examples.
+
+## Live (wired in 2026-12-17)
+
+- **`ai_analysis/fan.py`**: the 3-line ICON fan summaries (`fan_clear`, `fan_spread_tot`, ...) on every capture.
+  - `watch` does the last 3 days.
+  - `python -m ai_analysis fan --camera all --since ...` does history; it was backfilled from 2026-09-23.
+  - The historical-forecast API was rate-limiting, so it falls back to the plain forecast API (last ~85 days).
+- **`ai_analysis/skytype.py`**: qwen reads the sky type on each day's 1h shot (sunset cameras) and on its best
+  shot once the window is over. Fields: `sky_type`, `sky_bucket`, `sky_type_cover`, `sky_type_gap`,
+  `sky_type_model`.
+  - The tags here were imported onto history's best shots: `skytype --import analysis/buckets/sky_tags.csv`.
+  - Backfilling the 1h shots with qwen takes about 70 s per shot.
+- **`ai_analysis/buckets.py` + `bucket_model.json`**: the bucket-first forecast at the 2h and 1h shots.
+  - The trees are exported to JSON and evaluated in plain Python, so the image needs no scikit-learn.
+  - `predict.py` uses it for days after `trained_through`, so the dashboard's hit rates stay honest. It writes
+    `predicted_with = buckets` (or `buckets+sky` at 1h once that variant exists), `bucket_forecast` and
+    `bucket_probs`.
+- **`train_live.py`** fits it from the InfluxDB export with the live feature code.
+  - It refuses to export unless the plain-Python evaluator matches scikit-learn on every row.
+  - Leave-one-month-out, live features, 740 days:
+
+  | | 2h ρ HSV | 1h ρ HSV | 2h ρ your rank | 1h ρ your rank |
+  |---|---|---|---|---|
+  | previous forecast | 0.591 | 0.647 | 0.178 | 0.229 |
+  | buckets | **0.614** | **0.677** | **0.291** | **0.278** |
+
+  - The `buckets+sky` variant (1h, using qwen's read) is fitted automatically once 300+ 1h shots have one.
+  - To retrain:
+    1. Re-export `sunset_images` (and `my_rank`) to `analysis_export/`.
+    2. Run `python analysis/buckets/train_live.py`.
+    3. Rebuild ai-analysis.
+- **Dashboard (Calendar → Day → Forecast):**
+  - A "Sky bucket" column: the likeliest bucket and its chance, all buckets in the tooltip, and at 1h what the
+    camera sees.
+  - The header adds the evening's actual bucket and its rank among earlier evenings of that bucket.
+  - The Ranking page's 1 hr forecast shows the forecast bucket.
 
 ## Caveats
 

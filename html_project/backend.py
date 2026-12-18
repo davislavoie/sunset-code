@@ -3,6 +3,7 @@ from influxdb import InfluxDBClient
 from datetime import datetime, timedelta
 from urllib.parse import quote, unquote, urlsplit
 from pathlib import Path
+import json
 import os
 import pytz
 import time
@@ -100,6 +101,7 @@ def fetch_camera_data(camera_tag):
             "Weather": weather_fields(point),
             "Forecast": forecast_fields(point),
             "Sky": sky_fields(point),
+            "SkyType": sky_type_fields(point),
             "Horizon": point.get("horizon"),  # where rank_sunset cut the sky (share of the height)
         }
 
@@ -234,8 +236,23 @@ def forecast_fields(point):
     """Sunset forecast ai_analysis/predict.py writes on each pre shot, or None."""
     if point.get("predicted_pct") is None:
         return None
-    return {"pct": point["predicted_pct"], "score": point.get("predicted_score"), "call": point.get("predicted_call"),
-            "with": point.get("predicted_with")}
+    out = {"pct": point["predicted_pct"], "score": point.get("predicted_score"), "call": point.get("predicted_call"),
+           "with": point.get("predicted_with")}
+    if point.get("bucket_forecast"):  # bucket-first forecast (ai_analysis/buckets.py) on the 2h / 1h shots
+        try:
+            probs = json.loads(point.get("bucket_probs") or "{}")
+        except ValueError:
+            probs = {}
+        out.update(bucket=point["bucket_forecast"], probs=probs)
+    return out
+
+
+def sky_type_fields(point):
+    """The sky type of a shot (ai_analysis/skytype.py): on the 1h shot what the sky looks like then, on the
+    day's best shot which kind of sunset it was. None if not read."""
+    if not point.get("sky_bucket"):
+        return None
+    return {"type": point.get("sky_type"), "bucket": point["sky_bucket"], "model": point.get("sky_type_model")}
 
 
 def sky_fields(point):

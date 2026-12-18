@@ -11,6 +11,8 @@ after a change to sunset_process.py / hsv_score.json.
   python -m ai_analysis metar    --camera all   # observed airport weather (KBTV METAR) on captures
   python -m ai_analysis sky      --camera all   # vision model reads the band of light on the 1h/45m/30m/15m shots
   python -m ai_analysis band     --camera all   # horizon light band (horizon_lift) on the pre shots, for the forecast
+  python -m ai_analysis fan      --camera all [--since ...] [--before ...]   # ICON cloud on 3 lines toward the sun (fan_*)
+  python -m ai_analysis skytype  --camera all [--limit N] [--import analysis/buckets/sky_tags.csv]   # sky type of the 1h and best shots
   python -m ai_analysis reflect  --camera all   # "Glass lake" badge: mirror score on btv_echo_cam captures
   python -m ai_analysis cleanup  --camera all [--delete]   # list (or remove) entries whose photo you deleted
   python -m ai_analysis rescore  --camera all [--since ...] [--before ...] [--dry-run]   # new HSV scores, in place
@@ -32,7 +34,7 @@ from datetime import date
 import requests
 from influxdb import InfluxDBClient
 
-from . import band, goes, metar, predict, reflect, sky, store, views, weather
+from . import band, fan, goes, metar, predict, reflect, sky, skytype, store, views, weather
 from .ollama import ensure_model
 from .rescore import drop_ranked, rescore
 
@@ -61,7 +63,9 @@ def watch(_args):
         for camera in store.cameras(client):
             # Each step on its own, so e.g. Open-Meteo being down doesn't stop thumbs from applying.
             steps = [lambda: weather.fill(client, camera), lambda: metar.fill(client, camera), lambda: goes.fill(client, camera), lambda: band.fill(client, camera),
+                     lambda: fan.fill(client, camera, recent="3d"),
                      lambda: sky.fill(client, camera, OLLAMA_URL, recent="2d"),
+                     lambda: skytype.fill(client, camera, OLLAMA_URL, recent="2d"),
                      lambda: predict.fill(client, camera),
                      lambda: views.fill_fingerprints(client, camera), lambda: reflect.fill(client, camera)]
             steps.append(lambda: views.apply_bad_views(client, camera))
@@ -149,6 +153,23 @@ def sky_cmd(args):
         sky.fill(client, camera, OLLAMA_URL, limit=args.limit)
 
 
+def fan_cmd(args):
+    client = influx()
+    for camera in camera_list(client, args.camera):
+        fan.fill(client, camera, since=args.since, before=args.before)
+
+
+def skytype_cmd(args):
+    client = influx()
+    if args.import_tags:
+        for camera in camera_list(client, args.camera):
+            skytype.import_tags(client, camera, args.import_tags)
+        return
+    ensure_model(sky.MODEL, OLLAMA_URL)
+    for camera in camera_list(client, args.camera):
+        skytype.fill(client, camera, OLLAMA_URL, limit=args.limit)
+
+
 def band_cmd(args):
     client = influx()
     for camera in camera_list(client, args.camera):
@@ -193,6 +214,13 @@ def main():
     y = sub.add_parser("sky", help="vision model reads the band of light / cloud on the 1h, 45m, 30m, 15m shots (about 40-70 s each on the NUC)")
     y.add_argument("--camera", required=True, help="camera tag, or 'all'")
     y.add_argument("--limit", type=int, help="at most this many shots per camera (newest first)")
+    n = sub.add_parser("fan", help="add ICON cloud along 3 lines toward the sun (fan_*) to captures that lack it")
+    n.add_argument("--camera", required=True, help="camera tag, or 'all'")
+    add_date_range(n)
+    k = sub.add_parser("skytype", help="vision model's sky type on each day's 1h shot and best shot (about 15 s each)")
+    k.add_argument("--camera", required=True, help="camera tag, or 'all'")
+    k.add_argument("--limit", type=int, help="at most this many shots per camera (newest first)")
+    k.add_argument("--import", dest="import_tags", metavar="CSV", help="write hand-checked tags (sky_tags.csv) onto best shots instead")
     b = sub.add_parser("band", help="add the horizon light band (horizon_lift) to the pre shots that lack it")
     b.add_argument("--camera", required=True, help="camera tag, or 'all'")
     x = sub.add_parser("cleanup", help="list (or --delete) entries whose photo file is gone")
@@ -200,7 +228,7 @@ def main():
     x.add_argument("--delete", action="store_true", help="actually remove them (default: just list)")
     args = parser.parse_args()
     commands = {"rescore": rescore_cmd, "drop-ranked": drop_ranked_cmd, "weather": weather_cmd, "predict": predict_cmd,
-                "views": views_cmd, "reflect": reflect_cmd, "band": band_cmd, "sky": sky_cmd, "metar": metar_cmd, "goes": goes_cmd, "cleanup": cleanup_cmd}
+                "views": views_cmd, "reflect": reflect_cmd, "band": band_cmd, "fan": fan_cmd, "skytype": skytype_cmd, "sky": sky_cmd, "metar": metar_cmd, "goes": goes_cmd, "cleanup": cleanup_cmd}
     commands.get(args.command, watch)(args)
 
 

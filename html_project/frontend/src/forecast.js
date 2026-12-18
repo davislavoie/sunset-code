@@ -64,3 +64,42 @@ export function summary(allData) {
   }
   return out;
 }
+
+// ---- Sky buckets (ai_analysis/skytype.py, buckets.py) ----
+// Each evening falls in one of these; a score means different things in each (a 55 is normal for a clear
+// evening, a dud for a canvas one), so a day is also ranked against earlier days of its own bucket.
+export const BUCKETS = {
+  clear: "Clear",
+  canvas: "Cloud canvas",
+  puffy: "Puffy cloud",
+  breakup: "Breakup",
+  grey: "Grey",
+  haze: "Haze / fog",
+  unusable: "No view",
+};
+export const BUCKET_TONE = { clear: "success", canvas: "success", puffy: "success", breakup: "warning", grey: "destructive", haze: "destructive" };
+export const bucketName = (b) => BUCKETS[b] ?? b;
+const MIN_BUCKET_DAYS = 5;
+
+/** {date: bucket} from the sky type read on each day's best sunset-window shot. */
+export function dayBuckets(allData) {
+  const out = {};
+  for (const r of allData) {
+    if (r.SkyType?.bucket && WINDOW.test(baseLabel(r.Label))) out[r.Date] = r.SkyType.bucket;
+  }
+  return out;
+}
+
+/** The day's percentile (0-100) among earlier days of the same bucket, or null with fewer than 5 of them. */
+export function bucketPct(bests, buckets, date) {
+  const b = buckets[date];
+  if (!b || bests[date] == null) return null;
+  const earlier = Object.entries(bests)
+    .filter(([d]) => d < date && buckets[d] === b)
+    .map(([, v]) => v);
+  if (earlier.length < MIN_BUCKET_DAYS) return null;
+  return (100 * earlier.filter((v) => v <= bests[date]).length) / earlier.length;
+}
+
+/** [[bucket, probability], ...] most likely first. */
+export const rankedProbs = (probs) => Object.entries(probs ?? {}).sort(([, a], [, b]) => b - a);

@@ -32,6 +32,13 @@ capture is a day's best shot; ai_analysis adds what the score can't know:
   `ai reflect --camera all` does history by hand.
 - **Sky read** (Ollama, `SKY_MODEL`, default qwen3-vl:4b): the vision model reads the band of light
   and cloud on the 1h, 45m, 30m and 15m shots, for the forecast. `ai sky --camera all` does history.
+- **Sky type** (`skytype.py`, same model): which kind of evening it looks like (bluebird, cirrus, mid_broken,
+  breakup, overcast, haze, ... grouped into buckets) on the 1h shot, and which kind it turned out to be on the
+  day's best shot. `ai skytype --camera all` does history.
+- **Cloud fan** (`fan.py`): ICON cloud along the sun line and 35 deg either side, summed up as `fan_*`.
+- **Bucket forecast** (`buckets.py`, `bucket_model.json`): at the 2h and 1h shots the forecast first gives the
+  chance of each kind of sunset, then the expected score (`bucket_forecast`, `bucket_probs`).
+  See analysis/buckets/README.md.
 
 Everything is merged onto the capture's own InfluxDB point; the pipeline's code and its
 `url`/`score` fields are untouched. The rule for what can't win lives in
@@ -110,5 +117,5 @@ at a time, and unloads the model 10 minutes after the last photo. Turn it all of
 
 ## Tests
 
-`python -m unittest ai_analysis.test_ai_analysis ai_analysis.test_rescore` (a fake Ollama server, a
+`python -m unittest ai_analysis.test_ai_analysis ai_analysis.test_rescore ai_analysis.test_buckets` (a fake Ollama server, a
 fake InfluxDB and a fake scorer; no model or database needed).

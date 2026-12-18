@@ -3,7 +3,21 @@
 
 import { useMemo } from "react";
 import { captureName } from "./DayDetail.jsx";
-import { CALL_TONE, VERDICT_TONE, accuracy, actualPct, callFor, dailyBests, horizonOf, summary } from "./forecast.js";
+import {
+  BUCKET_TONE,
+  CALL_TONE,
+  VERDICT_TONE,
+  accuracy,
+  actualPct,
+  bucketName,
+  bucketPct,
+  callFor,
+  dailyBests,
+  dayBuckets,
+  horizonOf,
+  rankedProbs,
+  summary,
+} from "./forecast.js";
 import Tip from "./Tip.jsx";
 
 const Bubble = ({ tone, children }) => (
@@ -13,13 +27,31 @@ const Bubble = ({ tone, children }) => (
 );
 
 const pctText = (pct) => `top ${Math.max(1, Math.round(100 - pct))}%`;
+const probText = (p) => `${Math.round(100 * p)}%`;
+
+/** The bucket forecast: likeliest kind of sunset and its chance, the rest in a tooltip. */
+function BucketCell({ forecast, seen }) {
+  const ranked = rankedProbs(forecast?.probs);
+  if (!ranked.length) return seen ? <span className="muted">{`Camera sees ${seen.type.replace("_", " ")}`}</span> : <span className="muted">-</span>;
+  const [top, p] = ranked[0];
+  return (
+    <Tip label={ranked.map(([b, v]) => `${bucketName(b)} ${probText(v)}`).join(" · ")}>
+      <span className="forecast-acc">
+        <Bubble tone={BUCKET_TONE[top] ?? ""}>{`${bucketName(top)} ${probText(p)}`}</Bubble>
+        {seen && <span className="muted">{`camera sees ${seen.type.replace("_", " ")}`}</span>}
+      </span>
+    </Tip>
+  );
+}
 
 export function ForecastCard({ date, dayImages, allData, event = "sunset" }) {
   const bests = useMemo(() => dailyBests(allData), [allData]);
   const totals = useMemo(() => summary(allData), [allData]);
+  const buckets = useMemo(() => dayBuckets(allData), [allData]);
   const shots = dayImages.filter((img) => horizonOf(img.Label) && img.Forecast);
   if (!shots.length) return null;
   const actual = actualPct(bests, date);
+  const inBucket = bucketPct(bests, buckets, date);
 
   return (
     <div className="detail forecast-card">
@@ -28,7 +60,9 @@ export function ForecastCard({ date, dayImages, allData, event = "sunset" }) {
         <span>
           {bests[date] == null
             ? "No sunset-window shots yet"
-            : `Day's best ${bests[date].toFixed(1)}%${actual == null ? "" : ` · ${pctText(actual)} of days · ${callFor(actual)}`}`}
+            : `Day's best ${bests[date].toFixed(1)}%${actual == null ? "" : ` · ${pctText(actual)} of days · ${callFor(actual)}`}${
+                buckets[date] ? ` · ${bucketName(buckets[date])}${inBucket == null ? "" : `, ${pctText(inBucket)} of ${bucketName(buckets[date]).toLowerCase()} evenings`}` : ""
+              }`}
         </span>
       </div>
       <table className="info-table forecast-table">
@@ -38,6 +72,7 @@ export function ForecastCard({ date, dayImages, allData, event = "sunset" }) {
             <th>Shot score</th>
             <th>Predicted best</th>
             <th>Call</th>
+            <th>Sky bucket</th>
             <th>Accuracy</th>
             <th>AI sky read</th>
           </tr>
@@ -56,6 +91,9 @@ export function ForecastCard({ date, dayImages, allData, event = "sunset" }) {
                 </td>
                 <td data-label="Call">
                   <Bubble tone={CALL_TONE[f.call] ?? ""}>{f.call}</Bubble>
+                </td>
+                <td data-label="Sky bucket">
+                  <BucketCell forecast={f} seen={horizonOf(img.Label) === "02_1h_pre" ? img.SkyType : null} />
                 </td>
                 <td data-label="Accuracy">
                   {acc ? (
@@ -119,6 +157,9 @@ export function ForecastMetric({ date, allData }) {
       <div className="forecast-metric">
         {shot.Forecast.score != null && <span className="ranking-score-value">{`${shot.Forecast.score.toFixed(1)}%`}</span>}
         <Bubble tone={CALL_TONE[shot.Forecast.call] ?? ""}>{shot.Forecast.call}</Bubble>
+        {shot.Forecast.bucket && (
+          <Bubble tone={BUCKET_TONE[shot.Forecast.bucket] ?? ""}>{bucketName(shot.Forecast.bucket)}</Bubble>
+        )}
         {acc && <Bubble tone={VERDICT_TONE[acc.verdict]}>{acc.verdict}</Bubble>}
       </div>
     </div>
