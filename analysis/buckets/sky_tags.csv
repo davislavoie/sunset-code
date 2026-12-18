@@ -1,0 +1,779 @@
+camera,day,type_a,type_c,bucket,cover_a,cover_c,layers_c,horizon_gap_a,clouds_lit,peak_color,color_extent,glow,haze,sun_visible_b,beauty,note
+bolton_summit_cam,2026-04-23,bluebird,bluebird,clear,5,10,[],True,none,orange,horizon,6,2,True,52,"clear sky, orange glow with sun behind trees"
+bolton_summit_cam,2026-04-24,mid_broken,mid_broken,canvas,50,60,"['mid', 'high']",True,some,pink,partial,5,1,True,62,"sun setting under broken altocumulus, pink horizon"
+bolton_summit_cam,2026-04-25,cirrus,cirrus,canvas,60,60,['high'],True,vivid,pink,partial,7,2,True,72,pink-lit thin cirrus sheet over ridge
+bolton_summit_cam,2026-04-26,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,5,2,True,52,"clear sky, orange glow along horizon at sunset"
+bolton_summit_cam,2026-04-27,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,4,2,True,42,clear blue sky with orange horizon band
+bolton_summit_cam,2026-04-28,overcast,bluebird,clear,90,15,[],True,none,orange,horizon,3,2,True,35,"sun glare behind trees, hazy horizon glow"
+bolton_summit_cam,2026-04-29,haze,overcast,grey,60,70,['mid'],True,none,none,none,1,2,False,12,"dim sun disc through grey cloud, no colour"
+bolton_summit_cam,2026-04-30,haze,haze,haze,100,100,['low'],False,none,none,none,0,3,False,5,"dense fog, no sky colour"
+bolton_summit_cam,2026-05-01,mid_broken,mid_broken,canvas,60,50,['mid'],True,some,orange,horizon,5,2,True,50,"sun low behind mackerel cloud, orange haze at horizon"
+bolton_summit_cam,2026-05-02,haze,haze,haze,100,100,['low'],False,none,none,none,0,3,False,5,"thick fog over lift, grey"
+bolton_summit_cam,2026-05-03,mid_broken,bluebird,clear,40,10,['mid'],True,some,orange,horizon,5,2,True,50,"sun disc over treetops, thin pink cloud band"
+bolton_summit_cam,2026-05-06,haze,haze,haze,100,100,['low'],False,none,none,none,0,3,False,5,"foggy, mostly ground view, no colour"
+bolton_summit_cam,2026-05-14,haze,haze,haze,100,100,['low'],False,none,none,none,0,3,False,5,"misty grey, no sunset colour"
+bolton_summit_cam,2026-06-12,cirrus,cirrus,canvas,30,30,['high'],True,some,orange,partial,5,1,True,55,"orange sun and glow, thin cloud streaks above"
+bolton_summit_cam,2026-06-13,haze,cirrus,canvas,30,30,['high'],True,some,orange,partial,5,2,False,45,"orange streaks over hazy horizon, sun behind trees"
+bolton_summit_cam,2026-06-20,overcast,overcast,grey,85,90,['low'],False,some,pink,horizon,2,1,False,15,"grey overcast, faint pink band at horizon"
+bolton_summit_cam,2026-06-21,breakup,breakup,breakup,75,85,"['low', 'mid']",True,some,orange,partial,5,2,True,50,"dark deck, orange gap at horizon, foggy lens"
+bolton_summit_cam,2026-06-22,haze,haze,haze,100,100,['low'],False,none,none,none,0,3,False,6,"fog and mist, no colour"
+bolton_summit_cam,2026-06-23,bluebird,cirrus,canvas,5,25,['high'],True,vivid,orange,partial,6,2,True,62,"low sun in haze, orange streaks above treeline"
+bolton_summit_cam,2026-06-24,haze,bluebird,clear,30,10,[],True,none,orange,horizon,4,2,False,45,"clear sky with faint orange horizon glow, hazy"
+bolton_summit_cam,2026-06-25,overcast,overcast,grey,95,95,"['mid', 'low']",False,none,none,none,0,1,False,8,"flat grey overcast, no colour"
+bolton_summit_cam,2026-06-26,bluebird,cirrus,canvas,15,25,['high'],True,some,pink,horizon,6,2,False,55,"pink horizon band, scattered thin clouds, hazy lens"
+bolton_summit_cam,2026-06-27,bluebird,cirrus,canvas,10,20,['high'],True,some,red,horizon,6,2,True,52,"red sun near horizon, hazy summer sky"
+bolton_summit_cam,2026-06-28,bluebird,bluebird,clear,5,10,['high'],True,some,pink,horizon,4,1,True,48,"red sun disc, pink horizon glow, nearly clear"
+bolton_summit_cam,2026-06-29,haze,bluebird,clear,20,10,[],True,none,orange,horizon,4,2,False,40,"hazy clear sky, orange-pink band at horizon"
+bolton_summit_cam,2026-06-30,haze,haze,haze,90,100,['low'],False,none,none,none,0,3,False,5,"heavy fog and mist, no colour"
+bolton_summit_cam,2026-07-01,haze,overcast,grey,95,90,"['mid', 'low']",False,none,none,none,1,2,False,10,"grey layered cloud, misty lens, no colour"
+bolton_summit_cam,2026-07-02,haze,cirrus,canvas,20,25,['high'],True,some,orange,horizon,6,2,False,50,orange cirrus band over hazy ridge
+bolton_summit_cam,2026-07-03,haze,bluebird,clear,30,15,[],True,none,orange,horizon,5,2,True,48,"hazy slope, orange glow and red sun near top-right"
+bolton_summit_cam,2026-07-07,bluebird,bluebird,clear,3,3,[],True,none,orange,horizon,5,1,True,52,"clear sky, red sun, orange horizon band"
+bolton_summit_cam,2026-07-08,cumulus,mid_broken,canvas,35,45,['mid'],True,vivid,pink,partial,7,2,False,60,"pink-lit broken clouds over ridge, hazy trees"
+bolton_summit_cam,2026-07-09,overcast,overcast,grey,95,90,"['mid', 'low']",False,some,pink,horizon,1,2,False,12,"dark grey deck, tiny pink patch, water drops"
+bolton_summit_cam,2026-07-10,bluebird,bluebird,clear,10,10,['high'],True,some,pink,horizon,4,1,True,50,"red sun, pink horizon, few thin clouds"
+bolton_summit_cam,2026-07-11,bluebird,bluebird,clear,8,3,[],True,none,pink,horizon,5,1,True,52,"red sun, pink horizon glow, clear sky"
+bolton_summit_cam,2026-07-12,haze,cirrus,canvas,30,40,['high'],True,some,pink,partial,5,2,True,55,thin pink streaks over hazy ridge
+bolton_summit_cam,2026-07-13,mid_broken,mid_broken,canvas,65,60,['mid'],True,some,orange,partial,6,1,True,62,"altocumulus rows, orange band at horizon, red sun"
+bolton_summit_cam,2026-07-14,overcast,overcast,grey,90,90,"['mid', 'low']",True,none,none,none,1,1,False,15,"grey deck, faint pale band at horizon"
+bolton_summit_cam,2026-07-15,cirrus,bluebird,clear,25,5,[],True,none,orange,horizon,6,1,True,55,"red sun, orange glow band over clear sky"
+bolton_summit_cam,2026-07-16,haze,bluebird,clear,5,5,[],True,none,orange,horizon,4,2,True,45,"clear sky with orange horizon glow after sun drops, hazy"
+bolton_summit_cam,2026-07-17,cirrus,cirrus,canvas,55,60,"['high', 'mid']",True,some,orange,partial,6,1,True,66,orange-lit cirrus streaks above setting sun
+bolton_summit_cam,2026-07-18,haze,haze,haze,100,100,['low'],False,none,none,none,0,3,False,5,"dense fog, no colour"
+bolton_summit_cam,2026-07-19,bluebird,mid_broken,canvas,15,40,['mid'],True,some,orange,horizon,5,2,False,48,"hazy sun glow, orange band under mid cloud"
+bolton_summit_cam,2026-07-20,cirrus,cirrus,canvas,30,30,['high'],True,some,red,horizon,6,2,True,58,red sun near horizon under thin cloud
+bolton_summit_cam,2026-07-21,haze,haze,haze,100,100,['low'],False,none,none,none,0,3,False,5,"thick fog, no colour"
+bolton_summit_cam,2026-07-23,cumulus,bluebird,clear,30,5,[],True,none,orange,horizon,5,2,True,50,"clear sky, orange glow and sun spot at horizon"
+bolton_summit_cam,2026-07-24,bluebird,bluebird,clear,5,8,['high'],True,none,pink,horizon,4,2,True,45,"red sun in smoky haze, pink horizon"
+bolton_summit_cam,2026-07-25,haze,cirrus,canvas,40,40,['high'],True,some,pink,horizon,5,3,True,40,"pink horizon glow through fog, thin cloud streaks"
+bolton_summit_cam,2026-07-26,cirrus,cirrus,canvas,30,25,['high'],True,some,orange,partial,5,1,False,55,"orange cirrus streaks upper right, blue sky"
+bolton_summit_cam,2026-07-27,haze,cirrus,canvas,40,50,['high'],True,vivid,orange,partial,7,2,False,65,hazy streaks lit orange over the ridge
+bolton_summit_cam,2026-07-28,haze,haze,haze,100,100,['low'],False,none,none,none,0,3,False,5,"dense fog, no colour"
+bolton_summit_cam,2026-07-29,overcast,overcast,grey,95,95,"['mid', 'low']",False,none,none,none,0,2,False,8,"grey deck over misty hills, no colour"
+bolton_summit_cam,2026-07-30,mid_broken,mid_broken,canvas,60,50,['mid'],True,some,orange,partial,5,2,False,50,orange-lit broken clouds over misty lift
+bolton_summit_cam,2026-07-31,mid_broken,mid_broken,canvas,70,70,"['mid', 'high']",True,some,pink,partial,6,1,True,62,"broken streaky cloud, pink-orange glow, red sun"
+bolton_summit_cam,2026-08-01,mid_broken,mid_broken,canvas,65,60,['mid'],True,some,pink,partial,2,1,False,30,"altocumulus rows, faint pink tint"
+bolton_summit_cam,2026-08-02,overcast,overcast,grey,85,85,['low'],False,none,none,none,2,2,False,10,"flat grey cloud, dim hazy evening"
+bolton_summit_cam,2026-08-03,haze,haze,haze,100,100,['low'],False,none,none,none,0,3,False,5,"dense fog, no colour"
+bolton_summit_cam,2026-08-04,bluebird,bluebird,clear,3,3,[],True,none,orange,horizon,5,1,True,52,"clear sky, red sun, orange horizon glow"
+bolton_summit_cam,2026-08-05,bluebird,bluebird,clear,10,15,['high'],True,some,pink,horizon,5,2,True,50,"pink horizon glow with sun disc, clear mountain sky, lens haze"
+bolton_summit_cam,2026-08-06,cirrus,cirrus,canvas,50,60,['high'],True,some,pink,partial,4,2,False,35,faint pink cirrus over misty grey-blue sky
+bolton_summit_cam,2026-08-07,mid_broken,overcast,grey,60,85,['mid'],True,some,pink,horizon,2,1,False,15,"grey deck, faint pink band at horizon"
+bolton_summit_cam,2026-08-08,mid_broken,breakup,breakup,50,60,"['mid', 'high']",True,vivid,orange,partial,6,0,False,65,orange-red band under cloud deck at horizon
+bolton_summit_cam,2026-08-09,mid_broken,mid_broken,canvas,40,70,['mid'],True,some,pink,partial,3,1,False,30,"grey-pink altocumulus rows, muted colour"
+bolton_summit_cam,2026-08-10,mid_broken,mid_broken,canvas,50,60,['mid'],True,some,yellow,horizon,2,1,False,20,"dull grey bands, faint yellow at top edge"
+bolton_summit_cam,2026-08-11,cumulus,cirrus,canvas,20,30,['high'],True,some,red,partial,6,2,True,50,red sun glare through hazy pink cirrus
+bolton_summit_cam,2026-08-12,mid_broken,breakup,breakup,55,60,['mid'],True,vivid,orange,partial,6,0,False,62,orange-pink glow beneath dark cloud bank
+bolton_summit_cam,2026-08-13,cumulus,mid_broken,canvas,40,40,"['mid', 'high']",True,vivid,orange,partial,6,0,False,62,orange streaks and pink band under blue sky
+bolton_summit_cam,2026-08-14,cumulus,cirrus,canvas,25,25,['high'],True,some,orange,partial,5,2,True,45,"sun glow through smoky haze, sparse cirrus streaks"
+bolton_summit_cam,2026-08-15,bluebird,bluebird,clear,5,10,[],True,none,orange,horizon,5,1,True,52,orange sun and glow band over clear horizon
+bolton_summit_cam,2026-08-16,overcast,overcast,grey,95,95,"['low', 'mid']",False,none,none,none,0,1,False,6,"flat grey deck, no colour"
+bolton_summit_cam,2026-08-17,mid_broken,mid_broken,canvas,60,60,['mid'],True,vivid,orange,partial,6,0,True,60,"golden altocumulus with blue gaps, sun glare"
+bolton_summit_cam,2026-08-18,mid_broken,breakup,breakup,60,60,['mid'],True,some,orange,partial,5,0,True,55,orange glow under cloud layer at horizon
+bolton_summit_cam,2026-08-19,mid_broken,mid_broken,canvas,50,55,['mid'],True,some,orange,partial,6,2,False,60,"hazy valley, orange band under broken cloud"
+bolton_summit_cam,2026-08-20,cirrus,cirrus,canvas,40,70,['high'],True,vivid,pink,most,8,0,True,82,pink and orange cirrus streaks across sky
+bolton_summit_cam,2026-08-21,bluebird,bluebird,clear,3,5,[],True,none,orange,horizon,5,0,True,52,clean orange glow band on clear horizon
+bolton_summit_cam,2026-08-22,bluebird,bluebird,clear,15,20,['high'],True,some,pink,horizon,4,2,True,45,"pink horizon glow over clear mountain sky, lens haze"
+bolton_summit_cam,2026-08-23,haze,haze,haze,60,90,[],False,none,pink,horizon,2,3,False,12,"fog and milky haze, faint pink tint"
+bolton_summit_cam,2026-08-25,cumulus,cumulus,puffy,20,30,"['low', 'mid']",True,some,orange,partial,5,0,False,55,small dark clouds over orange horizon glow
+bolton_summit_cam,2026-08-26,mid_broken,mid_broken,canvas,60,60,['mid'],True,some,orange,partial,6,2,False,62,broken altocumulus lit orange and pink
+bolton_summit_cam,2026-08-27,haze,cirrus,canvas,40,50,"['mid', 'high']",True,some,orange,partial,5,2,False,50,orange-lit cloud over hazy ridge
+bolton_summit_cam,2026-08-28,mid_broken,cirrus,canvas,40,30,['high'],True,some,pink,partial,5,2,False,55,thin pink streaks over blue sky at dawn
+bolton_summit_cam,2026-08-29,bluebird,cirrus,canvas,10,15,['high'],True,some,orange,partial,6,0,True,58,"orange glow with thin cirrus streaks, sun star"
+bolton_summit_cam,2026-08-30,haze,haze,haze,90,90,['low'],False,none,none,none,0,3,False,5,"thick fog, no colour"
+bolton_summit_cam,2026-08-31,mid_broken,mid_broken,canvas,45,50,['mid'],True,some,orange,partial,5,2,False,55,broken cloud rows with orange-pink tint
+bolton_summit_cam,2026-09-01,overcast,overcast,grey,75,80,['low'],False,none,orange,horizon,2,2,False,12,"grey overcast, faint orange at far horizon"
+bolton_summit_cam,2026-09-02,haze,haze,haze,90,90,['low'],False,none,none,none,0,3,False,4,"dense fog, nothing visible"
+bolton_summit_cam,2026-09-03,cirrus,bluebird,clear,30,15,['high'],True,some,orange,partial,6,2,True,55,"sun flare through lens over clear ridge, orange streaks"
+bolton_summit_cam,2026-09-04,mid_broken,mid_broken,canvas,60,50,"['high', 'mid']",False,some,pink,partial,4,2,False,35,"hazy forest slope, pink streaks in upper sky"
+bolton_summit_cam,2026-09-05,haze,overcast,grey,80,85,"['low', 'mid']",False,none,none,none,1,2,False,15,grey overcast and haze over chairlift
+bolton_summit_cam,2026-09-06,bluebird,bluebird,clear,3,3,[],True,none,orange,horizon,5,0,True,50,"clear sky, orange horizon glow, sun flare"
+bolton_summit_cam,2026-09-07,cirrus,cirrus,canvas,30,45,['high'],True,some,pink,partial,5,2,False,45,pink streaks at top over mist-filled slope
+bolton_summit_cam,2026-09-08,cirrus,cirrus,canvas,20,25,['high'],True,some,orange,horizon,6,2,True,50,sun behind thin orange-lit streaks over haze
+bolton_summit_cam,2026-09-09,haze,haze,haze,85,90,['low'],False,none,none,none,0,3,False,5,"fog and mist, grey"
+bolton_summit_cam,2026-09-10,cumulus,breakup,breakup,40,80,['low'],True,some,pink,horizon,3,1,False,25,dim grey deck with faint pink sliver at horizon
+bolton_summit_cam,2026-09-11,bluebird,bluebird,clear,2,3,[],True,none,orange,horizon,5,0,True,50,clear sky with orange horizon band
+bolton_summit_cam,2026-09-12,haze,cirrus,canvas,30,60,"['high', 'mid']",True,vivid,pink,partial,6,2,False,60,"pink-lit streaks over hazy ridges, lens smudge"
+bolton_summit_cam,2026-09-13,haze,mid_broken,canvas,40,50,"['low', 'mid']",True,some,orange,partial,5,2,False,50,"hazy slope, orange light on broken cloud top-right"
+bolton_summit_cam,2026-09-14,haze,bluebird,clear,40,15,[],True,none,yellow,horizon,4,2,True,40,sun flare with light rays over hazy slope
+bolton_summit_cam,2026-09-15,cirrus,cirrus,canvas,40,40,['high'],True,some,pink,partial,4,2,False,42,pink-lit streaky high cloud over misty forest
+bolton_summit_cam,2026-09-16,breakup,breakup,breakup,75,80,"['low', 'mid']",True,some,orange,horizon,3,2,False,25,"grey deck with faint orange at horizon, hazy lens"
+bolton_summit_cam,2026-09-17,cumulus,cumulus,puffy,40,40,['low'],True,some,orange,horizon,4,2,False,40,"dim pink horizon band, hazy trees, cloud gaps"
+bolton_summit_cam,2026-09-18,cirrus,cirrus,canvas,40,45,['high'],True,some,orange,partial,5,2,False,50,"streaky high cloud with orange near horizon, lens haze"
+bolton_summit_cam,2026-09-19,bluebird,bluebird,clear,0,5,[],True,none,orange,horizon,4,1,True,45,"clear sky, low sun glow, lens flare"
+bolton_summit_cam,2026-09-20,haze,haze,haze,90,90,['low'],False,none,none,none,0,3,False,4,"dense fog, grey"
+bolton_summit_cam,2026-09-21,mid_broken,mid_broken,canvas,60,60,"['mid', 'high']",True,some,orange,partial,5,2,False,45,"orange glow behind broken cloud, lift mist in foreground"
+bolton_summit_cam,2026-09-22,cumulus,bluebird,clear,25,10,['low'],True,none,orange,horizon,6,1,True,58,"sun glare over clear sky, warm horizon"
+bolton_summit_cam,2026-09-23,bluebird,bluebird,clear,3,3,[],True,none,orange,horizon,6,0,True,55,"clear sky, orange horizon band after sunset"
+bolton_summit_cam,2026-09-24,bluebird,bluebird,clear,3,3,[],True,none,orange,horizon,6,0,True,55,clear sky with orange and yellow horizon band
+bolton_summit_cam,2026-09-25,haze,cirrus,canvas,30,25,['high'],True,some,orange,partial,6,1,True,50,"thin cirrus over orange post-sunset horizon, lens smear"
+bolton_summit_cam,2026-09-26,cirrus,cirrus,canvas,40,40,['high'],True,vivid,orange,partial,7,1,True,75,orange-pink sky with cirrus streaks above lift
+bolton_summit_cam,2026-09-27,haze,overcast,grey,90,95,"['low', 'mid']",False,none,none,none,0,2,False,6,"flat grey overcast, no colour"
+bolton_summit_cam,2026-09-28,haze,haze,haze,90,90,['low'],False,none,none,none,0,3,False,4,"dense fog, no sky detail"
+bolton_summit_cam,2026-09-29,haze,haze,haze,90,90,['low'],False,none,none,none,0,3,False,4,"dense fog, no colour"
+bolton_summit_cam,2026-09-30,bluebird,bluebird,clear,10,5,[],True,none,orange,horizon,3,2,False,35,"clear blue sky, thin orange band at horizon"
+bolton_summit_cam,2026-10-01,haze,haze,haze,90,90,['low'],False,none,none,none,0,3,False,4,"dense fog, no colour"
+bolton_summit_cam,2026-10-02,haze,haze,haze,90,90,['low'],False,none,none,none,0,3,False,4,"dense fog, no colour"
+bolton_summit_cam,2026-10-03,haze,bluebird,clear,30,5,[],True,none,orange,horizon,5,1,True,50,"clear sky, orange horizon band, lens blur"
+bolton_summit_cam,2026-10-04,mid_broken,mid_broken,canvas,50,40,['mid'],True,some,orange,horizon,3,1,False,35,"mottled altocumulus over blue sky, faint orange at left"
+bolton_summit_cam,2026-10-05,mid_broken,bluebird,clear,50,0,[],True,none,none,none,0,1,False,8,"dusk after sunset, dark blue, no colour"
+bolton_summit_cam,2026-10-06,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,6,1,True,55,"clear sky, orange band over horizon, sun setting"
+bolton_summit_cam,2026-10-07,mid_broken,mid_broken,canvas,50,50,['mid'],False,some,orange,partial,5,2,False,45,"gold-orange lit cloud rows over blue, mist on lens"
+bolton_summit_cam,2026-10-08,cumulus,mid_broken,canvas,50,60,['mid'],True,some,orange,horizon,5,2,False,55,orange horizon band under broken mid cloud
+bolton_summit_cam,2026-10-09,cirrus,cirrus,canvas,40,40,['high'],True,some,orange,partial,6,2,False,62,orange and pink horizon with thin cirrus over ridge
+bolton_summit_cam,2026-10-10,cirrus,cirrus,canvas,40,45,['high'],True,some,orange,partial,5,2,False,48,thin streaky high cloud over orange horizon band
+bolton_summit_cam,2026-10-11,bluebird,bluebird,clear,10,10,[],True,none,orange,horizon,4,1,False,40,clear sky with thin orange horizon band
+bolton_summit_cam,2026-10-12,haze,haze,haze,90,90,['low'],False,none,none,none,0,3,False,4,"dense fog, no colour"
+bolton_summit_cam,2026-10-13,haze,haze,haze,90,90,['low'],False,none,none,none,0,3,False,4,"dense fog, no colour"
+bolton_summit_cam,2026-10-14,haze,haze,haze,90,95,['low'],False,none,none,none,0,3,False,5,"dense fog, no sky visible"
+bolton_summit_cam,2026-10-15,cirrus,cirrus,canvas,40,45,['high'],True,vivid,orange,partial,7,2,True,70,"orange-lit cirrus streaks over trees, lens haze"
+bolton_summit_cam,2026-10-16,haze,haze,haze,90,95,['low'],False,none,none,none,0,3,False,5,"thick fog, blue-grey, nothing visible"
+bolton_summit_cam,2026-10-17,bluebird,bluebird,clear,0,5,[],True,none,orange,horizon,5,2,True,50,"clear sky, orange horizon band, lens smear"
+bolton_summit_cam,2026-10-18,bluebird,bluebird,clear,10,5,[],True,none,orange,horizon,6,1,True,52,"clear sky, orange glow band on horizon"
+bolton_summit_cam,2026-10-19,bluebird,bluebird,clear,0,5,[],True,none,orange,horizon,5,1,True,50,"clear sky, orange horizon band, lens smear"
+bolton_summit_cam,2026-10-20,haze,bluebird,clear,10,5,[],True,none,orange,horizon,5,2,True,50,"clear sky, orange horizon band, heavy lens flare"
+bolton_summit_cam,2026-10-21,haze,bluebird,clear,10,5,[],True,none,orange,horizon,6,2,True,52,"sun in haze, orange strip over ridge"
+bolton_summit_cam,2026-10-22,cirrus,bluebird,clear,30,10,['high'],True,some,orange,horizon,6,1,False,55,"clear sky, orange horizon band over ridge line"
+bolton_summit_cam,2026-10-23,bluebird,cirrus,canvas,10,35,['high'],True,vivid,pink,partial,7,2,False,72,"pink and orange streaked sky over ridge, lens haze"
+bolton_summit_cam,2026-10-24,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,6,2,True,55,"orange horizon band over clear ridge, lens haze"
+bolton_summit_cam,2026-10-25,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,4,2,False,42,"clear sky with orange-blue gradient, lens smear"
+bolton_summit_cam,2026-10-26,haze,haze,haze,90,95,['low'],False,none,none,none,0,3,False,5,"heavy fog, flat grey-blue"
+bolton_summit_cam,2026-10-27,bluebird,bluebird,clear,10,5,[],True,none,orange,horizon,5,1,True,50,clear sky with orange horizon band over lift
+bolton_summit_cam,2026-10-28,overcast,overcast,grey,80,80,['low'],False,none,none,none,1,1,False,8,"dim grey dusk over forest, little colour"
+bolton_summit_cam,2026-10-29,haze,bluebird,clear,20,5,[],True,none,orange,horizon,4,2,True,45,"hazy clear sky, thin orange glow at horizon"
+bolton_summit_cam,2026-10-30,breakup,breakup,breakup,60,60,['mid'],True,some,orange,horizon,4,1,False,50,cloud deck with orange gap band at horizon
+bolton_summit_cam,2026-10-31,mid_broken,mid_broken,canvas,70,70,['mid'],True,some,orange,partial,5,1,False,58,banded altocumulus with orange horizon glow
+bolton_summit_cam,2026-11-01,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,5,1,True,50,clear sky with orange-yellow glow band at horizon
+bolton_summit_cam,2026-11-02,bluebird,bluebird,clear,20,20,['high'],True,some,pink,partial,3,1,False,35,"mostly clear, faint pink streaks upper left"
+bolton_summit_cam,2026-11-03,haze,cirrus,canvas,60,35,['high'],False,some,orange,partial,6,1,True,62,"orange glow over trees, thin high cloud"
+bolton_summit_cam,2026-11-04,cirrus,bluebird,clear,20,15,['high'],True,some,orange,horizon,6,1,True,58,"orange-pink horizon band, thin high streaks"
+bolton_summit_cam,2026-11-05,breakup,breakup,breakup,85,85,['mid'],True,some,yellow,horizon,2,1,True,25,grey deck with small bright gap at horizon
+bolton_summit_cam,2026-11-06,bluebird,bluebird,clear,15,10,['high'],True,some,orange,horizon,5,2,False,48,thin high streaks over orange horizon glow
+bolton_summit_cam,2026-11-07,haze,haze,haze,90,95,['low'],False,none,none,none,0,3,False,5,"blue-grey fog, nothing visible"
+bolton_summit_cam,2026-11-08,bluebird,cirrus,canvas,5,25,['high'],True,some,orange,partial,5,2,False,45,orange-lit high wisps over mist-smudged lens
+bolton_summit_cam,2026-11-09,haze,haze,haze,90,95,['low'],False,none,none,none,0,3,False,5,dense fog with lens droplets
+bolton_summit_cam,2026-11-10,haze,overcast,grey,90,95,['low'],False,none,none,none,1,2,False,8,"fog and grey overcast, dark dusk, no colour"
+bolton_summit_cam,2026-11-11,breakup,breakup,breakup,60,60,['mid'],True,some,orange,horizon,3,1,False,38,cloud bank with thin orange band at horizon
+bolton_summit_cam,2026-11-12,bluebird,bluebird,clear,15,5,[],True,none,orange,horizon,2,1,False,12,"dark night, faint orange line at horizon"
+bolton_summit_cam,2026-11-13,breakup,breakup,breakup,75,70,['mid'],True,some,yellow,horizon,2,1,False,30,"grey deck, faint yellow sliver at horizon"
+bolton_summit_cam,2026-11-15,haze,haze,haze,95,95,['low'],False,none,none,none,0,3,False,5,"snowy fog, flat white sky"
+bolton_summit_cam,2026-11-16,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,5,1,False,50,"clear frosty sky, orange glow over ridge top"
+bolton_summit_cam,2026-11-17,bluebird,bluebird,clear,15,15,['high'],True,some,orange,horizon,5,2,False,45,"orange horizon glow over snowy slope, thin high cloud"
+bolton_summit_cam,2026-11-18,bluebird,bluebird,clear,10,10,[],True,none,pink,partial,6,1,False,58,"clear sky, pink-orange gradient above ridge line"
+bolton_summit_cam,2026-11-19,bluebird,bluebird,clear,0,0,[],True,none,orange,horizon,5,1,False,52,"clear sky, orange band over ridge line"
+bolton_summit_cam,2026-11-20,bluebird,bluebird,clear,10,15,[],True,none,orange,horizon,5,2,False,48,"clear blue sky, orange-pink band at top, mist on lens"
+bolton_summit_cam,2026-11-21,bluebird,bluebird,clear,5,0,[],True,none,orange,horizon,5,1,False,50,"clear sky, orange band along ridge"
+bolton_summit_cam,2026-11-22,cirrus,cirrus,canvas,30,30,['high'],True,some,orange,horizon,5,1,False,50,orange band under thin high streaks
+bolton_summit_cam,2026-11-23,cirrus,cirrus,canvas,25,30,['high'],True,vivid,pink,partial,7,0,False,68,"pink and orange streaks over blue, lit high cirrus"
+bolton_summit_cam,2026-11-24,haze,bluebird,clear,30,10,[],False,none,orange,horizon,6,2,False,60,"orange horizon glow over clear sky, hazy trees"
+bolton_summit_cam,2026-11-25,bluebird,bluebird,clear,10,5,[],True,none,orange,horizon,3,2,False,25,"dim post-sunset orange band over lift, lens smear"
+bolton_summit_cam,2026-11-26,bluebird,bluebird,clear,5,5,[],True,none,none,none,1,1,False,25,"clear pale sky, no colour"
+bolton_summit_cam,2026-11-27,haze,haze,haze,85,85,['low'],False,none,none,none,0,3,False,8,"foggy grey-blue, no colour"
+bolton_summit_cam,2026-11-29,haze,breakup,breakup,90,70,['mid'],False,vivid,pink,partial,6,1,False,62,pink glow under cloud deck over snowy trees
+bolton_summit_cam,2026-11-30,haze,haze,haze,95,95,['low'],False,none,none,none,0,3,False,5,"thick drifting fog, nothing visible"
+bolton_summit_cam,2026-12-01,bluebird,bluebird,clear,10,10,[],True,none,orange,partial,6,1,False,55,"clear sky, warm orange glow behind trees"
+bolton_summit_cam,2026-12-02,bluebird,bluebird,clear,5,10,[],True,none,pink,horizon,4,1,False,50,"clear blue, pink-orange band at horizon, snow"
+bolton_summit_cam,2026-12-03,bluebird,bluebird,clear,10,10,[],True,none,orange,horizon,3,1,False,35,faint orange edge over mostly clear blue
+bolton_summit_cam,2026-12-04,bluebird,bluebird,clear,5,5,[],True,none,none,none,1,1,False,25,"clear blue sky, faint pale horizon"
+bolton_summit_cam,2026-12-05,haze,haze,haze,95,95,['low'],False,none,none,none,0,3,False,3,swirling fog covers whole view
+bolton_summit_cam,2026-12-06,bluebird,bluebird,clear,10,10,[],True,none,none,none,1,1,False,12,"dim dusk sky, no colour"
+bolton_summit_cam,2026-12-07,bluebird,bluebird,clear,15,10,[],True,none,orange,horizon,5,1,False,48,clear blue sky with orange-pink band along top ridge
+bolton_summit_cam,2026-12-08,cirrus,cirrus,canvas,30,25,['high'],True,none,none,none,1,1,False,25,"thin cirrus wisps in blue sky, no colour"
+bolton_summit_cam,2026-12-09,haze,haze,haze,90,90,['low'],False,none,none,none,0,3,False,5,"fog and snow on lens, no sky"
+bolton_summit_cam,2026-12-10,bluebird,bluebird,clear,5,5,[],True,none,pink,horizon,3,1,False,40,"clear blue sky, faint pink band over snowy trees"
+bolton_summit_cam,2026-12-11,bluebird,bluebird,clear,10,15,[],True,none,pink,horizon,2,1,False,25,"clear blue dusk over snowy slope, faint pink"
+bolton_summit_cam,2026-12-12,breakup,breakup,breakup,85,80,['mid'],True,some,yellow,horizon,3,2,False,35,"dark deck, yellow band at horizon after sunset"
+bolton_summit_cam,2026-12-13,mid_broken,bluebird,clear,50,15,['mid'],True,none,none,none,1,1,False,22,"mostly clear blue sky, faint cloud at horizon"
+bolton_summit_cam,2026-12-14,haze,haze,haze,90,95,['low'],False,none,none,none,0,3,False,5,"blue-grey fog, nothing visible"
+bolton_summit_cam,2026-12-15,mid_broken,mid_broken,canvas,60,45,['mid'],True,none,none,none,1,1,False,25,"patchy altocumulus in blue sky, no colour"
+btv_echo_cam,2025-05-16,mid_broken,breakup,breakup,60,75,"['low', 'mid']",True,some,orange,partial,6,1,True,55,"orange glow breaking under thick deck, sun at right horizon"
+btv_echo_cam,2025-05-17,breakup,breakup,breakup,70,65,['low'],True,some,pink,partial,5,1,False,45,"pink-lit cloud bands over grey deck, harbor"
+btv_echo_cam,2025-05-18,precip,precip,grey,100,100,['low'],False,none,none,none,0,2,False,5,"rain drops on lens, grey fog, no colour"
+btv_echo_cam,2025-05-20,overcast,overcast,grey,95,95,['low'],False,none,none,none,1,1,False,6,"solid grey cloud over marina, no colour"
+btv_echo_cam,2025-05-21,mid_broken,overcast,grey,75,85,"['low', 'mid']",True,none,none,none,1,1,False,8,"grey overcast evening, no colour, sun hidden"
+btv_echo_cam,2025-05-22,overcast,overcast,grey,95,95,"['low', 'mid']",False,none,none,none,0,1,False,8,flat grey overcast over lake
+btv_echo_cam,2025-05-26,mid_broken,mid_broken,canvas,50,60,['mid'],True,some,pink,partial,6,1,False,65,"pink sunset glow over marina, broken clouds"
+btv_echo_cam,2025-05-29,breakup,mid_broken,canvas,80,60,['mid'],True,vivid,pink,partial,7,1,False,75,"pink-lit cloud bands after storm, rainbow"
+btv_echo_cam,2025-05-30,overcast,overcast,grey,85,85,['low'],False,none,purple,partial,2,1,False,12,"flat grey-lavender cloud over calm marina, no real colour"
+btv_echo_cam,2025-05-31,precip,precip,grey,100,100,['low'],False,none,none,none,0,2,False,5,"grey rain overcast, water smears on lens"
+btv_echo_cam,2025-06-01,mid_broken,mid_broken,canvas,60,55,['mid'],True,some,pink,partial,5,1,False,50,pink-lit broken clouds over marina
+btv_echo_cam,2025-06-02,cumulus,bluebird,clear,15,5,[],True,none,pink,horizon,4,1,False,50,pink horizon glow over clear marina sky
+btv_echo_cam,2025-06-03,haze,haze,haze,70,70,['high'],False,none,none,none,1,2,False,12,"milky smoky sky, no colour"
+btv_echo_cam,2025-06-04,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,5,1,False,50,clear sky with orange horizon glow band
+btv_echo_cam,2025-06-05,cirrus,cirrus,canvas,50,60,['high'],True,some,pink,partial,3,1,False,40,"pastel pink streaks over marina, muted grey-blue sky"
+btv_echo_cam,2025-06-09,mid_broken,mid_broken,canvas,60,60,['mid'],True,some,yellow,horizon,3,1,False,25,"grey broken clouds, pale yellow gap at horizon"
+btv_echo_cam,2025-06-10,bluebird,bluebird,clear,2,5,[],True,none,pink,horizon,5,1,False,50,"clear sky, pink horizon glow over marina"
+btv_echo_cam,2025-06-12,cirrus,bluebird,clear,30,10,[],True,none,pink,horizon,3,1,False,40,"pale pastel sky, faint pink over distant hills"
+btv_echo_cam,2025-06-16,bluebird,bluebird,clear,10,5,[],True,none,orange,horizon,4,1,False,50,"clear peach horizon, sun glare in A"
+btv_echo_cam,2025-06-17,overcast,overcast,grey,90,95,['low'],True,none,none,none,1,1,False,8,"flat grey overcast, no colour"
+btv_echo_cam,2025-06-18,mid_broken,mid_broken,canvas,60,70,['mid'],True,some,pink,partial,4,1,False,50,altocumulus patches with pink-tinted gaps
+btv_echo_cam,2025-06-19,cumulus,breakup,breakup,60,80,"['low', 'mid']",True,some,pink,partial,5,1,False,55,grey deck with pink tint near horizon on right
+btv_echo_cam,2025-06-20,bluebird,bluebird,clear,5,10,['low'],True,some,orange,horizon,4,1,False,50,clear blue with faint peach horizon glow
+btv_echo_cam,2025-06-24,haze,towering,puffy,50,70,"['low', 'mid']",True,vivid,pink,partial,6,1,False,72,pink-lit towering clouds over blue gaps
+btv_echo_cam,2025-06-25,bluebird,bluebird,clear,5,5,[],True,none,pink,horizon,4,1,False,50,"clear sky, soft pink horizon glow"
+btv_echo_cam,2025-06-26,cirrus,bluebird,clear,25,8,[],True,none,pink,horizon,5,1,False,50,"faint wisps, pink horizon glow"
+btv_echo_cam,2025-06-27,mid_broken,breakup,breakup,75,85,"['low', 'mid']",True,some,orange,partial,5,1,False,50,dark deck with orange glow break under cloud
+btv_echo_cam,2025-06-28,cumulus,cumulus,puffy,60,50,['low'],True,some,pink,partial,5,1,False,60,scattered cumulus lit pink over harbor marina
+btv_echo_cam,2025-06-29,mid_broken,mid_broken,canvas,60,45,['mid'],True,some,orange,partial,6,1,False,62,orange-lit broken clouds over marina
+btv_echo_cam,2025-07-02,haze,cirrus,canvas,10,20,['high'],True,some,red,partial,6,3,True,55,"red sun in heavy smoke, thin pink streaks"
+btv_echo_cam,2025-07-03,cirrus,cumulus,puffy,40,30,['low'],True,some,pink,partial,5,1,False,58,pink horizon glow with scattered low cumulus over lake
+btv_echo_cam,2025-07-08,mid_broken,cirrus,canvas,40,25,['high'],True,some,pink,partial,6,2,True,60,"pink-orange sunset over marina, thin cloud"
+btv_echo_cam,2025-07-09,cirrus,cirrus,canvas,40,40,['high'],True,some,orange,partial,6,1,True,65,thin cirrus streaks lit orange over lake
+btv_echo_cam,2025-07-10,cumulus,cumulus,puffy,65,60,['low'],True,some,orange,partial,5,1,False,55,"cumulus over marina, orange-lit edges"
+btv_echo_cam,2025-07-11,cumulus,mid_broken,canvas,50,60,"['low', 'mid']",True,some,pink,partial,6,1,False,66,broken grey clouds with pink band beneath
+btv_echo_cam,2025-07-12,mid_broken,mid_broken,canvas,50,60,"['low', 'mid']",True,some,orange,partial,5,1,False,60,grey clouds with orange break toward horizon
+btv_echo_cam,2025-07-13,haze,haze,haze,60,30,['high'],True,none,orange,horizon,4,2,True,35,"hazy pale sky, orange glow at horizon right"
+btv_echo_cam,2025-07-14,mid_broken,cirrus,canvas,60,35,['high'],True,some,pink,partial,4,2,False,45,pale pink veil with thin high cloud
+btv_echo_cam,2025-07-15,haze,haze,haze,20,10,[],True,none,pink,partial,3,2,False,30,"hazy pastel sky, faint pink, no clear clouds"
+btv_echo_cam,2025-07-16,mid_broken,mid_broken,canvas,50,35,"['low', 'mid']",True,some,pink,partial,4,1,False,40,"broken cloud layers over marina, pink glow"
+btv_echo_cam,2025-07-17,mid_broken,mid_broken,canvas,75,75,"['low', 'mid']",True,vivid,pink,most,7,1,False,80,pink-lit broken cloud over lake
+btv_echo_cam,2025-08-10,breakup,mid_broken,canvas,60,55,['mid'],True,some,pink,partial,6,1,False,62,pink-lit streaky clouds over marina
+btv_echo_cam,2025-08-11,haze,bluebird,clear,0,0,[],True,none,orange,horizon,5,1,True,52,"clear sky, orange glow band over marina, sun low"
+btv_echo_cam,2025-08-13,breakup,mid_broken,canvas,60,60,"['low', 'mid']",True,vivid,orange,partial,8,1,True,76,clouds lit orange and pink over marina after sun dips
+btv_echo_cam,2025-08-14,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,5,2,True,52,"low orange sun over clear harbor, few streaks"
+btv_echo_cam,2025-08-15,bluebird,cirrus,canvas,0,30,['high'],True,some,orange,partial,6,1,False,55,thin cloud streaks over yellow horizon glow
+btv_echo_cam,2025-08-16,haze,haze,haze,15,10,[],True,none,pink,horizon,3,2,False,35,"hazy pink horizon over marina, no clear cloud"
+btv_echo_cam,2025-08-17,breakup,breakup,breakup,70,70,"['low', 'mid']",True,vivid,orange,partial,7,1,True,75,"bright sun under dark deck, orange glow, lens flare"
+btv_echo_cam,2025-08-18,cirrus,cirrus,canvas,50,40,['high'],True,some,pink,partial,5,1,False,55,thin pink-lit cirrus streaks over marina
+btv_echo_cam,2025-09-19,bluebird,bluebird,clear,5,3,[],True,none,orange,horizon,5,1,True,52,clear sky sun glow band over harbor
+btv_echo_cam,2025-09-20,cirrus,cirrus,canvas,30,25,['high'],True,some,pink,partial,5,1,True,58,"thin pink-lit streaks over blue, sun low"
+btv_echo_cam,2025-09-21,cirrus,cirrus,canvas,15,20,['high'],True,some,orange,horizon,4,1,True,45,"clear sky, pale orange horizon glow, thin streaks"
+btv_echo_cam,2025-09-22,cirrus,mid_broken,canvas,40,50,"['low', 'mid']",True,some,orange,partial,6,1,False,63,layered cloud bands with orange patches
+btv_echo_cam,2025-09-26,bluebird,cumulus,puffy,15,30,['low'],True,some,orange,horizon,6,1,True,60,orange horizon glow with scattered low puffs
+btv_echo_cam,2025-09-27,cirrus,cirrus,canvas,60,60,"['high', 'mid']",True,vivid,pink,most,8,1,False,82,vivid pink streaks lit across most of sky
+btv_echo_cam,2025-09-28,bluebird,bluebird,clear,3,5,[],True,none,orange,horizon,6,1,True,55,"clean blue sky, orange horizon band after sunset"
+btv_echo_cam,2025-10-05,bluebird,bluebird,clear,10,5,[],True,none,orange,horizon,5,1,True,52,"clear sky, orange glow band over marina horizon"
+btv_echo_cam,2025-10-07,precip,precip,grey,100,95,['low'],False,none,none,none,0,1,False,8,"water drops on lens, grey overcast"
+btv_echo_cam,2025-10-08,mid_broken,breakup,breakup,75,80,"['low', 'mid']",False,some,pink,partial,6,1,False,66,"thick grey deck, gold-pink light breaking through at left"
+btv_echo_cam,2025-10-10,cirrus,cirrus,canvas,30,30,['high'],True,some,orange,partial,5,1,True,65,orange-lit cirrus streaks above sun setting over marina
+btv_echo_cam,2025-10-11,bluebird,bluebird,clear,10,5,[],True,none,orange,horizon,6,1,True,58,"clear sky, bright orange horizon band over water"
+btv_echo_cam,2025-10-12,mid_broken,mid_broken,canvas,70,75,['mid'],True,some,red,partial,6,0,False,65,red-pink glow under mackerel cloud rows
+btv_echo_cam,2025-10-13,mid_broken,mid_broken,canvas,90,90,['mid'],True,none,none,none,1,1,False,15,"textured grey altostratus, faint yellow horizon"
+btv_echo_cam,2025-10-16,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,5,1,False,50,clear sky with warm orange glow band at horizon
+btv_echo_cam,2025-10-17,cumulus,cirrus,canvas,30,35,['high'],True,some,orange,partial,6,1,False,65,orange-lit wispy streaks over blue sky
+btv_echo_cam,2025-10-18,mid_broken,mid_broken,canvas,65,70,['mid'],True,vivid,red,partial,7,0,True,78,red-orange horizon glow under layered clouds over lake
+btv_echo_cam,2025-10-21,cirrus,breakup,breakup,40,75,"['low', 'mid']",True,some,red,horizon,4,1,False,35,"dark cloud deck, red sun speck and orange gap at horizon"
+btv_echo_cam,2025-10-27,mid_broken,mid_broken,canvas,60,60,"['mid', 'high']",True,vivid,red,most,8,1,False,82,red-pink rays and lit cloud undersides over docks
+btv_echo_cam,2025-10-30,overcast,overcast,grey,100,95,"['low', 'mid']",False,none,none,none,1,2,False,10,"flat grey misty sky, no colour"
+btv_echo_cam,2025-10-31,overcast,overcast,grey,100,100,['low'],False,none,none,none,0,1,False,8,"overcast dusk, dark after sunset"
+btv_echo_cam,2025-11-01,overcast,overcast,grey,85,90,['low'],False,some,pink,partial,2,1,False,20,"grey cloud deck, faint pink tint"
+btv_echo_cam,2025-11-02,bluebird,cumulus,puffy,5,15,['low'],True,some,orange,horizon,5,1,False,48,"few small clouds, orange band along horizon"
+btv_echo_cam,2025-11-06,mid_broken,mid_broken,canvas,60,65,"['low', 'mid']",True,some,orange,partial,6,1,False,55,broken grey clouds with gold-lit edges over water
+btv_echo_cam,2025-11-08,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,4,1,False,45,"clear sky, soft orange horizon glow over marina"
+btv_echo_cam,2025-11-09,breakup,overcast,grey,80,95,['low'],True,none,none,none,1,1,False,10,"grey overcast, faint glow at far horizon"
+btv_echo_cam,2025-11-10,overcast,overcast,grey,100,100,['low'],False,none,none,none,0,1,False,6,"flat grey overcast, dusk blue, no colour"
+btv_echo_cam,2025-11-11,overcast,breakup,breakup,90,85,['low'],False,some,pink,horizon,4,1,False,35,dark deck with pink glow under it at horizon
+btv_echo_cam,2025-11-12,breakup,overcast,grey,90,80,['low'],True,none,none,none,1,1,False,6,"grey deck, dark dusk with city lights, no colour"
+btv_echo_cam,2025-11-14,overcast,overcast,grey,95,95,['low'],False,none,none,none,1,1,False,8,"flat grey overcast, autumn trees only colour"
+btv_echo_cam,2025-11-15,breakup,overcast,grey,50,85,['mid'],True,some,pink,partial,3,1,False,25,"flat grey deck, faint pink tint, sun low in A"
+btv_echo_cam,2025-11-16,breakup,overcast,grey,75,95,['low'],True,none,orange,horizon,2,1,False,12,"grey overcast, faint orange at top left"
+btv_echo_cam,2025-11-18,bluebird,cumulus,puffy,15,25,['low'],True,some,orange,partial,6,1,False,58,scattered low cloud lit orange over blue sky
+btv_echo_cam,2025-11-20,cirrus,cirrus,canvas,30,25,['high'],True,some,pink,partial,4,1,True,45,"thin streaks, pastel pink over calm water"
+btv_echo_cam,2025-11-21,overcast,overcast,grey,95,95,['low'],False,none,none,none,1,1,False,8,"flat grey overcast, no colour"
+btv_echo_cam,2025-11-22,cumulus,mid_broken,canvas,50,40,['mid'],True,some,pink,partial,5,1,False,55,scattered pink-lit clouds over calm water
+btv_echo_cam,2025-12-02,overcast,overcast,grey,100,100,['low'],False,none,purple,most,2,2,False,12,flat grey overcast turning lavender after sunset
+btv_echo_cam,2025-12-03,breakup,breakup,breakup,80,70,"['low', 'mid']",True,some,orange,partial,6,1,False,66,"sun breaking under grey deck, orange glow over water"
+btv_echo_cam,2025-12-04,cumulus,mid_broken,canvas,20,85,['mid'],True,some,orange,partial,5,0,True,62,dark cloud mass with gold-lit edges over snowy shore
+btv_echo_cam,2025-12-05,mid_broken,mid_broken,canvas,60,60,['mid'],True,some,pink,horizon,3,1,False,32,"thin cloud streaks over snowy trees, pale pink horizon"
+btv_echo_cam,2025-12-06,overcast,overcast,grey,85,90,['low'],False,none,none,none,1,1,False,8,"grey overcast over snowy harbor, no colour"
+btv_echo_cam,2025-12-07,overcast,overcast,grey,100,80,['low'],False,none,none,none,0,2,False,5,"white snow-sky overcast, dark blue after sunset"
+btv_echo_cam,2025-12-09,overcast,overcast,grey,90,90,"['low', 'mid']",True,some,yellow,horizon,3,1,False,25,"grey deck with faint yellow band at horizon, snow on dock"
+btv_echo_cam,2025-12-11,breakup,mid_broken,canvas,90,75,"['low', 'mid']",True,some,pink,partial,6,1,False,68,grey broken clouds with pink lit undersides
+btv_echo_cam,2025-12-12,breakup,breakup,breakup,70,65,"['low', 'mid']",True,vivid,orange,partial,7,1,True,80,"sun breaking under grey deck, lit orange streaks"
+btv_echo_cam,2025-12-13,breakup,overcast,grey,70,95,"['low', 'mid']",True,some,pink,horizon,2,1,False,15,"grey deck, faint pink at horizon left"
+btv_echo_cam,2025-12-14,breakup,breakup,breakup,70,60,"['low', 'mid']",True,vivid,orange,partial,7,1,True,70,"sun under broken deck, orange cloud undersides"
+btv_echo_cam,2025-12-15,breakup,breakup,breakup,65,75,"['low', 'mid']",True,vivid,orange,partial,7,1,False,72,orange-lit cloud deck with bright gap at horizon
+btv_echo_cam,2025-12-16,cirrus,cirrus,canvas,30,30,['high'],True,some,pink,partial,4,1,True,50,"thin streaks, pink-blue sky, sun low over marina"
+btv_echo_cam,2025-12-17,breakup,breakup,breakup,70,75,"['low', 'mid']",True,some,pink,horizon,3,1,False,25,grey deck with pale pink band above distant hills
+btv_echo_cam,2025-12-18,bluebird,cirrus,canvas,20,40,"['high', 'mid']",True,vivid,pink,partial,7,1,True,75,pink-lit streaky clouds over sun-lit blue sky
+btv_echo_cam,2025-12-22,overcast,haze,haze,95,90,[],False,none,none,none,0,2,False,5,"flat milky grey, no sun, no colour"
+btv_echo_cam,2025-12-23,haze,haze,haze,100,100,['low'],False,none,none,none,0,3,False,5,"dense grey fog, blue dusk, no sun"
+btv_echo_cam,2025-12-26,overcast,overcast,grey,75,90,['low'],True,none,none,none,1,1,False,10,"grey winter sky, faint streaks, no colour"
+btv_echo_cam,2025-12-27,breakup,breakup,breakup,80,60,['low'],True,some,orange,partial,6,2,True,58,sun glare low over water under cloud deck
+btv_echo_cam,2025-12-28,overcast,overcast,grey,100,100,['low'],False,none,none,none,0,1,False,8,flat grey overcast over snowy harbor
+btv_echo_cam,2025-12-29,overcast,breakup,breakup,90,75,"['low', 'mid']",True,some,orange,horizon,5,2,False,50,orange glow under grey deck at horizon
+btv_echo_cam,2025-12-30,breakup,breakup,breakup,75,70,"['low', 'mid']",True,some,orange,partial,6,1,False,65,"grey deck with orange undersides, low sun gap"
+btv_echo_cam,2025-12-31,overcast,overcast,grey,85,90,['low'],False,none,none,none,1,1,False,8,"flat grey overcast, no colour"
+btv_echo_cam,2026-01-01,cirrus,cirrus,canvas,20,15,['high'],True,some,orange,horizon,5,1,True,52,"thin cirrus streak over orange horizon, sun low over lake"
+btv_echo_cam,2026-01-02,cumulus,mid_broken,canvas,55,60,"['low', 'mid']",True,some,orange,partial,6,0,True,62,"broken winter clouds, orange sun spot near horizon"
+btv_echo_cam,2026-01-03,overcast,overcast,grey,100,100,['low'],False,none,none,none,0,2,False,5,"dark blue overcast dusk, snowy dock"
+btv_echo_cam,2026-01-05,haze,haze,haze,100,100,[],False,none,none,none,0,3,False,3,"milky grey fog over harbor, no colour"
+btv_echo_cam,2026-01-08,overcast,cirrus,canvas,70,60,['high'],False,vivid,pink,most,8,1,True,80,"pink streaks across sky over calm water, sun near horizon"
+btv_echo_cam,2026-01-09,breakup,breakup,breakup,80,75,"['low', 'mid']",True,some,yellow,partial,4,1,False,45,grey deck with sun rays through a break
+btv_echo_cam,2026-01-10,breakup,breakup,breakup,80,75,['low'],True,some,pink,horizon,3,1,False,22,"grey deck, pale pink band at horizon right"
+btv_echo_cam,2026-01-12,breakup,overcast,grey,90,90,['low'],True,none,none,none,2,1,False,15,"grey overcast with a small bright gap, no colour"
+btv_echo_cam,2026-01-14,overcast,overcast,grey,80,85,"['low', 'mid']",True,none,none,none,1,1,False,8,"grey winter overcast, no colour"
+btv_echo_cam,2026-01-20,cumulus,cumulus,puffy,50,30,['low'],True,some,orange,horizon,5,1,False,60,"scattered cumulus over orange horizon glow, boats"
+btv_echo_cam,2026-01-21,overcast,overcast,grey,100,100,['low'],False,none,none,none,1,2,False,8,"flat grey fog sky over harbor, no colour"
+btv_echo_cam,2026-01-22,mid_broken,mid_broken,canvas,50,55,['mid'],True,vivid,pink,partial,6,0,False,60,pink-lit patchy clouds over icy lake
+btv_echo_cam,2026-01-23,overcast,overcast,grey,90,80,['low'],False,none,none,none,0,1,False,8,"grey overcast, dark dusk with town lights"
+btv_echo_cam,2026-01-24,bluebird,bluebird,clear,3,5,[],True,none,orange,horizon,4,1,False,50,"clear sky, warm orange horizon glow on trees"
+btv_echo_cam,2026-01-25,precip,precip,grey,100,100,['low'],False,none,none,none,0,2,False,5,"heavy snowfall, grey-blue, no colour"
+btv_echo_cam,2026-01-27,overcast,overcast,grey,100,100,['low'],False,none,none,none,0,2,False,5,"white-grey overcast over snow, no colour"
+btv_echo_cam,2026-01-30,breakup,mid_broken,canvas,70,80,['mid'],True,some,pink,partial,4,1,False,40,"thin layered grey cloud with pink tint, ice-covered lake"
+btv_echo_cam,2026-01-31,cumulus,cumulus,puffy,15,35,['low'],True,vivid,pink,partial,6,1,False,65,"pink-lit puffy clouds over ridge, blue ice"
+btv_echo_cam,2026-02-01,haze,bluebird,clear,10,0,[],True,none,orange,partial,7,1,True,62,clear sky with vivid orange horizon gradient
+btv_echo_cam,2026-02-05,cirrus,cirrus,canvas,40,35,['high'],True,vivid,orange,partial,7,1,True,74,thin cirrus lit pink and orange over frozen lake
+btv_echo_cam,2026-02-06,mid_broken,cirrus,canvas,50,60,['high'],True,some,yellow,partial,4,1,False,40,pale yellow streaks over grey cloud deck
+btv_echo_cam,2026-02-07,haze,cirrus,canvas,10,30,['high'],True,some,orange,horizon,6,1,True,66,orange horizon glow under thin cirrus streaks
+btv_echo_cam,2026-02-08,bluebird,bluebird,clear,5,0,[],True,none,orange,horizon,5,1,True,48,"clear sky, orange horizon band after sunset"
+btv_echo_cam,2026-02-10,haze,haze,haze,100,95,[],False,none,none,none,0,3,False,5,"milky snowy whiteout, no sun or colour"
+btv_echo_cam,2026-02-11,haze,haze,haze,90,70,[],False,none,none,none,0,2,False,5,"milky snowy haze, dusk blue, no colour"
+btv_echo_cam,2026-02-13,cirrus,cirrus,canvas,40,40,['high'],True,some,red,horizon,6,1,True,70,red horizon band under thin winter cirrus
+btv_echo_cam,2026-02-14,cumulus,cumulus,puffy,40,30,['low'],True,some,pink,partial,4,0,False,50,pink-lit puffy clouds over clear blue sky
+btv_echo_cam,2026-02-15,unusable,bluebird,clear,0,5,[],False,none,none,none,1,0,False,20,clear deep blue twilight sky
+btv_echo_cam,2026-02-16,bluebird,cirrus,canvas,10,30,['high'],True,some,orange,horizon,5,1,True,58,orange horizon band under thin high streaks
+btv_echo_cam,2026-02-20,precip,precip,grey,100,100,['low'],False,none,none,none,0,2,False,5,"snow falling, streaks across lens"
+btv_echo_cam,2026-02-21,haze,breakup,breakup,10,80,['low'],True,some,orange,horizon,4,1,True,42,grey deck with orange glow at horizon
+btv_echo_cam,2026-02-22,overcast,overcast,grey,100,100,['low'],False,none,none,none,0,1,False,4,"snowy grey overcast, dark blue night"
+btv_echo_cam,2026-02-23,overcast,breakup,breakup,90,70,['low'],False,some,red,partial,8,0,False,80,"red-orange band under grey deck, snowy shore"
+btv_echo_cam,2026-02-24,cirrus,overcast,grey,25,90,['high'],True,none,purple,partial,2,1,False,15,"flat grey-lavender sheet, no colour in clouds"
+btv_echo_cam,2026-02-25,haze,haze,haze,100,100,['low'],False,none,none,none,0,3,False,5,"milky white sky over frozen lake, no colour"
+btv_echo_cam,2026-02-26,cumulus,cumulus,puffy,30,40,['low'],True,vivid,pink,partial,7,1,False,70,flat-based cloud streaks lit pink over lake; B frame missing
+btv_echo_cam,2026-02-27,unusable,mid_broken,canvas,0,80,['mid'],False,some,pink,partial,4,1,False,48,pink-lit cloud patches over frozen lake
+btv_echo_cam,2026-02-28,cumulus,bluebird,clear,35,10,[],True,none,pink,horizon,5,1,False,48,pale sky with pink glow along horizon over snow
+btv_echo_cam,2026-03-01,bluebird,bluebird,clear,0,0,[],True,none,orange,horizon,3,1,False,40,"clear pale sky, faint warm light on treetops"
+btv_echo_cam,2026-03-02,bluebird,bluebird,clear,5,0,[],True,none,orange,horizon,5,1,True,55,"clear sky, orange horizon band over frozen lake"
+btv_echo_cam,2026-03-03,overcast,overcast,grey,80,85,['mid'],False,none,pink,horizon,2,2,False,12,"flat white-grey cloud, faint pink tint at left horizon"
+btv_echo_cam,2026-03-04,bluebird,bluebird,clear,0,5,[],True,none,orange,horizon,6,1,True,58,"clear sky, pink-orange horizon band over ice"
+btv_echo_cam,2026-03-05,overcast,breakup,breakup,100,85,"['low', 'mid']",False,some,red,horizon,6,1,False,55,red band under grey deck over snowy shore
+btv_echo_cam,2026-03-06,overcast,overcast,grey,90,90,['mid'],False,none,pink,horizon,2,1,False,12,grey overcast with barely pink patch top-left
+btv_echo_cam,2026-03-07,overcast,overcast,grey,70,60,['low'],False,none,none,none,0,1,False,10,"grey cloud deck, dark blue after sunset"
+btv_echo_cam,2026-03-08,bluebird,bluebird,clear,3,5,[],True,none,orange,horizon,3,1,False,30,"clear sky, faint orange horizon, orange foliage lit"
+btv_echo_cam,2026-03-09,cirrus,cirrus,canvas,40,35,['high'],True,some,orange,horizon,4,1,False,50,pale orange horizon under thin high streaks
+btv_echo_cam,2026-03-10,cumulus,overcast,grey,50,90,['low'],True,some,pink,partial,2,1,False,18,grey-mauve overcast dusk over frozen lake
+btv_echo_cam,2026-03-11,overcast,overcast,grey,90,90,['low'],False,none,none,none,0,1,False,5,"grey overcast, dark blue dusk, lens blobs"
+btv_echo_cam,2026-03-12,breakup,breakup,breakup,75,60,"['low', 'mid']",True,some,pink,horizon,5,1,False,50,grey deck with pink-lit band over tidal flats
+btv_echo_cam,2026-03-14,overcast,breakup,breakup,80,75,"['low', 'mid']",False,some,pink,partial,5,1,False,50,grey deck with pink-lit clouds and bright band at horizon
+btv_echo_cam,2026-03-16,overcast,overcast,grey,90,70,['mid'],False,none,none,none,1,1,False,10,"grey cloud, blue dusk, no colour"
+btv_echo_cam,2026-03-17,breakup,mid_broken,canvas,60,70,"['low', 'mid']",True,vivid,orange,partial,6,0,False,60,orange-lit broken cloud over icy harbour
+btv_echo_cam,2026-03-18,mid_broken,cirrus,canvas,50,45,"['mid', 'high']",True,some,pink,partial,5,1,False,60,pink-lit streaky cloud over icy bay
+btv_echo_cam,2026-03-19,overcast,overcast,grey,95,90,['low'],False,none,none,none,1,1,False,10,"flat grey overcast, post-sunset blue dusk, no colour"
+btv_echo_cam,2026-03-20,overcast,overcast,grey,95,95,['low'],False,none,none,none,1,2,False,8,"grey snowy overcast, no colour"
+btv_echo_cam,2026-03-21,mid_broken,overcast,grey,50,80,['mid'],True,none,pink,horizon,2,2,False,12,"pale grey cloud sheet, faint pink band at horizon"
+btv_echo_cam,2026-03-22,overcast,overcast,grey,100,90,['low'],False,none,none,none,0,1,False,6,"grey overcast, dark blue dusk, no colour"
+btv_echo_cam,2026-03-23,overcast,overcast,grey,100,100,['low'],False,none,none,none,1,0,False,8,"flat grey overcast, dusk without colour"
+btv_echo_cam,2026-03-24,overcast,overcast,grey,90,95,"['low', 'mid']",False,none,none,none,1,1,False,8,"flat grey lid over snowy landscape, no colour"
+btv_echo_cam,2026-03-26,overcast,overcast,grey,80,100,['low'],True,none,none,none,0,1,False,4,"grey overcast over icy lake, dusk blue"
+btv_echo_cam,2026-03-27,bluebird,bluebird,clear,0,0,[],True,none,orange,horizon,4,0,False,45,"clear sky, pale orange glow at horizon"
+btv_echo_cam,2026-03-28,mid_broken,mid_broken,canvas,50,40,['mid'],True,some,pink,partial,5,1,False,55,"pink-lit cloud bank, clear blue sky"
+btv_echo_cam,2026-03-29,mid_broken,mid_broken,canvas,50,45,['mid'],True,some,orange,partial,6,1,False,62,patchy cloud with orange band along horizon
+btv_echo_cam,2026-03-30,cumulus,breakup,breakup,60,70,['low'],True,some,orange,horizon,4,1,False,38,grey low deck with faint peach band at right horizon
+btv_echo_cam,2026-04-02,overcast,overcast,grey,85,90,['low'],False,none,none,none,1,2,False,8,"blue-tinted grey overcast, lens smudges"
+btv_echo_cam,2026-04-03,mid_broken,mid_broken,canvas,65,80,['mid'],True,some,pink,partial,3,1,False,35,"grey-white broken sheet, faint pink, no sun"
+btv_echo_cam,2026-04-04,overcast,overcast,grey,90,85,['high'],True,none,none,none,1,1,False,10,flat grey streaky overcast over calm water
+btv_echo_cam,2026-04-05,breakup,mid_broken,canvas,80,75,"['low', 'mid']",True,some,pink,partial,4,1,False,35,"grey patchy cloud with pink tints, bright gap at left horizon"
+btv_echo_cam,2026-04-06,mid_broken,mid_broken,canvas,70,70,"['low', 'mid']",True,some,orange,partial,5,1,True,45,"sun low in broken cloud, weak orange"
+btv_echo_cam,2026-04-07,cirrus,overcast,grey,30,90,['low'],True,some,pink,horizon,3,1,False,18,"grey overcast, faint pink tint at horizon left"
+btv_echo_cam,2026-04-09,cirrus,cirrus,canvas,35,60,['high'],True,vivid,pink,most,7,1,False,75,pink and purple lit cirrus streaks over lake
+btv_echo_cam,2026-04-10,breakup,breakup,breakup,60,85,['low'],True,some,pink,horizon,3,1,False,30,pale pink glow under grey deck over harbor
+btv_echo_cam,2026-04-11,mid_broken,mid_broken,canvas,85,85,['mid'],True,vivid,orange,partial,6,0,False,70,"orange lit altocumulus rows, red horizon glow"
+btv_echo_cam,2026-04-12,precip,overcast,grey,100,100,['low'],False,none,none,none,0,2,False,5,"rain drops on lens, grey sky, blue dusk after"
+btv_echo_cam,2026-04-13,overcast,overcast,grey,95,95,"['low', 'mid']",False,none,none,none,1,1,False,8,"flat grey overcast, no colour"
+btv_echo_cam,2026-04-14,haze,overcast,grey,100,100,['low'],False,none,pink,partial,2,3,False,15,"foggy grey, faint pink-purple tint"
+btv_echo_cam,2026-04-17,bluebird,cirrus,canvas,0,15,['high'],True,some,orange,horizon,4,1,True,40,thin streaks over pink-orange horizon band after sunset
+btv_echo_cam,2026-04-18,breakup,breakup,breakup,85,85,['mid'],True,some,orange,horizon,5,1,False,48,orange band under grey deck over harbor
+btv_echo_cam,2026-04-19,breakup,breakup,breakup,75,80,"['low', 'mid']",True,some,yellow,horizon,3,1,False,30,grey deck with pale gold gap at left horizon
+btv_echo_cam,2026-04-20,mid_broken,cumulus,puffy,60,25,['low'],True,some,orange,partial,5,1,False,60,orange glow with scattered low clouds over marina
+btv_echo_cam,2026-04-21,overcast,bluebird,clear,70,10,[],True,none,orange,horizon,5,1,False,55,"orange horizon glow over marina and lake, clear blue above"
+btv_echo_cam,2026-04-22,mid_broken,breakup,breakup,60,60,"['low', 'mid']",True,some,red,horizon,6,1,False,60,grey deck with red band open at right horizon
+btv_echo_cam,2026-04-26,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,4,1,False,50,"clear sky, soft orange horizon glow over marina"
+btv_echo_cam,2026-04-27,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,5,1,True,52,"clear sky, orange glow along horizon near sun"
+btv_echo_cam,2026-04-28,mid_broken,mid_broken,canvas,60,50,['mid'],True,vivid,pink,partial,7,1,False,70,patchy clouds lit pink over marina
+btv_echo_cam,2026-04-29,overcast,overcast,grey,85,85,"['low', 'mid']",False,none,none,none,1,1,False,10,"grey overcast over marina, no colour"
+btv_echo_cam,2026-04-30,breakup,overcast,grey,75,80,"['low', 'mid']",True,some,yellow,horizon,3,1,False,20,"grey deck, pale yellow band at horizon"
+btv_echo_cam,2026-05-01,overcast,mid_broken,canvas,70,40,['mid'],True,some,orange,horizon,4,1,False,30,faint orange band under dark blue cloud
+btv_echo_cam,2026-05-02,overcast,overcast,grey,95,95,['low'],False,none,none,none,1,1,False,8,"flat grey overcast, no colour"
+btv_echo_cam,2026-05-03,cumulus,cumulus,puffy,20,15,['low'],True,some,orange,horizon,5,1,True,55,orange horizon glow under small cumulus
+btv_echo_cam,2026-05-04,cumulus,cumulus,puffy,35,15,['low'],True,some,pink,partial,4,1,False,40,"few small cumulus, pale pink tint over lake"
+btv_echo_cam,2026-05-05,overcast,overcast,grey,85,85,"['low', 'mid']",False,some,pink,horizon,2,1,False,14,"grey stratocumulus deck, faint pink underside"
+btv_echo_cam,2026-05-07,mid_broken,mid_broken,canvas,60,50,['mid'],True,vivid,orange,partial,6,0,False,60,golden-lit broken clouds over calm marina
+btv_echo_cam,2026-05-08,overcast,overcast,grey,85,90,['low'],False,some,pink,horizon,3,1,False,25,grey overcast with pink glow at left horizon
+btv_echo_cam,2026-05-09,overcast,breakup,breakup,90,85,['mid'],True,some,pink,horizon,3,1,False,20,grey overcast with faint pink break at horizon
+btv_echo_cam,2026-05-10,mid_broken,mid_broken,canvas,60,60,['mid'],True,some,pink,partial,5,1,False,60,pink-lit broken cloud bands over lake
+btv_echo_cam,2026-05-11,mid_broken,mid_broken,canvas,60,50,['mid'],True,vivid,pink,partial,7,1,False,72,rippled pink-lit altocumulus over marina with blue gaps
+btv_echo_cam,2026-05-12,cirrus,cirrus,canvas,40,50,['high'],True,some,pink,horizon,2,1,False,30,"thin cirrus sheet over calm marina, weak colour"
+btv_echo_cam,2026-05-13,cirrus,cirrus,canvas,30,15,['mid'],True,some,orange,horizon,4,1,False,40,small orange cloud patch over pale sky
+btv_echo_cam,2026-05-14,precip,overcast,grey,100,80,['low'],False,none,none,none,1,1,False,6,"rain drops on lens, grey sky, night city lights after"
+btv_echo_cam,2026-05-15,breakup,breakup,breakup,70,80,"['low', 'mid']",True,some,red,horizon,6,1,True,55,"sun glowing red under grey deck, orange horizon band"
+btv_echo_cam,2026-05-16,mid_broken,mid_broken,canvas,70,60,['mid'],True,vivid,pink,partial,6,0,False,70,"blue sky, pink-lit cloud layers on right"
+btv_echo_cam,2026-05-17,cirrus,cirrus,canvas,30,25,['high'],True,some,pink,partial,4,1,False,45,thin wispy cirrus over blue marina sky
+btv_echo_cam,2026-05-18,bluebird,bluebird,clear,0,5,[],True,none,orange,horizon,6,2,True,55,"clear sky, orange-pink horizon band, sun setting at right"
+btv_echo_cam,2026-05-19,bluebird,bluebird,clear,15,15,['high'],True,some,orange,horizon,4,1,False,50,"clear sky, orange horizon band, few thin wisps"
+btv_echo_cam,2026-05-20,mid_broken,mid_broken,canvas,60,80,"['mid', 'high']",True,vivid,pink,most,8,1,False,82,pink-red lit altocumulus rows fill sky
+btv_echo_cam,2026-05-21,bluebird,bluebird,clear,5,3,[],True,none,pink,horizon,5,1,False,50,clear sky with pink-lavender glow along horizon
+btv_echo_cam,2026-05-22,unusable,bluebird,clear,0,5,[],False,none,none,none,1,0,False,15,"clear blue dusk, no colour, city lights in A"
+btv_echo_cam,2026-05-23,overcast,overcast,grey,95,95,['low'],False,none,none,none,1,1,False,8,"flat grey cloud sheet over marina, no colour"
+btv_echo_cam,2026-05-24,overcast,breakup,breakup,90,85,"['low', 'mid']",False,some,orange,horizon,4,1,False,35,grey deck with warm glow low at right
+btv_echo_cam,2026-05-25,haze,cirrus,canvas,10,25,['high'],True,some,pink,partial,5,2,True,50,"pink-orange streaks over trees after sunset, glare"
+btv_echo_cam,2026-05-26,cirrus,cirrus,canvas,30,30,['high'],True,vivid,pink,partial,7,1,True,70,"pink-lit cirrus over boats, sun near horizon"
+btv_echo_cam,2026-05-27,mid_broken,mid_broken,canvas,45,60,['mid'],True,vivid,red,partial,7,1,False,72,patchy altocumulus lit red and pink near horizon
+btv_echo_cam,2026-05-28,mid_broken,mid_broken,canvas,70,70,"['low', 'mid']",True,vivid,orange,partial,7,1,True,75,sun-lit cloud patches over blue gaps and boats
+btv_echo_cam,2026-05-29,precip,precip,grey,90,95,"['low', 'mid']",False,none,none,none,1,2,False,6,"water drops on lens, grey dusk, no colour"
+btv_echo_cam,2026-05-30,bluebird,bluebird,clear,5,5,[],True,none,yellow,horizon,4,1,True,48,"clear sky, yellow glow band at horizon"
+btv_echo_cam,2026-05-31,mid_broken,mid_broken,canvas,50,50,['mid'],True,vivid,pink,partial,7,1,True,70,broken altocumulus lit pink over boats
+btv_echo_cam,2026-06-01,bluebird,bluebird,clear,0,0,[],True,none,orange,horizon,4,1,True,45,"clear sky, peach glow at horizon"
+btv_echo_cam,2026-06-02,cirrus,cirrus,canvas,30,30,['high'],True,some,pink,partial,6,2,True,60,"glare over trees, pink sunset with thin cloud"
+btv_echo_cam,2026-06-03,cumulus,cirrus,canvas,40,20,['high'],True,some,pink,partial,5,1,False,50,"blue sky, pink horizon band, thin high streaks"
+btv_echo_cam,2026-06-04,bluebird,bluebird,clear,5,10,[],True,none,pink,horizon,3,1,False,35,clear sky with faint pink horizon band behind trees
+btv_echo_cam,2026-06-05,cirrus,cirrus,canvas,40,35,['high'],True,some,pink,horizon,5,1,False,55,pink horizon band under thin cirrus
+btv_echo_cam,2026-06-06,towering,towering,puffy,80,85,"['low', 'mid']",True,some,yellow,horizon,3,1,False,35,"big grey convective clouds, faint yellow at horizon"
+btv_echo_cam,2026-06-07,cumulus,bluebird,clear,25,5,[],True,none,orange,horizon,5,1,False,50,"clear sky, orange glow low over trees"
+btv_echo_cam,2026-06-08,bluebird,bluebird,clear,5,3,[],True,none,orange,horizon,4,2,False,42,"clear hazy sky, orange horizon band"
+btv_echo_cam,2026-06-09,cirrus,cirrus,canvas,30,25,['high'],True,some,orange,horizon,6,1,False,62,orange-pink horizon band under wispy clouds
+btv_echo_cam,2026-06-10,mid_broken,mid_broken,canvas,60,60,"['low', 'mid']",False,vivid,pink,partial,6,2,False,60,pink-orange cloud bank at horizon over marina
+btv_echo_cam,2026-06-11,breakup,mid_broken,canvas,75,70,"['low', 'mid']",True,vivid,pink,most,8,1,False,80,layered clouds lit vivid pink and purple
+btv_echo_cam,2026-06-12,mid_broken,mid_broken,canvas,60,55,"['mid', 'high']",True,vivid,pink,partial,8,1,False,78,vivid pink undersides on broken cloud rows
+btv_echo_cam,2026-06-13,cirrus,bluebird,clear,30,5,[],True,none,orange,horizon,4,1,False,48,clear sky with pale orange horizon band
+btv_echo_cam,2026-06-20,cirrus,cirrus,canvas,40,45,['high'],True,vivid,pink,most,7,1,False,75,peach-pink lit cirrus streaks across whole sky
+btv_echo_cam,2026-06-21,cumulus,mid_broken,canvas,60,60,"['low', 'mid']",True,some,pink,partial,6,1,True,66,"broken clouds, pink lit streaks upper right"
+btv_echo_cam,2026-06-22,cirrus,cirrus,canvas,40,40,['high'],True,vivid,red,partial,8,1,True,82,orange-red cirrus streaks lit over blue sky
+btv_echo_cam,2026-06-23,bluebird,bluebird,clear,5,15,['low'],True,some,orange,horizon,5,1,True,50,clear blue with orange horizon glow and thin streaks
+btv_echo_cam,2026-06-24,cirrus,cirrus,canvas,50,35,['high'],True,vivid,orange,partial,7,1,True,75,"orange-lit cirrus streaks, blue sky above"
+btv_echo_cam,2026-06-25,overcast,breakup,breakup,90,75,"['low', 'mid']",False,some,pink,horizon,4,1,False,35,faint pink gap at horizon under grey deck
+btv_echo_cam,2026-06-26,bluebird,cumulus,puffy,15,35,['low'],True,vivid,pink,partial,7,1,True,70,"pink-lit cumulus, orange horizon to the right"
+btv_echo_cam,2026-06-27,bluebird,bluebird,clear,0,5,[],True,none,orange,horizon,5,1,True,50,"clear sky, orange-pink horizon glow over marina"
+btv_echo_cam,2026-06-28,bluebird,bluebird,clear,5,5,[],True,none,pink,horizon,4,1,False,50,"clear sky, soft pink horizon glow over marina"
+btv_echo_cam,2026-06-29,cirrus,cirrus,canvas,30,35,['high'],True,some,pink,partial,4,2,False,50,"soft pink cirrus streaks over marina, pale sky"
+btv_echo_cam,2026-06-30,overcast,overcast,grey,80,95,['low'],False,none,none,none,1,2,False,10,"flat grey cloud and haze over marina, no colour"
+btv_echo_cam,2026-07-01,overcast,breakup,breakup,85,80,['low'],True,none,yellow,horizon,3,1,False,20,grey deck with pale yellow break at horizon
+btv_echo_cam,2026-07-02,cirrus,cirrus,canvas,20,20,['high'],True,some,red,horizon,6,1,True,60,red sun near horizon under thin cirrus streaks
+btv_echo_cam,2026-07-03,breakup,breakup,breakup,80,70,"['low', 'mid']",True,vivid,orange,partial,8,1,False,80,"dark deck with orange-pink lit undersides, clear gap at horizon"
+btv_echo_cam,2026-07-07,bluebird,bluebird,clear,5,3,[],True,none,orange,horizon,5,1,False,48,"clear sky, soft orange horizon band"
+btv_echo_cam,2026-07-08,breakup,bluebird,clear,60,10,[],True,none,pink,horizon,4,1,False,50,"clear sky, pink-peach glow low at horizon"
+btv_echo_cam,2026-07-09,haze,cirrus,canvas,20,25,['high'],True,some,orange,horizon,5,1,True,55,orange band and lit wisps under blue sky
+btv_echo_cam,2026-07-10,cumulus,bluebird,clear,30,15,['high'],True,some,orange,horizon,6,1,False,55,orange horizon band with pink high cloud
+btv_echo_cam,2026-07-12,cirrus,cirrus,canvas,40,50,['high'],True,vivid,pink,partial,7,1,False,75,pink-lit cirrus streaks over blue sky
+btv_echo_cam,2026-07-13,breakup,breakup,breakup,60,65,"['low', 'mid']",True,vivid,pink,partial,7,1,False,72,pink-orange lit clouds over yellow horizon gap
+btv_echo_cam,2026-07-14,haze,haze,haze,10,0,[],False,none,none,none,0,3,False,5,"white haze, no sun or colour"
+btv_echo_cam,2026-07-15,bluebird,bluebird,clear,5,3,[],True,none,orange,horizon,6,1,False,55,"clear sky, orange band along horizon"
+btv_echo_cam,2026-07-16,bluebird,bluebird,clear,3,5,[],True,none,orange,horizon,6,1,False,55,"orange horizon glow, sun behind trees, clear sky"
+btv_echo_cam,2026-07-17,haze,cirrus,canvas,60,40,['high'],False,some,pink,partial,5,1,False,55,pink-lit thin cloud over waterfront
+btv_echo_cam,2026-07-18,haze,haze,haze,90,90,['low'],False,none,pink,none,1,3,False,6,"heavy haze over park, no sun or colour"
+btv_echo_cam,2026-07-20,mid_broken,overcast,grey,60,90,['mid'],False,some,pink,horizon,2,1,False,15,"grey cloud deck, faint pink near horizon"
+btv_echo_cam,2026-07-21,overcast,overcast,grey,90,90,['low'],False,none,none,none,1,1,False,8,"flat grey overcast, no colour"
+btv_echo_cam,2026-07-22,bluebird,cirrus,canvas,10,30,['high'],True,some,orange,partial,6,2,True,62,"sun glare, orange sunset with thin cloud"
+btv_echo_cam,2026-07-23,bluebird,bluebird,clear,0,3,[],True,none,orange,horizon,6,2,True,52,"hazy clear sky, orange sun and horizon band over marina"
+btv_echo_cam,2026-07-24,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,5,1,True,52,"clear sky, orange horizon glow at sunset"
+btv_echo_cam,2026-07-27,cumulus,overcast,grey,55,90,['low'],True,some,orange,partial,3,1,False,30,grey deck with faint peach glow on right edge
+btv_echo_cam,2026-07-29,haze,overcast,grey,90,90,['low'],False,none,none,none,0,2,False,5,"washed-out grey sky, no colour"
+btv_echo_cam,2026-07-30,cumulus,cumulus,puffy,25,50,['low'],True,some,pink,partial,5,1,False,60,pink-lit puffy clouds over tree line and crowd
+btv_echo_cam,2026-07-31,cumulus,cirrus,canvas,35,40,['high'],True,some,pink,horizon,5,1,False,50,pink horizon glow under thin cirrus
+btv_echo_cam,2026-08-01,mid_broken,mid_broken,canvas,60,70,['mid'],True,some,pink,horizon,2,1,False,25,"muted mackerel cloud, faint pink, no real colour"
+btv_echo_cam,2026-08-02,overcast,overcast,grey,80,90,['mid'],False,none,none,none,1,1,False,10,"grey overcast, no colour"
+btv_echo_cam,2026-08-03,cumulus,bluebird,clear,25,0,[],True,none,orange,horizon,4,1,False,45,"clear sky, orange horizon glow over marina"
+btv_echo_cam,2026-08-04,bluebird,bluebird,clear,2,2,[],True,none,pink,horizon,3,1,False,45,"pale pink horizon glow, clear sky"
+btv_echo_cam,2026-08-05,bluebird,cirrus,canvas,15,40,['high'],True,vivid,pink,partial,8,1,True,78,"pink-lit cirrus streaks over marina, sun in B"
+btv_echo_cam,2026-08-06,mid_broken,overcast,grey,70,85,"['low', 'mid']",False,none,none,none,1,0,False,12,"grey cloud deck over marina, no colour"
+btv_echo_cam,2026-08-07,overcast,overcast,grey,75,95,['low'],False,none,none,none,1,2,False,8,"hazy grey overcast over harbor, no colour"
+btv_echo_cam,2026-08-08,cumulus,cumulus,puffy,50,15,['low'],True,some,pink,partial,4,2,False,40,"scattered small puffs, pale pink sky upper right"
+btv_echo_cam,2026-08-09,cumulus,bluebird,clear,25,10,[],True,none,pink,horizon,3,1,False,40,"pale pink glow over clear sky, calm harbour"
+btv_echo_cam,2026-08-10,mid_broken,mid_broken,canvas,50,55,['mid'],True,some,pink,horizon,3,2,False,30,"blue-grey patchy cloud, pale peach band at horizon"
+btv_echo_cam,2026-08-11,cumulus,cumulus,puffy,50,40,['low'],True,some,pink,partial,4,1,False,45,scattered flat cloud patches over pink horizon
+btv_echo_cam,2026-08-13,cumulus,overcast,grey,40,95,['low'],True,some,orange,horizon,2,1,False,12,grey low deck with faint orange at horizon edge
+btv_echo_cam,2026-08-14,cumulus,cumulus,puffy,35,25,['low'],True,some,pink,partial,4,1,False,40,"small cumulus, pink-lit tops, blue sky"
+btv_echo_cam,2026-08-15,bluebird,bluebird,clear,0,0,[],True,none,orange,horizon,5,2,False,48,"clear sky, peach horizon glow over marina"
+btv_echo_cam,2026-08-16,overcast,overcast,grey,90,90,['low'],False,none,pink,horizon,2,1,False,14,flat grey overcast with faint peach at horizon
+btv_echo_cam,2026-08-17,mid_broken,mid_broken,canvas,60,65,"['high', 'mid']",True,vivid,pink,partial,7,1,False,75,broken cloud layers lit vivid pink over marina
+btv_echo_cam,2026-08-18,cumulus,cumulus,puffy,45,40,['low'],True,some,yellow,partial,2,1,False,22,"scattered pale clouds over marina, faint warm tint"
+btv_echo_cam,2026-08-19,cumulus,cumulus,puffy,50,60,['low'],True,vivid,pink,partial,7,1,True,72,"pink sky, lit cumulus towers over marina"
+btv_echo_cam,2026-08-20,cirrus,cirrus,canvas,40,55,['high'],True,vivid,pink,most,7,1,False,80,pink-lit cirrus streaks across whole sky
+btv_echo_cam,2026-08-21,bluebird,bluebird,clear,2,3,[],True,none,orange,horizon,6,1,True,52,"clear sky, sun near horizon, orange glow band"
+btv_echo_cam,2026-08-22,cumulus,cumulus,puffy,35,50,['low'],True,some,orange,partial,5,1,True,55,"sun starburst, orange glow under dark clouds"
+btv_echo_cam,2026-08-23,cumulus,mid_broken,canvas,60,75,"['low', 'mid']",True,some,pink,partial,6,1,True,62,"pink streaks through broken grey cloud, sun near horizon"
+btv_echo_cam,2026-08-25,bluebird,cumulus,puffy,10,45,['low'],True,vivid,red,partial,7,1,False,70,"small clouds lit red-orange over blue, sunset glow"
+btv_echo_cam,2026-08-26,bluebird,cirrus,canvas,10,35,['high'],True,some,orange,partial,6,1,True,70,wispy cirrus lit orange over blue sky
+btv_echo_cam,2026-08-27,mid_broken,mid_broken,canvas,55,60,"['low', 'mid']",True,some,pink,partial,6,1,False,65,patchy clouds with pink underside lighting over marina
+btv_echo_cam,2026-08-28,cirrus,mid_broken,canvas,40,60,"['low', 'mid']",True,vivid,pink,partial,8,1,False,80,vivid pink broken clouds over marina at sunset
+btv_echo_cam,2026-08-29,cirrus,cirrus,canvas,15,15,['high'],True,some,orange,horizon,5,1,True,55,warm horizon glow under thin cirrus streaks
+btv_echo_cam,2026-08-30,mid_broken,mid_broken,canvas,55,60,"['mid', 'high']",True,some,orange,partial,6,1,False,68,pink-orange lit altocumulus over harbor marina
+btv_echo_cam,2026-09-01,overcast,overcast,grey,90,90,['low'],False,none,none,none,1,1,False,8,"grey flat cloud, dusk with no colour"
+btv_echo_cam,2026-09-02,cumulus,overcast,grey,60,95,['low'],True,none,pink,horizon,2,1,False,15,grey overcast with faint pink at right horizon
+btv_echo_cam,2026-09-03,cumulus,cumulus,puffy,40,50,['low'],True,some,orange,partial,5,1,False,60,"scattered cumulus, orange-lit edges at right"
+btv_echo_cam,2026-09-04,breakup,breakup,breakup,80,75,"['low', 'mid']",False,vivid,orange,partial,7,1,False,75,grey deck with orange break and lit undersides
+btv_echo_cam,2026-09-05,mid_broken,overcast,grey,60,90,"['low', 'mid']",True,some,pink,partial,3,1,False,20,grey overcast with faint pink tint
+btv_echo_cam,2026-09-06,cumulus,bluebird,clear,8,2,[],True,none,orange,horizon,5,1,False,50,"clear sky, orange band over marina"
+btv_echo_cam,2026-09-07,cirrus,cirrus,canvas,30,60,['high'],True,vivid,red,most,9,1,True,90,red-orange wispy streaks lit across the whole sky
+btv_echo_cam,2026-09-08,cirrus,cirrus,canvas,15,30,['high'],True,some,orange,partial,6,1,True,55,thin orange cirrus over lake after sun dips
+btv_echo_cam,2026-09-09,precip,overcast,grey,100,100,['low'],False,none,none,none,0,1,False,6,"flat grey overcast, water drops on lens"
+btv_echo_cam,2026-09-10,breakup,breakup,breakup,70,70,"['low', 'mid']",True,vivid,red,partial,8,1,True,80,dark cloud deck with vivid red glow under its edge
+btv_echo_cam,2026-09-11,bluebird,cirrus,canvas,10,25,['high'],True,some,pink,partial,5,1,True,58,"bright sun over water, pink sunset with thin cloud"
+btv_echo_cam,2026-09-15,breakup,breakup,breakup,75,70,"['low', 'mid']",True,some,yellow,partial,5,1,False,50,cloud deck with yellow gap at horizon
+btv_echo_cam,2026-09-16,cirrus,cirrus,canvas,30,60,['high'],True,vivid,pink,most,8,1,True,80,"pink cirrus streaks over lake, vivid"
+btv_echo_cam,2026-09-17,breakup,mid_broken,canvas,70,60,['mid'],True,some,pink,partial,4,1,False,45,stratus streaks with pink tint over marina
+btv_echo_cam,2026-09-18,bluebird,bluebird,clear,15,10,[],True,none,orange,horizon,4,1,False,45,"mostly clear, soft orange horizon glow"
+btv_echo_cam,2026-09-19,bluebird,bluebird,clear,0,0,[],True,none,orange,horizon,3,1,False,42,"clear sky, faint orange glow low at horizon"
+btv_echo_cam,2026-09-20,overcast,haze,haze,90,80,[],False,none,none,none,1,2,False,8,"dark storm sky, city lights, no colour"
+btv_echo_cam,2026-09-21,cumulus,mid_broken,canvas,30,50,['mid'],True,some,orange,partial,5,1,True,40,layered streaks lit orange over dimming blue
+btv_echo_cam,2026-09-22,cirrus,bluebird,clear,15,10,['mid'],True,some,orange,horizon,5,1,True,55,"orange horizon glow, clear sky, one thin cloud"
+btv_echo_cam,2026-09-23,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,4,2,True,45,"sun glare over marina, clear sky, warm horizon"
+btv_echo_cam,2026-09-24,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,5,1,True,55,"clear sky, orange horizon glow, sun low over water"
+btv_echo_cam,2026-09-25,cirrus,cirrus,canvas,30,35,['high'],True,vivid,orange,most,7,1,False,76,"orange-peach lit cirrus over harbor, vivid sky"
+btv_echo_cam,2026-09-26,mid_broken,mid_broken,canvas,60,60,['mid'],False,vivid,pink,partial,7,1,False,75,pink-lit altocumulus rows over harbor
+btv_echo_cam,2026-09-27,overcast,overcast,grey,85,85,"['low', 'mid']",False,none,none,none,1,1,False,10,"grey overcast over marina, no colour"
+btv_echo_cam,2026-10-06,bluebird,bluebird,clear,10,10,['high'],True,some,orange,horizon,6,1,True,60,"clear sky, orange horizon glow near sun"
+btv_echo_cam,2026-10-08,cumulus,cumulus,puffy,40,50,['low'],True,vivid,orange,partial,6,1,False,62,sunlit cumulus with gold edges over marina
+btv_echo_cam,2026-10-09,overcast,mid_broken,canvas,85,65,['mid'],False,vivid,pink,partial,7,1,False,72,"pink-red streaks over grey deck, marina"
+btv_echo_cam,2026-10-10,mid_broken,cirrus,canvas,60,60,['high'],True,vivid,orange,partial,6,1,False,66,wispy high cloud lit gold and orange over blue gaps
+btv_echo_cam,2026-10-11,breakup,breakup,breakup,85,85,['low'],True,some,orange,horizon,4,1,False,35,grey deck with orange band at right horizon
+btv_echo_cam,2026-10-19,bluebird,bluebird,clear,0,2,[],True,none,orange,horizon,4,1,False,42,clear sky with pale orange band at horizon
+btv_echo_cam,2026-10-21,bluebird,bluebird,clear,3,0,[],True,none,orange,horizon,4,1,True,52,clear sky with thin orange horizon glow
+btv_echo_cam,2026-10-23,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,5,1,False,52,"clear sky, soft orange glow along horizon"
+btv_echo_cam,2026-10-24,bluebird,bluebird,clear,0,0,[],True,none,orange,horizon,4,1,True,50,"clear sky, smooth orange glow over water"
+btv_echo_cam,2026-10-25,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,6,1,True,55,"clear sky, orange horizon glow after sunset"
+btv_echo_cam,2026-10-26,breakup,breakup,breakup,85,80,"['low', 'mid']",True,some,yellow,partial,4,1,False,35,grey deck with gold breaks lit near horizon
+btv_echo_cam,2026-10-27,bluebird,bluebird,clear,0,3,[],True,none,orange,horizon,5,1,False,50,clear sky with orange glow along horizon
+btv_echo_cam,2026-10-28,mid_broken,overcast,grey,70,85,"['low', 'mid']",True,none,none,none,1,1,False,20,"grey cloud deck, no sunset colour"
+btv_echo_cam,2026-10-30,mid_broken,breakup,breakup,60,75,['mid'],True,vivid,red,partial,7,0,False,75,"grey deck, red-lit edge, yellow gap at horizon"
+btv_echo_cam,2026-10-31,mid_broken,mid_broken,canvas,60,70,"['low', 'mid']",True,some,pink,horizon,4,1,False,50,"rippled cloud rows, faint pink tint near horizon"
+btv_echo_cam,2026-11-02,cirrus,mid_broken,canvas,30,50,['mid'],True,some,yellow,horizon,3,0,False,35,faint peach glow under broken grey streaks
+btv_echo_cam,2026-11-03,cirrus,overcast,grey,25,80,['low'],True,none,none,none,1,1,False,12,"dim purple-grey dusk, muted sky"
+btv_echo_cam,2026-11-04,cirrus,cirrus,canvas,25,30,['high'],True,some,orange,partial,4,0,False,45,"thin peach cirrus over blue, mild glow"
+btv_echo_cam,2026-11-05,cumulus,mid_broken,canvas,35,85,"['low', 'mid']",True,none,purple,partial,2,1,False,20,dim purple cloud over autumn trees
+btv_echo_cam,2026-11-06,overcast,overcast,grey,95,90,['low'],False,none,none,none,1,1,False,8,"flat grey overcast, no colour"
+btv_echo_cam,2026-11-07,overcast,overcast,grey,70,90,['low'],False,none,none,none,1,1,False,8,"grey overcast, dark after dusk, street lights"
+btv_echo_cam,2026-11-09,overcast,overcast,grey,90,90,"['low', 'mid']",False,none,none,none,1,0,False,10,"solid grey deck, no colour"
+btv_echo_cam,2026-11-10,mid_broken,breakup,breakup,60,60,"['low', 'mid']",True,some,orange,partial,6,1,False,55,dark cloud deck with orange gap at horizon over water
+btv_echo_cam,2026-11-11,overcast,overcast,grey,90,95,['mid'],False,none,pink,horizon,2,1,False,15,"grey overcast, faint pink tint"
+btv_echo_cam,2026-11-12,breakup,breakup,breakup,70,75,['low'],True,some,orange,horizon,4,1,False,35,grey deck with orange band along horizon
+btv_echo_cam,2026-11-13,overcast,bluebird,clear,85,10,[],True,none,orange,horizon,4,1,False,40,cloud deck clears to blue with orange horizon band
+btv_echo_cam,2026-11-14,overcast,overcast,grey,95,90,['low'],False,none,none,none,1,1,False,8,"flat grey cloud, lens drops, no colour"
+btv_echo_cam,2026-11-15,breakup,breakup,breakup,85,85,"['low', 'mid']",True,some,pink,partial,4,1,False,40,"grey deck, pale pink tint, light gap at horizon"
+btv_echo_cam,2026-11-16,bluebird,bluebird,clear,10,3,[],True,none,orange,horizon,5,1,False,55,"clear sky, orange-pink horizon glow over marina"
+btv_echo_cam,2026-11-17,bluebird,mid_broken,canvas,0,75,"['mid', 'high']",True,vivid,red,partial,7,1,False,75,red-lit mackerel clouds over lake and bare trees
+btv_echo_cam,2026-11-18,cirrus,cirrus,canvas,30,35,['high'],True,vivid,orange,partial,7,1,True,70,wispy cirrus lit orange over marina
+btv_echo_cam,2026-11-19,bluebird,cirrus,canvas,0,25,['high'],True,some,orange,horizon,6,1,True,60,"orange horizon glow, thin lit streaks, clear blue"
+btv_echo_cam,2026-11-20,bluebird,cumulus,puffy,10,10,['low'],True,some,orange,horizon,5,1,True,55,"few low puffs, orange horizon glow, sun low"
+btv_echo_cam,2026-11-23,cumulus,mid_broken,canvas,35,60,"['low', 'mid']",True,some,orange,partial,6,1,True,65,"lit cloud patches over lake, orange glow, sun low"
+btv_echo_cam,2026-11-24,bluebird,bluebird,clear,5,5,['high'],True,some,orange,horizon,4,0,False,50,"clear sky, single lit wisp, pale horizon glow"
+btv_echo_cam,2026-11-25,bluebird,bluebird,clear,5,10,['high'],True,some,orange,horizon,6,1,False,60,"clear sky, orange horizon glow after sunset"
+btv_echo_cam,2026-11-27,precip,overcast,grey,95,100,['low'],False,none,none,none,0,1,False,3,"grey rain-spotted lens, dark blue night after"
+btv_echo_cam,2026-11-28,overcast,overcast,grey,90,80,['low'],False,none,orange,horizon,3,1,False,25,"grey deck, faint warm glow low on horizon"
+btv_echo_cam,2026-11-29,overcast,overcast,grey,95,90,['low'],False,some,pink,partial,3,1,False,25,grey overcast with faint pink wash on left
+btv_echo_cam,2026-11-30,breakup,breakup,breakup,75,75,"['low', 'mid']",True,some,orange,horizon,4,1,False,40,grey deck with pale orange gap at horizon
+btv_echo_cam,2026-12-01,cirrus,cirrus,canvas,20,25,['high'],True,some,pink,partial,5,1,False,55,"thin pink-lit cirrus over blue, orange horizon"
+btv_echo_cam,2026-12-02,cumulus,bluebird,clear,30,0,[],True,none,yellow,horizon,3,1,True,40,"clear sky, blown-out sun glare over water"
+btv_echo_cam,2026-12-03,overcast,breakup,breakup,85,75,"['low', 'mid']",False,some,orange,horizon,4,1,False,40,grey deck with warm glow low at horizon
+btv_echo_cam,2026-12-04,overcast,overcast,grey,80,100,['low'],False,none,none,none,0,1,False,3,"grey overcast streaks, dark blue night"
+btv_echo_cam,2026-12-05,overcast,overcast,grey,95,90,['low'],False,none,pink,horizon,2,1,False,14,"flat grey overcast over bare trees, faint pink"
+btv_echo_cam,2026-12-07,cumulus,mid_broken,canvas,40,60,['low'],True,some,pink,partial,3,1,False,35,grey patchy clouds with faint pink tint
+btv_echo_cam,2026-12-08,mid_broken,mid_broken,canvas,60,85,['mid'],True,some,pink,partial,3,0,False,25,grey mid cloud with faint pink tint
+btv_echo_cam,2026-12-09,overcast,breakup,breakup,75,80,['low'],False,some,pink,horizon,4,1,False,40,grey deck with pale pink band at horizon
+btv_echo_cam,2026-12-10,bluebird,bluebird,clear,3,2,[],True,none,orange,horizon,4,1,False,45,"clear sky, pale orange band at horizon"
+btv_echo_cam,2026-12-11,unusable,overcast,grey,100,90,['low'],False,none,none,none,0,1,False,8,"frame A black, grey overcast in C"
+btv_echo_cam,2026-12-12,overcast,overcast,grey,90,80,['low'],False,none,none,none,0,0,False,10,"dark blue after sunset, city lights, no colour"
+btv_echo_cam,2026-12-13,overcast,overcast,grey,90,70,['low'],True,none,none,none,0,1,False,5,"dark blue night, no colour"
+btv_echo_cam,2026-12-14,overcast,overcast,grey,90,90,['low'],False,none,none,none,1,1,False,8,"grey overcast at dusk, no sky colour"
+wcax_tower_sunrise,2026-08-26,bluebird,mid_broken,canvas,10,60,['mid'],True,some,orange,partial,5,1,False,55,patchy mid cloud over yellow-orange horizon glow
+wcax_tower_sunrise,2026-08-27,bluebird,mid_broken,canvas,0,55,['mid'],True,vivid,pink,partial,6,1,False,65,pink-lit banded clouds over mountains at sunrise
+wcax_tower_sunrise,2026-08-28,overcast,breakup,breakup,50,70,"['low', 'mid']",False,some,orange,partial,5,1,False,45,"dark pre-dawn A, grey deck lit orange at right"
+wcax_tower_sunrise,2026-08-29,overcast,mid_broken,canvas,80,50,"['low', 'mid']",False,some,pink,partial,5,1,False,60,pink sunrise with broken cloud patches
+wcax_tower_sunrise,2026-08-30,bluebird,mid_broken,canvas,10,50,['mid'],True,vivid,pink,partial,6,1,False,60,pink-lit cloud patches over purple pre-dawn sky
+wcax_tower_sunrise,2026-08-31,mid_broken,cirrus,canvas,70,40,"['high', 'mid']",True,vivid,orange,partial,6,1,True,66,"crepuscular rays, orange-lit cloud streaks"
+wcax_tower_sunrise,2026-09-01,unusable,mid_broken,canvas,0,75,"['mid', 'low']",False,vivid,pink,most,7,1,False,72,"dark frame A, pink-lit layered cloud over mountains"
+wcax_tower_sunrise,2026-09-02,unusable,overcast,grey,0,90,['low'],False,some,pink,horizon,3,1,False,22,"grey deck, faint pink under it near horizon"
+wcax_tower_sunrise,2026-09-03,unusable,breakup,breakup,0,70,"['low', 'mid']",False,some,pink,partial,4,1,False,35,"pre-dawn dark, grey deck with pink gap at right horizon"
+wcax_tower_sunrise,2026-09-04,unusable,mid_broken,canvas,0,45,"['low', 'mid']",False,vivid,orange,partial,7,1,False,75,pink-orange lit clouds over tree line
+wcax_tower_sunrise,2026-09-05,bluebird,breakup,breakup,5,70,"['low', 'mid']",True,some,orange,horizon,4,1,False,40,grey cloud deck with warm band at horizon
+wcax_tower_sunrise,2026-09-06,bluebird,mid_broken,canvas,0,65,['mid'],False,some,orange,partial,6,0,False,68,"grey broken cloud, sun breaking through orange"
+wcax_tower_sunrise,2026-09-07,bluebird,bluebird,clear,0,10,[],False,none,orange,horizon,5,1,False,48,"clear sky, orange band above mountains"
+wcax_tower_sunrise,2026-09-08,bluebird,breakup,breakup,5,70,"['low', 'mid']",True,some,orange,horizon,6,1,False,55,purple cloud deck with orange band at horizon
+wcax_tower_sunrise,2026-09-09,unusable,cirrus,canvas,0,60,"['high', 'mid']",False,vivid,pink,partial,7,1,False,65,pink and purple streaked clouds over dark treeline
+wcax_tower_sunrise,2026-09-10,unusable,cumulus,puffy,0,50,['low'],False,some,orange,partial,5,1,False,55,"scattered low clouds lit orange, dark frame A"
+wcax_tower_sunrise,2026-09-11,bluebird,bluebird,clear,0,10,['low'],True,some,orange,horizon,4,1,False,45,orange horizon band with thin dark low clouds
+wcax_tower_sunrise,2026-09-12,unusable,cirrus,canvas,0,20,['high'],False,some,red,horizon,6,1,False,50,red horizon band under thin streaks
+wcax_tower_sunrise,2026-09-13,unusable,precip,grey,0,80,['low'],False,none,none,none,1,1,False,8,rain drops on lens over grey dawn sky
+wcax_tower_sunrise,2026-09-14,unusable,breakup,breakup,0,70,"['low', 'mid']",False,some,yellow,horizon,4,1,False,40,dark cloud deck with yellow band at horizon
+wcax_tower_sunrise,2026-09-15,bluebird,bluebird,clear,0,5,[],True,none,orange,horizon,5,1,False,50,"clear pastel horizon glow, distant ridge"
+wcax_tower_sunrise,2026-09-16,unusable,breakup,breakup,0,80,"['low', 'mid']",False,some,orange,horizon,5,1,False,45,grey-mauve deck with warm band lit at horizon
+wcax_tower_sunrise,2026-09-17,unusable,breakup,breakup,0,80,['low'],False,some,orange,partial,4,1,False,35,grey deck with gold break near horizon
+wcax_tower_sunrise,2026-09-18,unusable,mid_broken,canvas,0,60,"['low', 'mid']",False,vivid,red,partial,8,1,False,80,red-orange undersides on broken cloud rows at sunrise
+wcax_tower_sunrise,2026-09-19,unusable,cumulus,puffy,0,35,['low'],False,vivid,pink,partial,6,1,False,70,"pink-lit low cloud streaks over pale blue, mountains"
+wcax_tower_sunrise,2026-09-20,unusable,overcast,grey,0,75,['low'],False,none,none,none,2,1,False,12,"dusky purple overcast, city lights below"
+wcax_tower_sunrise,2026-09-21,overcast,mid_broken,canvas,90,70,"['low', 'mid']",False,vivid,orange,partial,7,1,False,75,"lit cloud deck, orange-pink undersides at dawn"
+wcax_tower_sunrise,2026-09-22,unusable,mid_broken,canvas,0,50,"['high', 'mid']",False,some,orange,partial,6,1,False,60,mackerel cloud rows lit orange at dawn
+wcax_tower_sunrise,2026-09-23,unusable,bluebird,clear,0,3,[],False,none,orange,horizon,6,1,False,55,"pre-dawn dark at 1h, clear sky with orange band at horizon"
+wcax_tower_sunrise,2026-09-24,bluebird,bluebird,clear,0,5,[],True,none,orange,horizon,6,1,False,55,"clear sunrise sky, orange horizon glow"
+wcax_tower_sunrise,2026-09-25,bluebird,mid_broken,canvas,0,60,['mid'],True,vivid,pink,most,7,1,False,80,pink and yellow lit mid clouds over glowing horizon
+wcax_tower_sunrise,2026-09-26,unusable,mid_broken,canvas,0,70,['mid'],False,none,orange,horizon,3,1,True,40,orange sun rising under grey purple cloud sheet
+wcax_tower_sunrise,2026-09-27,unusable,overcast,grey,0,70,['low'],False,none,none,none,1,1,False,10,"dark frame A, grey low cloud over ridge in C"
+wcax_tower_sunrise,2026-09-28,unusable,overcast,grey,0,85,['low'],False,none,none,none,2,1,False,14,"grey cloud deck, dim dawn, no colour"
+wcax_tower_sunrise,2026-09-29,overcast,overcast,grey,100,95,['low'],False,none,none,none,1,1,False,8,"grey overcast dawn, no colour"
+wcax_tower_sunrise,2026-09-30,unusable,overcast,grey,0,85,"['low', 'mid']",False,none,pink,none,2,1,False,15,"grey-mauve overcast dawn, no colour"
+wcax_tower_sunrise,2026-10-01,unusable,cirrus,canvas,0,35,['high'],False,vivid,pink,partial,6,1,False,65,pink lit cirrus streaks over clear dawn sky
+wcax_tower_sunrise,2026-10-02,unusable,precip,grey,0,90,['low'],False,none,none,none,1,2,False,8,"water drops on lens, dark purple overcast, city lights"
+wcax_tower_sunrise,2026-10-04,bluebird,cirrus,canvas,0,25,"['high', 'low']",True,some,pink,partial,5,1,False,60,"pink sky, diagonal streak and low horizon bank"
+wcax_tower_sunrise,2026-10-05,unusable,breakup,breakup,0,85,"['low', 'mid']",False,some,orange,horizon,4,1,False,35,dark grey deck with pale lit strip at horizon
+wcax_tower_sunrise,2026-10-06,overcast,overcast,grey,50,70,"['low', 'mid']",False,some,pink,horizon,3,1,False,35,"dark deck with pale pink sky above, night-dark frame A"
+wcax_tower_sunrise,2026-10-07,bluebird,mid_broken,canvas,10,45,['mid'],True,some,orange,horizon,5,1,False,50,broken cloud over orange band near ridge
+wcax_tower_sunrise,2026-10-08,unusable,breakup,breakup,0,60,['low'],False,some,orange,partial,6,2,False,60,sun breaking through deck with rays
+wcax_tower_sunrise,2026-10-09,unusable,breakup,breakup,0,70,"['low', 'mid']",False,some,orange,partial,6,1,False,60,"grey deck, orange band open at horizon"
+wcax_tower_sunrise,2026-10-10,unusable,bluebird,clear,0,5,[],False,none,pink,horizon,6,1,False,58,"clean pink sunrise band over hills, clear sky"
+wcax_tower_sunrise,2026-10-11,unusable,bluebird,clear,0,5,[],False,none,none,none,1,1,False,20,"clear dim blue twilight, no colour"
+wcax_tower_sunrise,2026-10-12,unusable,overcast,grey,0,90,['low'],False,none,none,none,0,1,False,8,"grey overcast, C mostly ground foliage"
+wcax_tower_sunrise,2026-10-13,overcast,haze,haze,70,80,[],False,none,none,none,1,2,False,8,"pre-dawn dark, then misty grey sky"
+wcax_tower_sunrise,2026-10-14,unusable,overcast,grey,0,100,['low'],False,none,none,none,1,1,False,10,"grey overcast pre-dawn, tower and trees"
+wcax_tower_sunrise,2026-10-15,unusable,breakup,breakup,0,60,"['low', 'mid']",False,some,orange,partial,5,1,False,60,"orange-lit cloud deck with gaps, bright band low"
+wcax_tower_sunrise,2026-10-16,unusable,overcast,grey,0,80,"['low', 'mid']",False,none,none,none,1,1,False,10,"dark grey cloud bank, no colour"
+wcax_tower_sunrise,2026-10-17,unusable,mid_broken,canvas,0,65,"['low', 'mid']",False,some,orange,partial,4,1,False,35,broken grey cloud over pale orange sunrise band
+wcax_tower_sunrise,2026-10-18,unusable,breakup,breakup,0,75,"['low', 'mid']",False,some,yellow,horizon,4,1,False,35,"grey deck with pale gap at horizon, autumn trees"
+wcax_tower_sunrise,2026-10-19,bluebird,bluebird,clear,0,5,[],True,none,orange,horizon,5,0,False,55,clear sky with orange horizon glow band
+wcax_tower_sunrise,2026-10-20,bluebird,bluebird,clear,0,5,[],False,none,yellow,horizon,5,1,False,50,"clear sky, yellow-orange glow band at horizon"
+wcax_tower_sunrise,2026-10-21,bluebird,bluebird,clear,0,5,[],True,none,orange,horizon,5,0,False,50,"clear sky, yellow glow band above horizon"
+wcax_tower_sunrise,2026-10-22,unusable,bluebird,clear,0,10,[],False,none,yellow,horizon,4,1,False,40,"clear sky with yellow horizon band, dark before dawn"
+wcax_tower_sunrise,2026-10-23,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,4,1,False,45,"clear sky, orange horizon glow over ridge"
+wcax_tower_sunrise,2026-10-24,bluebird,cirrus,canvas,5,15,['low'],True,some,orange,horizon,6,1,False,55,"clear gold sunrise glow, thin streaks near horizon"
+wcax_tower_sunrise,2026-10-25,bluebird,bluebird,clear,10,0,[],True,none,yellow,horizon,4,1,False,40,"dark pre-dawn A, clear sky with yellow horizon glow"
+wcax_tower_sunrise,2026-10-26,mid_broken,mid_broken,canvas,60,60,"['low', 'mid']",False,vivid,pink,partial,7,1,False,76,altocumulus rows lit pink and orange at dawn
+wcax_tower_sunrise,2026-10-27,unusable,bluebird,clear,0,5,[],False,none,pink,horizon,3,2,False,25,"washed-out sky with lens flare, faint pink horizon"
+wcax_tower_sunrise,2026-10-28,unusable,mid_broken,canvas,0,20,['mid'],False,some,orange,horizon,6,1,False,55,orange horizon glow with pink lenticular cloud bits
+wcax_tower_sunrise,2026-10-29,unusable,bluebird,clear,0,15,['mid'],False,some,yellow,horizon,4,1,False,45,"pale yellow horizon glow, few thin streaks"
+wcax_tower_sunrise,2026-10-30,unusable,breakup,breakup,100,75,['low'],False,some,orange,partial,6,1,False,60,dark cloud deck with gold gap at horizon
+wcax_tower_sunrise,2026-10-31,bluebird,bluebird,clear,0,5,[],True,none,orange,horizon,4,1,False,40,"clear blue sky, orange glow over trees"
+wcax_tower_sunrise,2026-11-01,unusable,bluebird,clear,0,5,[],False,none,pink,horizon,4,1,False,45,"clear sky with soft pink horizon band, dark before dawn"
+wcax_tower_sunrise,2026-11-02,unusable,breakup,breakup,0,70,"['low', 'mid']",False,vivid,red,partial,7,1,False,72,night frame A; red-lit cloud streaks over gap at sunrise
+wcax_tower_sunrise,2026-11-03,unusable,breakup,breakup,0,60,"['low', 'mid']",False,some,orange,horizon,4,1,False,30,dark before dawn; grey deck with orange glow at horizon
+wcax_tower_sunrise,2026-11-04,bluebird,cirrus,canvas,10,30,['high'],True,some,orange,partial,5,1,False,55,yellow glow with streaky high cloud over tower
+wcax_tower_sunrise,2026-11-05,unusable,cirrus,canvas,0,70,"['high', 'mid']",False,vivid,red,most,8,1,False,82,"vivid orange-red cloud sheet, sun under horizon"
+wcax_tower_sunrise,2026-11-06,unusable,breakup,breakup,0,75,"['low', 'mid']",False,some,orange,partial,5,1,False,50,dark cloud deck with bright orange gap at horizon
+wcax_tower_sunrise,2026-11-07,overcast,overcast,grey,90,100,['low'],False,none,none,none,0,1,False,5,"pre-dawn grey sky, city lights, no colour"
+wcax_tower_sunrise,2026-11-08,overcast,overcast,grey,90,100,['low'],False,none,none,none,0,1,False,5,dark grey overcast over city lights
+wcax_tower_sunrise,2026-11-09,unusable,overcast,grey,0,95,"['low', 'mid']",False,none,none,none,0,1,False,8,"grey pre-dawn overcast, no colour"
+wcax_tower_sunrise,2026-11-10,unusable,breakup,breakup,0,70,"['low', 'mid']",False,some,yellow,partial,4,1,False,45,grey cloud deck with yellow-white gap near horizon
+wcax_tower_sunrise,2026-11-11,unusable,breakup,breakup,0,75,['low'],False,some,orange,horizon,4,1,False,40,grey deck with orange band on left horizon
+wcax_tower_sunrise,2026-11-12,unusable,haze,haze,0,10,[],False,none,none,none,1,2,False,10,"night frame A; pale muted sky, no colour"
+wcax_tower_sunrise,2026-11-13,unusable,breakup,breakup,0,80,['low'],False,some,yellow,horizon,5,1,False,40,grey deck with yellow glow break at horizon
+wcax_tower_sunrise,2026-11-14,unusable,bluebird,clear,0,10,[],False,none,pink,horizon,3,1,False,30,"night frame A; clear pale sky, faint pink horizon band"
+wcax_tower_sunrise,2026-11-15,unusable,overcast,grey,100,100,['low'],False,none,none,none,0,2,False,5,"grey overcast pre-dawn, no colour"
+wcax_tower_sunrise,2026-11-16,unusable,overcast,grey,0,100,['low'],False,none,none,none,1,1,False,8,"flat grey overcast, dark before dawn"
+wcax_tower_sunrise,2026-11-17,unusable,breakup,breakup,0,70,"['low', 'mid']",False,vivid,red,partial,7,1,False,72,"red sunrise glow through grey cloud, bright gap at horizon"
+wcax_tower_sunrise,2026-11-18,unusable,cirrus,canvas,0,70,"['high', 'mid']",False,vivid,red,most,9,1,False,88,"pink-red streaked clouds lit across sky, dark frame A"
+wcax_tower_sunrise,2026-11-19,unusable,cirrus,canvas,0,60,"['high', 'mid']",False,vivid,red,partial,9,1,True,88,red-orange clouds with sun glow over mountain ridge
+wcax_tower_sunrise,2026-11-20,unusable,mid_broken,canvas,0,45,"['mid', 'high']",False,vivid,orange,partial,6,1,False,65,"dark frame A, orange-lit streaks over ridge line"
+wcax_tower_sunrise,2026-11-21,bluebird,cirrus,canvas,15,50,['high'],True,vivid,orange,most,8,1,False,85,orange and pink cirrus streaks over glowing horizon
+wcax_tower_sunrise,2026-11-23,unusable,mid_broken,canvas,0,60,"['low', 'mid']",False,some,pink,horizon,3,1,False,30,"dark frame A, grey broken clouds, faint pink horizon"
+wcax_tower_sunrise,2026-11-24,overcast,breakup,breakup,70,85,"['low', 'mid']",False,some,red,horizon,5,1,False,50,grey deck with red glow breaking at horizon
+wcax_tower_sunrise,2026-11-25,cirrus,cirrus,canvas,20,35,['high'],True,vivid,pink,partial,8,1,False,80,"pink and gold streaks over dark ridge, vivid sky"
+wcax_tower_sunrise,2026-11-26,unusable,mid_broken,canvas,0,60,['mid'],False,vivid,orange,partial,6,1,True,65,"orange streaks over ridge, sun glow through cloud"
+wcax_tower_sunrise,2026-11-27,haze,haze,haze,90,100,['low'],False,none,none,none,1,3,False,8,"dense fog, no sun or cloud shapes visible"
+wcax_tower_sunrise,2026-11-28,overcast,breakup,breakup,70,85,"['low', 'mid']",False,some,red,horizon,4,1,False,40,grey cloud deck with faint red band at horizon
+wcax_tower_sunrise,2026-11-29,bluebird,cumulus,puffy,0,30,['low'],True,some,pink,partial,5,1,False,55,"scattered puffs with pink undersides, dark before"
+wcax_tower_sunrise,2026-11-30,unusable,overcast,grey,0,90,['low'],False,none,none,none,1,1,False,6,"dark pre-dawn grey cloud, city lights, no colour"
+wcax_tower_sunrise,2026-12-01,unusable,cumulus,puffy,0,40,['low'],False,some,orange,partial,5,1,False,55,puffy clouds over ridge lit orange at dusk
+wcax_tower_sunrise,2026-12-02,bluebird,cirrus,canvas,5,35,['high'],True,some,orange,partial,5,1,False,50,thin cloud with orange band over mountains
+wcax_tower_sunrise,2026-12-03,unusable,bluebird,clear,0,10,['high'],False,some,orange,horizon,6,2,False,50,"orange horizon glow over clear hills, contrail streaks"
+wcax_tower_sunrise,2026-12-04,cumulus,mid_broken,canvas,30,60,"['mid', 'high']",True,vivid,pink,most,8,1,False,84,pink-orange lit streaky cloud fills sky
+wcax_tower_sunrise,2026-12-05,unusable,overcast,grey,0,85,"['low', 'mid']",False,none,none,none,1,1,False,10,"grey overcast over city lights, no colour"
+wcax_tower_sunrise,2026-12-06,unusable,bluebird,clear,0,10,[],False,none,pink,horizon,2,1,False,25,"faint pink wash, thin cloud line on horizon"
+wcax_tower_sunrise,2026-12-07,precip,precip,grey,100,100,['low'],False,none,none,none,0,2,False,8,"dark rainy night, raindrops on lens, city lights"
+wcax_tower_sunrise,2026-12-08,overcast,mid_broken,canvas,70,75,"['low', 'mid']",True,vivid,red,most,8,1,False,78,vivid pink-red undersides over broken cloud
+wcax_tower_sunrise,2026-12-09,unusable,overcast,grey,0,95,['low'],False,none,none,none,0,1,False,8,flat grey overcast morning
+wcax_tower_sunrise,2026-12-10,mid_broken,breakup,breakup,50,70,"['low', 'mid']",True,some,orange,partial,6,1,False,62,"orange dawn glow under grey cloud deck, clear horizon"
+wcax_tower_sunrise,2026-12-11,overcast,breakup,breakup,80,60,"['low', 'mid']",False,some,orange,horizon,6,1,False,60,sun breaks under grey deck at horizon
+wcax_tower_sunrise,2026-12-12,bluebird,mid_broken,canvas,10,85,"['low', 'mid']",True,some,pink,partial,5,1,False,45,pink-tinged broken cloud over grey deck
+wcax_tower_sunrise,2026-12-13,bluebird,bluebird,clear,0,5,[],True,none,orange,horizon,3,1,False,35,"clear pale sky, faint peach band at horizon"
+wcax_tower_sunrise,2026-12-14,unusable,precip,grey,0,90,"['low', 'mid']",False,none,none,none,0,1,False,5,"dark overcast, raindrops on lens, pre-dawn"
+wcax_tower_sunset,2026-08-26,cirrus,cirrus,canvas,30,45,"['high', 'mid']",True,vivid,orange,partial,7,1,True,72,thin streaks lit orange and pink around setting sun
+wcax_tower_sunset,2026-08-27,mid_broken,mid_broken,canvas,60,60,"['low', 'mid']",True,vivid,orange,partial,7,1,False,70,"orange-lit broken clouds over town, horizon glow"
+wcax_tower_sunset,2026-08-28,mid_broken,mid_broken,canvas,55,70,"['mid', 'low']",True,vivid,pink,most,7,1,False,72,pink and red lit cloud layers over most sky
+wcax_tower_sunset,2026-08-29,bluebird,breakup,breakup,5,60,['mid'],True,some,orange,partial,5,1,False,55,dark cloud bands with orange glow under them at horizon
+wcax_tower_sunset,2026-08-30,mid_broken,mid_broken,canvas,60,65,"['low', 'mid']",True,vivid,orange,partial,7,1,True,75,gold-lit cloud bands over mountains and tree line
+wcax_tower_sunset,2026-08-31,mid_broken,mid_broken,canvas,60,65,"['low', 'mid']",True,vivid,orange,partial,6,1,False,68,broken altostratus lit gold on the right
+wcax_tower_sunset,2026-09-02,mid_broken,overcast,grey,70,85,"['low', 'mid']",True,none,none,none,2,1,False,12,"grey-purple cloud, no real colour"
+wcax_tower_sunset,2026-09-03,cumulus,mid_broken,canvas,20,60,"['mid', 'high']",True,vivid,pink,partial,7,1,True,80,pink-red lit streaks over blue sky
+wcax_tower_sunset,2026-09-04,mid_broken,cirrus,canvas,70,60,"['high', 'mid']",False,vivid,orange,partial,7,1,False,72,orange-lit streaky cloud layers over blue-grey sky
+wcax_tower_sunset,2026-09-05,mid_broken,overcast,grey,60,80,"['low', 'mid']",True,some,pink,partial,3,1,False,22,grey cloud sheet with faint pink patch at left
+wcax_tower_sunset,2026-09-06,bluebird,bluebird,clear,5,5,[],True,none,pink,horizon,4,1,False,48,"soft pink gradient over clear sky, no clouds"
+wcax_tower_sunset,2026-09-07,cirrus,cirrus,canvas,40,50,['high'],True,vivid,red,partial,8,1,False,80,red-pink lit high streaks over dark trees
+wcax_tower_sunset,2026-09-08,cirrus,cirrus,canvas,30,35,['high'],True,some,orange,horizon,5,1,True,60,pale orange horizon with thin cirrus streaks
+wcax_tower_sunset,2026-09-09,precip,precip,grey,100,95,['low'],False,none,none,none,1,1,False,7,"lens covered in rain drops, grey overcast"
+wcax_tower_sunset,2026-09-10,cumulus,breakup,breakup,50,70,"['low', 'mid']",True,vivid,pink,partial,7,1,True,74,pink-lit clouds breaking open toward horizon
+wcax_tower_sunset,2026-09-11,bluebird,bluebird,clear,10,5,[],True,none,orange,horizon,4,1,True,40,"clear sky, orange horizon band, city lights"
+wcax_tower_sunset,2026-09-12,cirrus,mid_broken,canvas,50,60,"['high', 'mid']",True,vivid,orange,partial,7,1,True,72,orange-lit broken streaks over town and lake
+wcax_tower_sunset,2026-09-13,cirrus,cumulus,puffy,30,60,['low'],True,some,orange,partial,5,1,False,58,puffy cumulus with orange-lit edges
+wcax_tower_sunset,2026-09-14,cumulus,cumulus,puffy,40,30,['low'],True,some,orange,partial,6,1,True,62,"sun setting into orange glow, scattered flat clouds"
+wcax_tower_sunset,2026-09-15,mid_broken,mid_broken,canvas,60,75,['mid'],True,some,pink,partial,5,1,False,60,"broken mid cloud, pink underside, glow band"
+wcax_tower_sunset,2026-09-16,cirrus,mid_broken,canvas,55,65,"['mid', 'high']",True,vivid,red,most,9,1,False,90,red and orange cloud sheets lit across sky
+wcax_tower_sunset,2026-09-17,breakup,mid_broken,canvas,60,35,['mid'],True,some,orange,partial,5,1,False,55,"patchy mid clouds lit orange, pastel sky"
+wcax_tower_sunset,2026-09-18,cirrus,cirrus,canvas,50,60,['high'],True,some,pink,partial,6,1,True,66,pink-lit cirrus streaks over distant ridge
+wcax_tower_sunset,2026-09-19,bluebird,cirrus,canvas,10,15,['high'],True,some,pink,partial,5,0,True,55,"clear sky, thin pink wisps, sun near horizon"
+wcax_tower_sunset,2026-09-20,overcast,overcast,grey,85,100,['low'],False,none,none,none,0,0,False,5,"post-dark frame, no colour, city lights"
+wcax_tower_sunset,2026-09-21,mid_broken,bluebird,clear,35,5,[],True,none,none,none,1,1,False,10,"dark clear sky after sunset, no colour"
+wcax_tower_sunset,2026-09-22,bluebird,bluebird,clear,15,15,['high'],True,some,orange,horizon,4,1,True,40,"clear sky, sun near horizon, orange band after"
+wcax_tower_sunset,2026-09-23,bluebird,bluebird,clear,5,3,[],True,none,orange,horizon,5,1,True,50,"clear sky, orange horizon band"
+wcax_tower_sunset,2026-09-24,bluebird,bluebird,clear,5,5,[],True,none,orange,horizon,6,1,False,55,"clear sky, orange band over mountains after sunset"
+wcax_tower_sunset,2026-09-25,bluebird,cirrus,canvas,15,35,['high'],True,some,orange,partial,5,1,True,55,soft orange glow under thin cirrus streaks
+wcax_tower_sunset,2026-09-26,mid_broken,mid_broken,canvas,40,60,"['mid', 'high']",True,vivid,pink,most,8,1,True,80,"pink-lit broken clouds over town, strong glow"
+wcax_tower_sunset,2026-09-28,overcast,breakup,breakup,60,75,"['low', 'mid']",False,some,orange,partial,5,1,False,50,grey deck with orange gap at right horizon
+wcax_tower_sunset,2026-09-29,haze,haze,haze,20,25,['high'],False,some,pink,partial,3,2,False,30,"milky pink haze with faint cloud, dim"
+wcax_tower_sunset,2026-09-30,mid_broken,mid_broken,canvas,60,60,"['low', 'mid']",True,vivid,orange,partial,6,1,False,66,broken altocumulus lit gold over treeline
+wcax_tower_sunset,2026-10-01,overcast,bluebird,clear,85,0,[],False,none,none,none,0,1,False,5,"C is dark night sky after sunset, no colour"
+wcax_tower_sunset,2026-10-02,mid_broken,mid_broken,canvas,60,65,"['mid', 'high']",True,vivid,red,most,9,1,False,90,fiery pink-red sky under broken cloud rows
+wcax_tower_sunset,2026-10-03,bluebird,bluebird,clear,15,0,[],True,none,orange,horizon,4,1,True,40,"clear sky, orange glow band at horizon after sunset"
+wcax_tower_sunset,2026-10-04,cirrus,overcast,grey,40,90,['low'],True,none,none,none,1,1,True,12,"dark after-sunset frame, town lights, grey cloud"
+wcax_tower_sunset,2026-10-05,mid_broken,mid_broken,canvas,60,70,"['low', 'mid']",True,vivid,pink,most,7,1,False,72,"lit cloud bands over mountains, pink glow"
+wcax_tower_sunset,2026-10-06,bluebird,bluebird,clear,0,10,['low'],True,some,orange,horizon,6,2,True,52,"sun glare, clear sky, orange horizon band over city"
+wcax_tower_sunset,2026-10-07,mid_broken,breakup,breakup,60,80,['mid'],True,some,pink,horizon,3,1,False,35,"grey cloud sheet, faint pink band at horizon"
+wcax_tower_sunset,2026-10-08,cumulus,cumulus,puffy,60,60,['low'],True,vivid,orange,partial,8,1,True,80,"sun breaking under cumulus, golden clouds lit"
+wcax_tower_sunset,2026-10-09,breakup,mid_broken,canvas,60,60,"['mid', 'high']",True,vivid,red,partial,8,1,True,80,red-pink lit broken clouds after sunset
+wcax_tower_sunset,2026-10-10,cirrus,cirrus,canvas,70,75,['high'],True,vivid,pink,most,7,1,False,70,streaky cirrus lit pink and orange across sky
+wcax_tower_sunset,2026-10-11,overcast,overcast,grey,75,100,['low'],False,none,none,none,0,0,False,5,"post-dark frame, no colour, city lights"
+wcax_tower_sunset,2026-10-13,overcast,overcast,grey,90,95,['low'],False,none,none,none,1,1,False,6,"grey overcast with mist, traffic lights, no colour"
+wcax_tower_sunset,2026-10-15,cirrus,cirrus,canvas,40,45,['high'],True,some,orange,partial,5,0,False,60,"orange-pink cirrus streaks over blue, lake and fall trees"
+wcax_tower_sunset,2026-10-16,mid_broken,breakup,breakup,55,65,"['low', 'mid']",True,some,orange,partial,5,1,False,55,dark cloud deck with gold light low at left
+wcax_tower_sunset,2026-10-17,bluebird,bluebird,clear,0,5,[],True,some,yellow,horizon,6,1,False,58,"bright yellow horizon band, one thin lit streak"
+wcax_tower_sunset,2026-10-18,cirrus,bluebird,clear,20,5,['high'],True,some,orange,horizon,6,1,False,60,"clear sky, orange horizon glow, faint lit wisps"
+wcax_tower_sunset,2026-10-19,bluebird,bluebird,clear,10,5,[],True,none,orange,horizon,6,1,True,55,"clear sky, orange horizon band after sunset"
+wcax_tower_sunset,2026-10-20,cirrus,bluebird,clear,20,5,[],True,none,orange,horizon,5,1,True,55,"clear sky, orange horizon band after sunset"
+wcax_tower_sunset,2026-10-21,bluebird,bluebird,clear,15,5,[],True,none,orange,horizon,7,1,True,55,clear sky with strong gold band at horizon
+wcax_tower_sunset,2026-10-22,mid_broken,breakup,breakup,75,50,"['low', 'mid']",True,vivid,orange,partial,7,0,False,75,"orange glow under dark deck, lit cloud streaks"
+wcax_tower_sunset,2026-10-23,bluebird,cirrus,canvas,0,15,['high'],True,some,orange,horizon,4,1,False,35,"post-sunset orange band over dark town, thin high streaks"
+wcax_tower_sunset,2026-10-24,bluebird,bluebird,clear,0,5,[],True,none,pink,partial,6,1,False,58,"clear pink glow over mountains, moon visible"
+wcax_tower_sunset,2026-10-25,bluebird,bluebird,clear,5,5,[],True,none,pink,horizon,6,1,False,55,clear sky with pink glow band at horizon
+wcax_tower_sunset,2026-10-26,overcast,breakup,breakup,85,90,"['low', 'mid']",False,some,yellow,horizon,3,0,False,20,"dark cloud deck, dim gold streaks after dark"
+wcax_tower_sunset,2026-10-27,cirrus,bluebird,clear,30,10,[],True,none,orange,horizon,5,1,False,50,"orange horizon glow, clear sky, dark tree line"
+wcax_tower_sunset,2026-10-28,breakup,overcast,grey,80,85,"['low', 'mid']",True,some,pink,horizon,2,1,False,12,"sun through gap in grey deck, dark after sunset"
+wcax_tower_sunset,2026-10-29,mid_broken,mid_broken,canvas,40,60,"['mid', 'low']",True,vivid,orange,most,7,2,True,75,"sun setting through layered clouds, orange undersides"
+wcax_tower_sunset,2026-10-30,breakup,breakup,breakup,70,60,"['low', 'mid']",True,some,orange,horizon,4,1,False,30,"dark broken deck, thin orange band at horizon"
+wcax_tower_sunset,2026-10-31,breakup,mid_broken,canvas,75,80,['mid'],True,vivid,red,partial,6,0,True,68,"grey streaks lit red-pink, sun behind cloud"
+wcax_tower_sunset,2026-11-01,bluebird,bluebird,clear,5,10,['high'],True,some,orange,horizon,4,1,True,45,"clear sky, orange band and thin streak at horizon"
+wcax_tower_sunset,2026-11-02,breakup,breakup,breakup,75,80,"['low', 'mid']",True,some,yellow,horizon,3,1,False,30,grey deck with pale yellow gap at horizon
+wcax_tower_sunset,2026-11-03,breakup,breakup,breakup,80,80,"['low', 'mid']",True,some,pink,partial,6,1,True,62,"grey deck with pink lit underside, sun under gap"
+wcax_tower_sunset,2026-11-04,cirrus,cirrus,canvas,40,20,['high'],True,some,orange,horizon,5,1,False,50,orange horizon band under thin high streaks
+wcax_tower_sunset,2026-11-06,mid_broken,breakup,breakup,50,70,"['low', 'mid']",True,some,orange,partial,6,1,False,62,dark cloud deck with orange glow under it at horizon
+wcax_tower_sunset,2026-11-07,overcast,overcast,grey,100,95,"['low', 'mid']",False,none,none,none,1,1,False,8,"flat grey overcast, no colour"
+wcax_tower_sunset,2026-11-08,mid_broken,mid_broken,canvas,70,75,"['mid', 'low']",False,vivid,red,partial,7,1,False,72,rows of clouds lit orange-red with red horizon glow
+wcax_tower_sunset,2026-11-09,breakup,overcast,grey,60,80,"['low', 'mid']",True,none,none,none,1,1,False,12,grey overcast; sun gap only in earlier frame
+wcax_tower_sunset,2026-11-10,breakup,breakup,breakup,70,75,"['low', 'mid']",True,some,orange,partial,5,2,False,45,"dark deck with sun rays through gap, orange glow right"
+wcax_tower_sunset,2026-11-12,overcast,breakup,breakup,70,80,"['low', 'mid']",True,some,yellow,horizon,3,1,False,25,grey deck with pale yellow gap over lake at horizon
+wcax_tower_sunset,2026-11-13,breakup,breakup,breakup,70,70,"['low', 'mid']",True,some,yellow,horizon,3,1,False,40,grey deck with pale yellow gap at horizon
+wcax_tower_sunset,2026-11-14,overcast,haze,haze,90,90,['low'],False,none,none,none,0,2,False,6,"grey featureless murk, lens blur, no colour"
+wcax_tower_sunset,2026-11-15,breakup,breakup,breakup,80,90,"['low', 'mid']",True,none,none,none,2,1,False,15,"grey deck, pale bright band over mountains"
+wcax_tower_sunset,2026-11-16,bluebird,bluebird,clear,5,10,['high'],True,some,orange,horizon,4,1,True,40,"sun setting behind mountains, clear orange sky"
+wcax_tower_sunset,2026-11-17,cirrus,mid_broken,canvas,15,75,['mid'],True,vivid,pink,most,8,1,False,80,pink-lit streaky altostratus across most of sky
+wcax_tower_sunset,2026-11-18,cirrus,mid_broken,canvas,40,60,"['mid', 'high']",True,vivid,red,partial,8,1,True,80,patchy clouds lit red and pink over tree line
+wcax_tower_sunset,2026-11-19,bluebird,cirrus,canvas,10,30,['high'],True,some,orange,partial,6,1,True,58,"low sun, thin orange streaks after dusk"
+wcax_tower_sunset,2026-11-20,cirrus,mid_broken,canvas,30,60,['mid'],True,some,orange,partial,5,1,False,62,broken clouds with gold-orange light on undersides
+wcax_tower_sunset,2026-11-21,bluebird,bluebird,clear,10,0,[],True,none,orange,horizon,4,1,True,45,clear sky with orange horizon band after sunset
+wcax_tower_sunset,2026-11-22,mid_broken,cirrus,canvas,60,50,['high'],True,vivid,red,most,8,1,True,85,red-orange wispy streaks lit across sky after sunset
+wcax_tower_sunset,2026-11-23,cumulus,breakup,breakup,40,80,"['low', 'mid']",True,some,orange,partial,6,1,False,60,dark deck with bright yellow band under it at horizon
+wcax_tower_sunset,2026-11-24,cirrus,bluebird,clear,25,5,[],True,none,orange,horizon,6,1,True,56,"clear sky, orange glow over horizon after sun dips"
+wcax_tower_sunset,2026-11-26,overcast,overcast,grey,85,85,['low'],False,none,none,none,1,1,False,6,"grey cloud sheet, dusk fading to dark, no colour"
+wcax_tower_sunset,2026-11-27,overcast,overcast,grey,100,100,['low'],False,none,none,none,1,1,False,8,"flat grey overcast, no colour"
+wcax_tower_sunset,2026-11-28,overcast,overcast,grey,90,90,['low'],False,none,none,none,1,1,False,8,"grey overcast deck, no colour"
+wcax_tower_sunset,2026-11-29,overcast,breakup,breakup,85,75,"['low', 'mid']",False,some,orange,horizon,6,1,True,60,orange glow under grey deck near horizon
+wcax_tower_sunset,2026-11-30,breakup,breakup,breakup,80,80,['mid'],True,some,pink,partial,3,0,False,35,"dark deck with light gap, dim pink, city lights after dusk"
+wcax_tower_sunset,2026-12-02,bluebird,bluebird,clear,5,5,[],True,none,pink,partial,4,1,False,45,"clear pink-lavender sky, no clouds"
+wcax_tower_sunset,2026-12-03,haze,cirrus,canvas,15,60,['high'],True,vivid,orange,most,7,2,True,70,"orange-pink lit streaks over hazy horizon, sun setting"
+wcax_tower_sunset,2026-12-04,haze,overcast,grey,90,95,['mid'],False,none,pink,horizon,1,2,False,8,"dim sun disc through grey deck, faint pink at horizon"
+wcax_tower_sunset,2026-12-05,overcast,overcast,grey,95,100,['low'],False,none,none,none,1,1,False,8,"dark overcast, city lights after sunset"
+wcax_tower_sunset,2026-12-06,mid_broken,mid_broken,canvas,60,60,"['mid', 'high']",True,some,orange,partial,4,1,False,40,"streaky mid clouds, muted warm light"
+wcax_tower_sunset,2026-12-07,cumulus,breakup,breakup,40,80,"['low', 'mid']",False,some,orange,partial,3,1,False,30,dark cloud deck with pale gold gap at left horizon
+wcax_tower_sunset,2026-12-08,breakup,overcast,grey,80,95,"['low', 'mid']",True,some,pink,partial,3,1,False,20,"grey deck with faint pink tint, no sun"
+wcax_tower_sunset,2026-12-09,overcast,breakup,breakup,95,80,"['mid', 'low']",False,some,yellow,partial,4,1,False,40,grey deck with yellow clearing at right
+wcax_tower_sunset,2026-12-10,cirrus,cirrus,canvas,25,35,['high'],True,some,orange,horizon,6,1,False,62,thin cirrus streaks with orange band at horizon
+wcax_tower_sunset,2026-12-11,mid_broken,breakup,breakup,60,80,"['low', 'mid']",True,some,orange,horizon,3,1,False,25,grey deck with faint peach gap at horizon
+wcax_tower_sunset,2026-12-12,mid_broken,mid_broken,canvas,75,70,"['mid', 'high']",True,some,orange,partial,5,1,True,55,"sun star behind broken cloud, orange near horizon"
+wcax_tower_sunset,2026-12-13,breakup,overcast,grey,80,85,"['low', 'mid']",True,some,pink,partial,4,1,False,35,grey deck with faint pink tint at right
+wcax_tower_sunset,2026-12-14,overcast,overcast,grey,100,100,['low'],False,none,none,none,0,1,False,5,"solid dark grey cloud, dusk lights only"
+wcax_tower_sunset,2026-12-15,breakup,breakup,breakup,85,80,"['low', 'mid']",True,some,orange,horizon,4,1,False,30,grey deck with thin warm band at horizon

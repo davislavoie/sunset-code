@@ -432,3 +432,11 @@ report at each shot, IEM ASOS archive).
 - Tables: `corr_stored.csv`, `effect_sizes.csv`.
 - The raw export, thumbnails and Open-Meteo cache are in `analysis_export/` (gitignored). Rebuild
   them with the export steps and `python analysis/blanket.py`.
+
+## Sky buckets, three cloud lines, bucket-first forecast (2026-12-17)
+
+See `buckets/README.md`. Every camera-day was tagged by sky type (clear / canvas / puffy / breakup / grey / haze).
+Grey and haze evenings are almost never good (1 % / 0 % top-25 %). The HSV score rates clear evenings level with
+cloud-canvas ones, but My ranking puts them at 40 against 62. A bucket-first forecast beats the live one on the HSV
+score (2h ρ 0.59 → 0.64, 1h 0.66 → 0.67) and much more on My ranking (1h ρ 0.23 → 0.36). The ±35° cloud lines
+mostly repeat the sun line, but their clear share and their disagreement add about +0.02 ρ (3 months of data).
