@@ -1,0 +1,120 @@
+# Handoff: sky buckets and the bucket-first forecast (2026-12-18)
+
+Branch `claude/sunset-prediction` (furthest ahead; main and the others are behind it). Commits:
+- `7e284d7`: analysis.
+- `745e858`: live wiring.
+
+Full write-up and numbers: `analysis/buckets/README.md`.
+
+## Why
+
+The old forecast was tuned to My ranking. The user says not to treat that as gospel: the camera was often pointed
+badly, and they plan to set up their own camera. Their ideas:
+1. Read cloud along 3 lines (the sun line and ±30–40°), not 1.
+2. Group sunsets into types (bluebird, stormy, cirrus/"citrus", cumulonimbus, ...) and forecast the type first.
+   Bluebirds are steady, easy 50–60s.
+
+## What exists now
+
+### Analysis (`analysis/buckets/`)
+
+- **`TAGGING.md`**: the sky-type guide. 10 types grouped into 6 buckets: clear, canvas, puffy, breakup, grey, haze.
+- **`composites.py`**: builds one image per camera-day (1h / 15m / best shot) for tagging.
+- **`sky_tags.csv`**: 778 tagged camera-days. Haiku tagged them; Sonnet re-checked the 101 that clashed with the
+  score.
+- **`fan.py`**: the analysis version of the 3-line ICON fan.
+- **`bucket_models.py`**: model comparisons.
+- **`train_live.py`**: fits the live model → `ai_analysis/bucket_model.json`.
+
+**Key findings:**
+- Grey and haze evenings are almost never good.
+- The HSV score rates clear evenings level with cloud-canvas ones (67th vs 68th percentile); the user ranks them
+  40 vs 62.
+- The ±35° lines mostly repeat the sun line. Two summaries add about +0.02 ρ:
+  - the clear share across all 3 lines (`fan_clear`);
+  - how much the lines disagree (`fan_spread_tot`).
+- Bucket-first beats the old forecast, by most on My ranking.
+
+### Live (`ai_analysis/`, deployed on the NUC: ai-analysis + dashboard containers rebuilt)
+
+- **`fan.py`**: `fan_*` fields on every capture. `watch` fills the last 3 days. History is filled from 2026-09-23.
+- **`skytype.py`**: qwen3-vl sky type on each sunset camera's 1h shot (a forecast input) and on each day's best
+  shot (the outcome). Fields: `sky_type`, `sky_bucket`, `sky_type_cover`, `sky_type_gap`, `sky_type_model`. The
+  checked tags are imported onto history's best shots (`sky_type_model = claude-tags`).
+- **`buckets.py` + `bucket_model.json`**: the trees are evaluated in plain Python (no scikit-learn in the image).
+  - `predict.py` uses them at the 2h and 1h shots, for days after `trained_through` (2026-12-15).
+  - It writes `predicted_with = buckets`, `bucket_forecast` and `bucket_probs`.
+  - The 1h sky read is never used at 2h.
+- **Dashboard (Calendar → Day → Forecast):**
+  - A "Sky bucket" column: chance, what the camera sees at 1h.
+  - The header shows the actual bucket and the rank within it.
+  - Ranking page: the bucket on the 1 hr forecast.
+- **Tests:** `ai_analysis/test_buckets.py`, and bucket tests in `html_project/frontend/src/forecast.test.js`. All
+  ai_analysis tests pass (51).
+  - `html_project/test_backend.py` fails with `KeyError: 'zoom'`. It fails the same way on the code before these
+    changes (it looks like it hits the real InfluxDB's `day_zoom`); not looked into.
+
+**Leave-one-month-out, live features, 740 days:**
+
+| | 2h ρ HSV | 1h ρ HSV | 2h ρ My ranking | 1h ρ My ranking |
+|---|---|---|---|---|
+| previous forecast | 0.591 | 0.647 | 0.178 | 0.229 |
+| buckets | 0.614 | 0.677 | 0.291 | 0.278 |
+
+## In progress
+
+**qwen sky-type backfill on history.**
+- It runs as a detached container, `sunset-skytype-backfill`, started 2026-12-18 02:20 UTC.
+- At 14:10 UTC: Bolton done (231 of 237); btv underway; **404 1h shots read**.
+- About 13 reads failed with Ollama HTTP 500; those shots are retried on a re-run.
+- Each read takes about 70 s.
+
+Check it:
+
+```
+docker ps --filter name=sunset-skytype-backfill
+docker logs sunset-skytype-backfill 2>&1 | tail
+curl -sG localhost:8086/query --data-urlencode db=sunset_images \
+  --data-urlencode "q=SELECT count(sky_type) FROM sunset_images WHERE sky_type_model = 'qwen3-vl:4b' AND label =~ /^02_1h/"
+```
+
+## Next steps
+
+1. **Fit the `buckets+sky` variant.** It needs 300+ 1h shots with a qwen read, which there are now. Ideally wait
+   for the backfill to finish first.
+   - The host has no pandas, so make a throwaway venv:
+     `python3 -m venv /tmp/sv && /tmp/sv/bin/pip install pandas scikit-learn scipy numpy requests pillow influxdb`.
+   - Export the data:
+     ```
+     mkdir -p analysis_export
+     curl -sG localhost:8086/query --data-urlencode db=sunset_images --data-urlencode "q=SELECT * FROM sunset_images" -o analysis_export/sunset_images.json
+     curl -sG localhost:8086/query --data-urlencode db=sunset_images --data-urlencode "q=SELECT * FROM my_rank" -o analysis_export/my_rank.json
+     ```
+   - Train: `/tmp/sv/bin/python analysis/buckets/train_live.py`. It prints the leave-one-month-out check against
+     the live forecast.
+   - Keep `buckets+sky` only if it beats `buckets` at 1h. Tags from qwen are noisier than the Haiku/Sonnet tags
+     the +9-point bucket-accuracy gain was measured on.
+   - Retraining moves `trained_through` forward. Commit `bucket_model.json`, then
+     `docker compose -f docker-compose.existing-infra.yml up -d --build --no-deps ai-analysis`.
+2. **Backfill the fan for all of history** once Open-Meteo's historical-forecast API stops returning 429:
+   `python -m ai_analysis fan --camera all` (with CONFIG_DIR=config INFLUXDB_HOST=localhost from the host), then
+   retrain. The fan currently rests on 3 months.
+3. **Watch the honest track record.** Days after 2026-12-15 are out of sample. The dashboard's Forecast footer
+   and the `predicted_with = buckets` shots show how it does live.
+4. **Tag new days for training.** Tag the best shots with the agents (`composites.py` → `TAGGING.md`, Haiku plus
+   a Sonnet review of clashes), or rely on qwen's best-shot read. Append the tags to `sky_tags.csv`, which
+   `train_live.py` reads for the target bucket. Puffy and towering need more examples.
+5. **Ideas not done:**
+   - Rank the dashboard's daily list within each bucket (the Forecast header does it per day already).
+   - A bucket filter on the Ranking page.
+   - A sunrise-specific model (the sunrise camera's 1h shot is dark, so it gets no sky read).
+
+## Gotchas
+
+- Open-Meteo's historical-forecast API returned 429 for hours on 2026-12-17. The plain forecast API only covers
+  about the last 85 days. `fan.py` tries both.
+- The rebuild webhook only rebuilds when called by hand, so pushing doesn't deploy. Rebuild the containers yourself.
+- qwen reads compete for one Ollama (6 GB cap): `sky.py`, `skytype.py` in `watch`, and any backfill. They queue.
+- A bad sky tag is the commonest error. Bolton's smudged lens reads as "haze"; a textured lit deck reads as
+  "overcast". `TAGGING.md` and the qwen prompt both warn about this.
+- `analysis_export/` is gitignored. Recreate it from InfluxDB as above.
