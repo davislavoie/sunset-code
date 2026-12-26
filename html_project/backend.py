@@ -576,6 +576,31 @@ def camera_configs():
     return jsonify(configs)
 
 
+# Tonight card (phones' Latest tab): the live cloud forecast toward the next sunset/sunrise, cached per camera.
+TONIGHT_CACHE = {}
+TONIGHT_TTL = 1800  # Open-Meteo's ICON updates every few hours; half an hour keeps requests rare
+
+
+@app.route("/api/tonight")
+def tonight():
+    camera = request.args.get("camera", "")
+    path = get_config_dir() / f"{camera}.env"
+    if not re.fullmatch(r"[\w-]+", camera) or not path.exists():
+        return jsonify({"error": "unknown camera"}), 404
+    cached = TONIGHT_CACHE.get(camera)
+    if cached and time.time() - cached[0] < TONIGHT_TTL:
+        return jsonify(cached[1])
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the repo root, for ai_analysis
+    from ai_analysis import tonight as tonight_forecast
+    try:
+        result = tonight_forecast.forecast(parse_env_file(path))
+    except (requests.RequestException, KeyError, ValueError) as e:
+        return jsonify({"error": f"forecast unavailable: {e.__class__.__name__}"}), 502
+    TONIGHT_CACHE[camera] = (time.time(), result)
+    return jsonify(result)
+
+
 @app.route("/api/camera-locations")
 def camera_locations():
     """Public subset of the camera configs for the Cameras page and map (the streams are public webcams)."""

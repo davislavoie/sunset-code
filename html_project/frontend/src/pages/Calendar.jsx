@@ -10,6 +10,7 @@ import DayDetail, { captureName } from "../DayDetail.jsx";
 import Dropdown from "../Dropdown.jsx";
 import { ForecastCard } from "../Forecast.jsx";
 import useMobile from "../useMobile.js";
+import TonightCard from "../Tonight.jsx";
 import { CALL_TONE, horizonOf } from "../forecast.js";
 import Img, { SIZES, sizeForLabel } from "../Img.jsx";
 import MinuteChart, { ScoreSparkline } from "../MinuteChart.jsx";
@@ -176,6 +177,8 @@ function DayView({ date, goTo, allData, camera, admin, best }) {
         prevTitle={prev && `Previous captured day: ${prev}`}
         nextTitle={next && `Next captured day: ${next}`}
       />
+      {/* On the latest day: what the sky toward the next sunset looks like. */}
+      {!next && <TonightCard camera={camera} />}
       {!dayImages.length ? (
         <div className="empty">No captures for this day.</div>
       ) : (

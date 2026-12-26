@@ -2827,3 +2827,13 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
 }
 .rank-tile-date { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 8px 5px; font-size: 0.75em; background: linear-gradient(transparent, rgba(0, 0, 0, 0.6)); }
 .request-camera { margin-top: 16px; } .request-camera > summary { list-style: none; display: inline-flex; } .request-camera > summary::-webkit-details-marker { display: none; }
+
+/* ---------- Tonight card ---------- */
+.tonight-card { display: flex; gap: 12px; align-items: flex-start; border-left: 4px solid var(--border); }
+.tonight-card.good { border-left-color: hsl(150, 50%, 45%); }
+.tonight-card.maybe { border-left-color: hsl(45, 85%, 55%); }
+.tonight-card.poor { border-left-color: hsl(10, 60%, 60%); }
+.tonight-icon { flex: none; color: var(--sun); margin-top: 2px; }
+.tonight-card .metric-label { text-transform: uppercase; }
+.tonight-verdict { font-size: 1.15em; font-weight: 600; margin: 2px 0; }
+.tonight-layers { color: var(--text-muted); font-size: 0.85em; }

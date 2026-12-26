@@ -158,5 +158,18 @@ class Votes(unittest.TestCase):
             self.assertEqual(fake.write_points.call_count, 1)
 
 
+class TonightTest(unittest.TestCase):
+    def test_unknown_camera_is_404_and_a_forecast_is_cached(self):
+        client = backend.app.test_client()
+        self.assertEqual(client.get("/api/tonight?camera=../etc").status_code, 404)
+        cam = sorted(backend.get_config_dir().glob("*.env"))[0].stem
+        backend.TONIGHT_CACHE.clear()
+        from ai_analysis import tonight
+        with mock.patch.object(tonight, "forecast", return_value={"when": "Tonight", "verdict": "Clear toward the sun"}) as f:
+            self.assertEqual(client.get(f"/api/tonight?camera={cam}").json["verdict"], "Clear toward the sun")
+            client.get(f"/api/tonight?camera={cam}")
+            self.assertEqual(f.call_count, 1)
+
+
 if __name__ == "__main__":
     unittest.main()
