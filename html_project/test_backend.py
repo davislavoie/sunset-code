@@ -40,7 +40,8 @@ class CameraData(unittest.TestCase):
                   shot("2025-05-17T00:17:00Z", 55.0, "07_sunset", contrast=1.2, red_points=3.0),
                   shot("2025-05-17T00:12:00Z", 30.0, "11_ranked_5m_pre"), shot("2025-05-17T00:12:00Z", 30.0, "12_histogram_5m_pre")]
         fake = mock.Mock()
-        fake.query.return_value.get_points.return_value = iter(points)
+        # The captures for the capture query; nothing for the others (admin zoom settings, ...).
+        fake.query.side_effect = lambda q, **kw: mock.Mock(get_points=lambda: iter(points if "day_zoom" not in q else []))
         with mock.patch.object(backend, "client", fake):
             data = backend.fetch_camera_data("cam")
         self.assertEqual([d["Label"] for d in data["all_data"]], ["06_5m_pre", "07_sunset"])
