@@ -16,6 +16,7 @@ The 106 raw readings overfit; these summaries carried the gain (+0.02 rho at the
 import logging
 import math
 import statistics
+import time
 from datetime import date, timedelta
 
 import requests
@@ -89,7 +90,7 @@ def hourly(lat, lon, bearing, start, end):
     return hours
 
 
-def fill(client, camera, since=None, before=None, recent=None):
+def fill(client, camera, since=None, before=None, recent=None, pause=0):
     """Add the fan fields to the camera's captures that don't have them yet: one request per day."""
     from sunset_code.helpers.open_metro_weater_api import sun_bearing
 
@@ -102,7 +103,17 @@ def fill(client, camera, since=None, before=None, recent=None):
     for day, day_points in sorted(store.by_day(todo).items()):
         try:
             # An evening's UTC hours run into the next UTC date.
-            hours = hourly(lat, lon, sun_bearing(day, lat, lon, mode), day, day + timedelta(days=1))
+            for attempt in range(6 if pause else 1):
+                try:
+                    hours = hourly(lat, lon, sun_bearing(day, lat, lon, mode), day, day + timedelta(days=1))
+                    break
+                except requests.HTTPError as e:
+                    # Paced backfill: Open-Meteo's per-minute/hour limit; wait it out instead of stopping.
+                    if not pause or e.response is None or e.response.status_code != 429 or attempt == 5:
+                        raise
+                    log.info("%s: Open-Meteo limit at %s, waiting 10 min", camera, day)
+                    time.sleep(600)
+            time.sleep(pause)
         except requests.RequestException as e:
             log.warning("%s: fan clouds for %s failed (%s); added to %d captures so far, re-run for the rest",
                         camera, day, e, done)

@@ -156,7 +156,7 @@ def sky_cmd(args):
 def fan_cmd(args):
     client = influx()
     for camera in camera_list(client, args.camera):
-        fan.fill(client, camera, since=args.since, before=args.before)
+        fan.fill(client, camera, since=args.since, before=args.before, pause=args.pause)
 
 
 def skytype_cmd(args):
@@ -215,6 +215,8 @@ def main():
     y.add_argument("--camera", required=True, help="camera tag, or 'all'")
     y.add_argument("--limit", type=int, help="at most this many shots per camera (newest first)")
     n = sub.add_parser("fan", help="add ICON cloud along 3 lines toward the sun (fan_*) to captures that lack it")
+    n.add_argument("--pause", type=float, default=0,
+                   help="seconds between days, and a 429 waits 10 min and retries (backfills inside Open-Meteo's limits)")
     n.add_argument("--camera", required=True, help="camera tag, or 'all'")
     add_date_range(n)
     k = sub.add_parser("skytype", help="vision model's sky type on each day's 1h shot and best shot (about 15 s each)")
