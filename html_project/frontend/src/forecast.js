@@ -79,6 +79,20 @@ export const BUCKETS = {
 };
 export const BUCKET_TONE = { clear: "success", canvas: "success", puffy: "success", breakup: "warning", grey: "destructive", haze: "destructive" };
 export const bucketName = (b) => BUCKETS[b] ?? b;
+// The finer sky types inside the buckets (analysis/buckets/TAGGING.md), in bucket order.
+export const SKY_TYPES = {
+  bluebird: "Bluebird",
+  cirrus: "Cirrus",
+  mid_broken: "Mid-level clouds",
+  cumulus: "Cumulus",
+  towering: "Storm towers",
+  breakup: "Breakup",
+  overcast: "Overcast",
+  precip: "Rain / snow",
+  haze: "Haze",
+  unusable: "No view",
+};
+export const skyTypeName = (t) => SKY_TYPES[t] ?? (t ? t.replaceAll("_", " ") : "");
 const MIN_BUCKET_DAYS = 5;
 
 /** {date: bucket} from the sky type read on each day's best sunset-window shot. */

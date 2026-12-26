@@ -2849,3 +2849,9 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
 }
 .rank-tile-info strong { font-size: 0.95em; font-weight: 600; }
 .rank-tile-info span { font-size: 0.78em; opacity: 0.9; }
+.rank-tile-info .rank-tile-type { justify-self: start; margin-bottom: 3px; font-size: 11px; }
+.rank-tile-info .bubble.rank-tile-type { background: rgba(0, 0, 0, 0.55); color: #fff; opacity: 1; gap: 5px; }
+.rank-tile-type::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #aaa; }
+.rank-tile-type.success::before { background: hsl(150, 55%, 50%); }
+.rank-tile-type.warning::before { background: hsl(45, 85%, 55%); }
+.rank-tile-type.destructive::before { background: hsl(5, 70%, 60%); }

@@ -12,6 +12,7 @@ import Tip from "./Tip.jsx";
 import Weather from "./Weather.jsx";
 import { captureName } from "./DayDetail.jsx";
 import useMobile from "./useMobile.js";
+import SkyTypePill from "./SkyTypePill.jsx";
 
 export default function SunsetHero({ shots, index, onSelect, best, camera, date }) {
   const shot = shots[index];
@@ -70,6 +71,7 @@ export default function SunsetHero({ shots, index, onSelect, best, camera, date 
           <div className="sunset-score">{mobile ? <>{Math.round(score)}<small>/100</small></> : `${score.toFixed(1)}%`}</div>
           <div className="score-row-meta">
             {isBest && <span className="bubble">Best shot</span>}
+            <SkyTypePill sky={best?.SkyType} />
             <FlagPill reason={shot.Excluded} />
             <div className="sunset-meta">{`${captureName(shot.Label).replace("Best frame · ", "")} · ${shot.Time}`}</div>
           </div>

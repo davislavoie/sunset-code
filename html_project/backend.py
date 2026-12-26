@@ -135,9 +135,21 @@ def fetch_camera_data(camera_tag):
             "Excluded": item["Excluded"],
             "Weather": item["Weather"],
             "Horizon": item["Horizon"],
+            "SkyType": day_sky_type(shots, item),
         })
 
     return {"sunset_data": sunset_data, "all_data": all_data, "ranked_images": ranked_images}
+
+
+def day_sky_type(shots, best_item):
+    """Which kind of sunset the day was: the sky type read on its best shot, else on another of its shots
+    (the best shot is often re-picked after the read, e.g. a minute frame wins later). The 1h shot's read
+    is a forecast input, not the outcome, so it never counts. Hand-checked tags win over the vision model."""
+    if best_item["SkyType"]:
+        return best_item["SkyType"]
+    read = [i["SkyType"] for _, i in shots if i["SkyType"] and not i["Label"].startswith("02_1h")]
+    read.sort(key=lambda t: t.get("model") == "claude-tags", reverse=True)
+    return read[0] if read else None
 
 
 def best_shot(captures):

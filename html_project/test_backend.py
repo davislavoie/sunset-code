@@ -171,5 +171,19 @@ class TonightTest(unittest.TestCase):
             self.assertEqual(f.call_count, 1)
 
 
+class DaySkyType(unittest.TestCase):
+    def test_best_shot_read_then_another_shot_but_never_the_1h_forecast_input(self):
+        t = lambda typ, model="qwen3-vl:4b": {"type": typ, "bucket": "x", "model": model}
+        best = {"Label": "13_12m_post_best", "SkyType": None}
+        shots = [(None, {"Label": "02_1h_pre", "SkyType": t("overcast")}),
+                 (None, {"Label": "08_5m_post", "SkyType": t("cirrus")}),
+                 (None, {"Label": "09_15m_post", "SkyType": t("breakup", "claude-tags")}), (None, best)]
+        self.assertEqual(backend.day_sky_type(shots, best)["type"], "breakup")
+        self.assertEqual(backend.day_sky_type(shots[:2] + [(None, best)], best)["type"], "cirrus")
+        self.assertIsNone(backend.day_sky_type(shots[:1] + [(None, best)], best))
+        best["SkyType"] = t("bluebird")
+        self.assertEqual(backend.day_sky_type(shots, best)["type"], "bluebird")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -6,6 +6,8 @@ import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { dayPath, fetchScoringConfig, getJson, thumb } from "../api.js";
 import Img, { SIZES } from "../Img.jsx";
 import useMobile from "../useMobile.js";
+import SkyTypePill from "../SkyTypePill.jsx";
+import { SKY_TYPES, skyTypeName } from "../forecast.js";
 import { COLOR_META } from "../ScoreBreakdown.jsx";
 import { COLORS, skyShare } from "../scoring.js";
 import DayDetail, { captureName } from "../DayDetail.jsx";
@@ -30,6 +32,8 @@ const SORTS = {
   Precipitation: (r) => r.Weather?.precipitation, Wind: (r) => r.Weather?.obs_wind_mph ?? r.Weather?.wind_speed_10m,
 };
 
+const ALL_TYPES = "All types";
+
 // Phones: one control instead of Sort by + Order.
 const MOBILE_SORTS = {
   "Best first": ["Score", "Highest to Lowest"],
@@ -48,6 +52,7 @@ export default function Ranking({ data, camera, onLoadToHsv }) {
   const [sortBy, setSortBy] = useState("Score");
   const [order, setOrder] = useState("Highest to Lowest");
   const [showHidden, setShowHidden] = useState(false);
+  const [skyType, setSkyType] = useState(ALL_TYPES);
   // Rows are full-size images, so render a page at a time and add more on scroll.
   const [visible, setVisible] = useState(PAGE_SIZE);
   const sentinel = useRef(null);
@@ -82,7 +87,13 @@ export default function Ranking({ data, camera, onLoadToHsv }) {
   // Days whose best shot doesn't count (thumbs down, bad view) would skew the
   // ranking, so they're left out unless shown with the toggle.
   const hiddenCount = data.ranked_images.filter(ruledOut).length;
-  const rows = data.ranked_images.filter((r) => showHidden || !ruledOut(r)).sort((a, b) => {
+  // Sunset type filter: the types this camera has, most common first, with their counts.
+  const typeCounts = {};
+  for (const r of data.ranked_images) if (r.SkyType?.type && (showHidden || !ruledOut(r))) typeCounts[r.SkyType.type] = (typeCounts[r.SkyType.type] ?? 0) + 1;
+  const typeOptions = [ALL_TYPES, ...Object.keys(SKY_TYPES).filter((t) => typeCounts[t]).map((t) => `${skyTypeName(t)} (${typeCounts[t]})`)];
+  const typeOf = (label) => Object.keys(SKY_TYPES).find((t) => label.startsWith(`${skyTypeName(t)} (`));
+  const wanted = skyType === ALL_TYPES ? null : typeOf(skyType);
+  const rows = data.ranked_images.filter((r) => (showHidden || !ruledOut(r)) && (!wanted || r.SkyType?.type === wanted)).sort((a, b) => {
     const av = SORTS[sortBy](a), bv = SORTS[sortBy](b);
     if (av == null || bv == null) return (av == null) - (bv == null); // no weather: last either way
     const cmp = av < bv ? -1 : av > bv ? 1 : 0;
@@ -107,6 +118,12 @@ export default function Ranking({ data, camera, onLoadToHsv }) {
         <Select label="Sort by:" options={Object.keys(SORTS)} value={sortBy} onChange={setSortBy} />
         <Select label="Order:" options={["Highest to Lowest", "Lowest to Highest"]} value={order} onChange={setOrder} />
         </>)}
+        <Select
+          label="Sunset type:"
+          options={typeOptions}
+          value={typeOptions.find((o) => typeOf(o) === wanted) ?? ALL_TYPES}
+          onChange={setSkyType}
+        />
         {!mobile && hiddenCount > 0 && (
           <button
             className={`rank-chip ranking-hidden-toggle${showHidden ? " active" : ""}`}
@@ -136,6 +153,7 @@ export default function Ranking({ data, camera, onLoadToHsv }) {
                 </span>
               )}
               <span className="rank-tile-info">
+                <SkyTypePill sky={row.SkyType} className="rank-tile-type" />
                 <strong>{longDate(row.Date)}</strong>
                 <span>
                   {[row.Time?.replace(/^0/, ""), captureName(row["Raw Image"], event).replace("Best frame · ", ""),
@@ -184,6 +202,7 @@ function RankingRow({ row, camera, votes, onVoted, event, allData, onLoadToHsv }
             <h2>{longDate(row.Date)}</h2>
             <span>{[row.Time, captureName(rawUrl, event)].filter(Boolean).join(" · ")}</span>
             <GlassPill glass={row.Glass} hsv={row["HSV Score"]} />
+            <SkyTypePill sky={row.SkyType} />
           </div>
           <ForecastMetric date={row.Date} allData={allData} />
           <div className="ranking-spark"><ScoreSparkline dayImages={allData.filter((img) => img.Date === row.Date)} event={event} /></div>
