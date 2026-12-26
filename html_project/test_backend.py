@@ -194,5 +194,16 @@ class DaySkyType(unittest.TestCase):
         self.assertEqual(backend.day_sky_type(shots, dark)["type"], "cirrus")
 
 
+class Gzip(unittest.TestCase):
+    def test_big_json_is_gzipped_only_when_asked(self):
+        import gzip, json
+        with backend.app.test_request_context(headers={"Accept-Encoding": "gzip"}):
+            r = backend.gzip_json(backend.jsonify(list(range(2000))))
+            self.assertEqual(r.headers["Content-Encoding"], "gzip")
+            self.assertEqual(json.loads(gzip.decompress(r.get_data())), list(range(2000)))
+        with backend.app.test_request_context():
+            self.assertNotIn("Content-Encoding", backend.gzip_json(backend.jsonify(list(range(2000)))).headers)
+
+
 if __name__ == "__main__":
     unittest.main()

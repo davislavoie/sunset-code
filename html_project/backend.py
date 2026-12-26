@@ -16,6 +16,22 @@ import yaml
 
 app = Flask(__name__, static_folder=None)
 
+
+@app.after_request
+def gzip_json(response):
+    """Gzip JSON for browsers that accept it: /api/data is ~13 MB raw, which is slow on a phone."""
+    if (response.mimetype == "application/json" and not response.direct_passthrough
+            and "gzip" in request.headers.get("Accept-Encoding", "") and response.status_code < 300
+            and "Content-Encoding" not in response.headers):
+        data = response.get_data()
+        if len(data) > 1024:
+            import gzip
+            response.set_data(gzip.compress(data, compresslevel=5))
+            response.headers["Content-Encoding"] = "gzip"
+            response.headers["Content-Length"] = str(len(response.get_data()))
+            response.vary.add("Accept-Encoding")
+    return response
+
 # Admin pages (/admin/...) and everything that writes (/api/admin/...) need the admin password (HTTP Basic,
 # any username). It comes from ADMIN_PASSWORD in .env on the NUC; unset = admin locked rather than open.
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
