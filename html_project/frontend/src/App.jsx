@@ -1,11 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import {
-  Archive as ArchiveIcon, BookOpen, CalendarDays, Camera, ChartScatter, ListOrdered, LogIn, Moon, PanelLeftClose, PanelLeftOpen,
+  Archive as ArchiveIcon, BookOpen, Menu, CalendarDays, Camera, ChartScatter, ListOrdered, LogIn, Moon, PanelLeftClose, PanelLeftOpen,
   Settings, SlidersHorizontal, Sun, Sunset, Trophy,
 } from "lucide-react";
 import Tip from "./Tip.jsx";
-import { fetchCameraData, getJson } from "./api.js";
+import { cameraName, fetchCameraData, getJson } from "./api.js";
 import Dropdown from "./Dropdown.jsx";
 import Calendar from "./pages/Calendar.jsx";
 import Archive from "./pages/Archive.jsx";
@@ -203,6 +203,14 @@ export default function App() {
         </button>
       </Tip>
 
+      {/* Phones: camera picker on top, the main pages as tabs at the bottom; More opens the sidebar for the rest. */}
+      <header className="mobile-top">
+        <span className="brand-tile">
+          <Sunset size={16} />
+        </span>
+        <Dropdown className="mobile-camera" label="Camera" placeholder="Loading…" options={cameras.map((c) => ({ value: c, label: cameraName(c) }))} value={camera} onChange={changeCamera} />
+      </header>
+      <MobileTabs onMore={() => setCollapsed(false)} />
       {switching && <div className="top-progress" role="progressbar" aria-label="Loading camera" />}
 
       <main id="content" className={switching ? "is-stale" : undefined} aria-busy={switching || undefined}>
@@ -317,5 +325,32 @@ function AdminGate({ onOk }) {
       <p>This page is for the admin.</p>
       <button className="btn" onClick={ask}>Log in</button>
     </div>
+  );
+}
+
+/** Phones only (CSS hides it elsewhere): Latest and Calendar both live on /calendar, told apart by ?view. */
+function MobileTabs({ onMore }) {
+  const { pathname, search } = useLocation();
+  const view = new URLSearchParams(search).get("view") || "day";
+  const onCalendar = pathname === "/calendar";
+  const tabs = [
+    ["/calendar", "Latest", Sunset, onCalendar && view === "day"],
+    ["/calendar?view=month", "Calendar", CalendarDays, onCalendar && view !== "day"],
+    ["/ranking", "Best", Trophy, pathname === "/ranking"],
+    ["/score-tracker", "Stats", ChartScatter, pathname === "/score-tracker"],
+  ];
+  return (
+    <nav className="mobile-tabs" aria-label="Pages">
+      {tabs.map(([to, label, Icon, active]) => (
+        <Link key={label} to={to} className={active ? "active" : undefined} aria-current={active ? "page" : undefined}>
+          <Icon size={20} />
+          <span>{label}</span>
+        </Link>
+      ))}
+      <button type="button" onClick={onMore}>
+        <Menu size={20} />
+        <span>More</span>
+      </button>
+    </nav>
   );
 }

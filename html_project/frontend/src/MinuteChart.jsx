@@ -10,6 +10,7 @@ import { getJson } from "./api.js";
 import { captureName } from "./DayDetail.jsx";
 import { COLOR_META } from "./ScoreBreakdown.jsx";
 import { COLORS } from "./scoring.js";
+import useMobile from "./useMobile.js";
 
 const M = { top: 10, right: 12, bottom: 34, left: 44 };
 const Y_TICKS = [0, 25, 50, 75, 100];
@@ -19,6 +20,8 @@ const when = (m, event) => (m === 0 ? `at ${event}` : `${Math.abs(m)} min ${m < 
 export default function MinuteChart({ camera, date, dayImages, current, onSelect, event }) {
   const [rows, setRows] = useState([]);
   const [hover, setHover] = useState(null);
+  // Phones: the score line alone, and an x label every hour plus sunset and the end.
+  const mobile = useMobile();
   useEffect(() => {
     getJson(`/api/minutes?camera=${encodeURIComponent(camera)}&date=${date}`).then(setRows, () => setRows([]));
   }, [camera, date]);
@@ -48,18 +51,18 @@ export default function MinuteChart({ camera, date, dayImages, current, onSelect
   const now = current ? points.find((p) => p.minutes === minuteOf(current.ts)) : null;
   const first = points[0].minutes, last = points.at(-1).minutes;
   const xTicks = [];
-  for (let m = Math.ceil(first / 15) * 15; m <= last; m += 15) xTicks.push(m);
+  for (let m = Math.ceil(first / 15) * 15; m <= last; m += 15) if (!mobile || m % 60 === 0 || m === 0 || m === last) xTicks.push(m);
 
   return (
     <div className="detail minute-chart">
       <div className="detail-title">
         <h3>{`Score through the ${event}`}</h3>
-        <span>{`Peak ${best.score.toFixed(1)}% ${when(best.minutes, event)}${rows.length ? " · a frame every minute from 15 before to 30 after" : ""}`}</span>
+        <span>{mobile ? `Peak ${Math.round(best.score)}/100 ${when(best.minutes, event)}` : `Peak ${best.score.toFixed(1)}% ${when(best.minutes, event)}${rows.length ? " · a frame every minute from 15 before to 30 after" : ""}`}</span>
       </div>
-      <div className="minute-chart-legend">
+      {!mobile && <div className="minute-chart-legend">
         <span><i style={{ background: "var(--sun)" }} /> Score</span>
         {COLORS.map((c, k) => <span key={c}><i style={{ background: COLOR_META[c].swatch }} /> {COLOR_META[c].label} {k === 0 ? "(% of photo)" : ""}</span>)}
-      </div>
+      </div>}
       <div className="minute-chart-plot">
         <ParentSize>
           {({ width, height }) => {
@@ -83,13 +86,13 @@ export default function MinuteChart({ camera, date, dayImages, current, onSelect
                   {xTicks.map((t) => (
                     <g key={t}>
                       <line className="hsv-hist-grid" x1={x(t)} x2={x(t)} y1={M.top} y2={height - M.bottom} />
-                      <text className="hsv-hist-tick" x={x(t)} y={height - M.bottom + 13} textAnchor="middle">{t === 0 ? event : t > 0 ? `+${t}` : t}</text>
+                      <text className="hsv-hist-tick" x={x(t)} y={height - M.bottom + 13} textAnchor="middle">{t === 0 ? event : mobile && t % 60 === 0 ? `${t / 60}h` : t > 0 ? `+${t}` : t}</text>
                     </g>
                   ))}
                   <text className="hsv-hist-axis-label" x={(M.left + width - M.right) / 2} y={height - 3} textAnchor="middle">{`Minutes from ${event}`}</text>
-                  <text className="hsv-hist-axis-label" transform={`translate(11 ${(M.top + height - M.bottom) / 2}) rotate(-90)`} textAnchor="middle">Score (0-100)</text>
+                  {!mobile && <text className="hsv-hist-axis-label" transform={`translate(11 ${(M.top + height - M.bottom) / 2}) rotate(-90)`} textAnchor="middle">Score (0-100)</text>}
 
-                  {COLORS.map((c, k) => (
+                  {!mobile && COLORS.map((c, k) => (
                     <LinePath key={c} data={points} x={(p) => x(p.minutes)} y={(p) => y(p.colors[k])} stroke={COLOR_META[c].swatch} strokeWidth={1} strokeOpacity={0.7} />
                   ))}
                   <LinePath data={points} x={(p) => x(p.minutes)} y={(p) => y(p.score)} stroke="var(--sun)" strokeWidth={2} />
@@ -110,7 +113,7 @@ export default function MinuteChart({ camera, date, dayImages, current, onSelect
                   <div className="scatter-tip minute-chart-tip" style={x(hover.minutes) > width / 2 ? { right: width - x(hover.minutes) + 10, top: 4 } : { left: x(hover.minutes) + 10, top: 4 }}>
                     <div className="scatter-tip-title">{hover.label ? captureName(hover.label, event) : when(hover.minutes, event)}</div>
                     <div><span>Score</span><b>{`${hover.score.toFixed(1)}%`}</b></div>
-                    {COLORS.map((c, k) => <div key={c}><span>{COLOR_META[c].label}</span><b>{`${hover.colors[k].toFixed(1)}%`}</b></div>)}
+                    {!mobile && COLORS.map((c, k) => <div key={c}><span>{COLOR_META[c].label}</span><b>{`${hover.colors[k].toFixed(1)}%`}</b></div>)}
                     {hover.index != null && <div className="minute-chart-hint">Click to show this photo</div>}
                   </div>
                 )}

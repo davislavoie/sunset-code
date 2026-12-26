@@ -10,10 +10,14 @@ import ScoreBreakdown from "./ScoreBreakdown.jsx";
 import { FlagPill } from "./Thumbs.jsx";
 import Tip from "./Tip.jsx";
 import Weather from "./Weather.jsx";
+import { captureName } from "./DayDetail.jsx";
+import useMobile from "./useMobile.js";
 
 export default function SunsetHero({ shots, index, onSelect, best, camera, date }) {
   const shot = shots[index];
   const isBest = !!best && shot.Image === best["Raw Image"];
+  const mobile = useMobile();
+  const score = isBest ? best.Score : shot.Score;
   const step = (d) => onSelect((index + d + shots.length) % shots.length);
 
   useEffect(() => {
@@ -62,11 +66,12 @@ export default function SunsetHero({ shots, index, onSelect, best, camera, date 
           </div>
         </div>
         <div className="score-row">
-          <div className="sunset-score">{(isBest ? best.Score : shot.Score).toFixed(1)}%</div>
+          {/* Phones: a whole number out of 100 (a decimal percent reads like a probability). */}
+          <div className="sunset-score">{mobile ? <>{Math.round(score)}<small>/100</small></> : `${score.toFixed(1)}%`}</div>
           <div className="score-row-meta">
             {isBest && <span className="bubble">Best shot</span>}
             <FlagPill reason={shot.Excluded} />
-            <div className="sunset-meta">{`${shot.Label.slice(3).replaceAll("_", " ")} · ${shot.Time}`}</div>
+            <div className="sunset-meta">{`${captureName(shot.Label).replace("Best frame · ", "")} · ${shot.Time}`}</div>
           </div>
         </div>
         <Weather w={shot.Weather} fill />

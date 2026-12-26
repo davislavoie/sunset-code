@@ -959,7 +959,7 @@ a.btn { text-decoration: none; color: var(--text); }
   }
 
   /* Page title starts right of the floating menu button instead of under it */
-  main#content h1 { padding-left: 40px; }
+  main#content h1 { font-size: 1.5rem; margin-bottom: 14px; }
 
   /* Larger touch targets */
   .nav-btn {
@@ -2769,4 +2769,50 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
   .ranking-card { display: flex; flex-direction: column; gap: 16px; }
   .ranking-card .ranking-title { margin-bottom: 0; }
   .ranking-row { display: contents; }
+}
+
+/* ---------- Phone forecast list: one line per shot, details on tap ---------- */
+.forecast-list .forecast-row { border-top: 1px solid var(--border); }
+.forecast-list .forecast-row:first-of-type { margin-top: 8px; }
+.forecast-list summary { display: flex; align-items: center; gap: 8px; padding: 12px 0; cursor: pointer; list-style: none; }
+.forecast-list summary::-webkit-details-marker { display: none; }
+.forecast-list summary .forecast-shot { flex: 1; font-weight: 600; }
+.forecast-list summary::after { content: "›"; color: var(--text-muted); transition: transform 0.15s; }
+.forecast-list details[open] summary::after { transform: rotate(90deg); }
+.forecast-list .forecast-more { display: grid; gap: 4px; padding: 0 0 12px; font-size: 0.9em; }
+
+/* ---------- Phone trims ---------- */
+.sunset-score small { font-size: 0.4em; font-weight: 500; color: var(--text-muted); margin-left: 2px; letter-spacing: 0; }
+.more-weather summary { cursor: pointer; color: var(--text-muted); font-size: 0.9em; margin: 4px 0; }
+.more-weather[open] summary { margin-bottom: 8px; }
+@media (max-width: 768px) {
+  .hide-mobile { display: none !important; }
+}
+
+/* ---------- Phone navigation: camera bar on top, tabs at the bottom ---------- */
+.mobile-top, .mobile-tabs { display: none; }
+@media (max-width: 768px) {
+  .expand-btn { display: none !important; }
+  .mobile-top {
+    display: flex; align-items: center; gap: 10px;
+    position: sticky; top: 0; z-index: 15;
+    padding: 8px 16px; padding-top: max(8px, env(safe-area-inset-top));
+    background: var(--sidebar-solid); border-bottom: 1px solid var(--border);
+  }
+  .mobile-top .mobile-camera { flex: 1; min-width: 0; }
+  .mobile-tabs {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--sidebar-solid); border-top: 1px solid var(--border);
+  }
+  .mobile-tabs a, .mobile-tabs button {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 8px 0 6px; font: inherit; font-size: 0.7rem; color: var(--text-muted);
+    background: none; border: 0; text-decoration: none; cursor: pointer;
+  }
+  .mobile-tabs .active { color: var(--sun); }
+  main#content { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  /* The sidebar (via More) opens over the tabs. */
+  .sidebar { z-index: 30; }
 }

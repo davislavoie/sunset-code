@@ -2,6 +2,7 @@
 // (points per color, coverage, saturation, cloud contrast). Nothing is computed in the browser.
 
 import { COLORS } from "./scoring.js";
+import useMobile from "./useMobile.js";
 
 export const COLOR_META = {
   red: { label: "Red", swatch: "hsl(0, 70%, 50%)" },
@@ -12,11 +13,15 @@ export const COLOR_META = {
 
 /** breakdown: the capture's Breakdown from /api/data (null if it was scored before breakdowns were stored). */
 export default function ScoreBreakdown({ breakdown, score }) {
+  // Phones: only the colors that scored (most evenings three of the four are 0).
+  const mobile = useMobile();
+  const colors = mobile && breakdown ? COLORS.filter((c) => (breakdown[`${c}_points`] ?? 0) >= 0.05) : COLORS;
   return (
     <div className="score-breakdown-bars">
       <div className="metric-label">Color breakdown</div>
       {!breakdown && <div className="breakdown-detail">Scored before breakdowns were stored; shows after a rescore.</div>}
-      {breakdown && COLORS.map((color) => {
+      {breakdown && mobile && !colors.length && <div className="breakdown-detail">No sunset color in this shot.</div>}
+      {breakdown && colors.map((color) => {
         const coverage = breakdown[`${color}_coverage`] ?? 0;
         return (
           <div key={color} className="breakdown-row">

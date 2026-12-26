@@ -57,3 +57,12 @@ export function useDocumentTitle(title) {
   }, [title]);
 }
 
+
+// Readable names for the camera tags; an unknown tag falls back to its words ("new_lake_cam" -> "New lake cam").
+const CAMERA_NAMES = {
+  btv_echo_cam: "ECHO, Burlington",
+  bolton_summit_cam: "Bolton summit",
+  wcax_tower_sunrise: "WCAX tower · sunrise",
+  wcax_tower_sunset: "WCAX tower · sunset",
+};
+export const cameraName = (tag) => CAMERA_NAMES[tag] ?? (tag ? tag[0].toUpperCase() + tag.slice(1).replaceAll("_", " ") : "");

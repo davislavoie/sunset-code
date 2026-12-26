@@ -19,6 +19,7 @@ import {
   summary,
 } from "./forecast.js";
 import Tip from "./Tip.jsx";
+import useMobile from "./useMobile.js";
 
 const Bubble = ({ tone, children }) => (
   <span className={`bubble ${tone}`} style={{ textTransform: "capitalize" }}>
@@ -48,10 +49,12 @@ export function ForecastCard({ date, dayImages, allData, event = "sunset" }) {
   const bests = useMemo(() => dailyBests(allData), [allData]);
   const totals = useMemo(() => summary(allData), [allData]);
   const buckets = useMemo(() => dayBuckets(allData), [allData]);
+  const mobile = useMobile();
   const shots = dayImages.filter((img) => horizonOf(img.Label) && img.Forecast);
   if (!shots.length) return null;
   const actual = actualPct(bests, date);
   const inBucket = bucketPct(bests, buckets, date);
+  if (mobile) return <ForecastList shots={shots} actual={actual} best={bests[date]} event={event} />;
 
   return (
     <div className="detail forecast-card">
@@ -123,6 +126,37 @@ export function ForecastCard({ date, dayImages, allData, event = "sunset" }) {
         </tbody>
       </table>
       <ForecastSummary totals={totals} event={event} />
+    </div>
+  );
+}
+
+/** Phones: one line per shot (call and how it went); tap a line for the details. */
+function ForecastList({ shots, actual, best, event }) {
+  return (
+    <div className="detail forecast-card forecast-list">
+      <div className="detail-title">
+        <h3>Forecast</h3>
+        <span>{best == null ? "Waiting for sunset" : `Actual: ${callFor(actual)}`}</span>
+      </div>
+      {shots.map((img) => {
+        const f = img.Forecast;
+        const acc = accuracy(f.pct, actual);
+        const top = rankedProbs(f.probs)[0];
+        return (
+          <details key={img.Image} className="forecast-row">
+            <summary>
+              <span className="forecast-shot">{captureName(img.Label, event)}</span>
+              <Bubble tone={CALL_TONE[f.call] ?? ""}>{f.call}</Bubble>
+              {acc && <Bubble tone={VERDICT_TONE[acc.verdict]}>{acc.verdict}</Bubble>}
+            </summary>
+            <div className="forecast-more muted">
+              {f.score != null && <div>{`Predicted best ${Math.round(f.score)}`}</div>}
+              {top && <div>{`Likeliest sky: ${bucketName(top[0])} (${probText(top[1])})`}</div>}
+              {img.Sky?.reason && <div>{img.Sky.reason}</div>}
+            </div>
+          </details>
+        );
+      })}
     </div>
   );
 }

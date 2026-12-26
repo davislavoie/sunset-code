@@ -9,6 +9,7 @@ import { dayPath, thumb as small, useDocumentTitle } from "../api.js";
 import DayDetail, { captureName } from "../DayDetail.jsx";
 import Dropdown from "../Dropdown.jsx";
 import { ForecastCard } from "../Forecast.jsx";
+import useMobile from "../useMobile.js";
 import { CALL_TONE, horizonOf } from "../forecast.js";
 import Img, { SIZES, sizeForLabel } from "../Img.jsx";
 import MinuteChart, { ScoreSparkline } from "../MinuteChart.jsx";
@@ -161,6 +162,8 @@ function DayView({ date, goTo, allData, camera, admin, best }) {
   const bestIndex = Math.max(0, dayImages.findIndex((img) => img.Image === best?.["Raw Image"]));
   const shown = selected != null && selected < dayImages.length ? selected : bestIndex;
   const event = dayImages.some((img) => /^\d+_sunrise/.test(img.Label)) ? "sunrise" : "sunset";
+  // Phones: the photo arrows already step through every capture, so the list below only shows for admin.
+  const mobile = useMobile();
 
   return (
     <div>
@@ -182,7 +185,7 @@ function DayView({ date, goTo, allData, camera, admin, best }) {
           </div>
           <MinuteChart camera={camera} date={date} dayImages={dayImages} current={dayImages[shown]} onSelect={setSelected} event={event} />
           <ForecastCard date={date} dayImages={dayImages} allData={allData} event={event} />
-          <div className="detail day-captures">
+          {(!mobile || admin) && <div className="detail day-captures">
             <div className="detail-title">
               <h3>All captures</h3>
               <span>{`${dayImages.length} from ${title}`}</span>
@@ -204,7 +207,7 @@ function DayView({ date, goTo, allData, camera, admin, best }) {
               />
             ))}
             </div>
-          </div>
+          </div>}
         </>
       )}
     </div>

@@ -2,6 +2,7 @@
 // the GOES-East satellite (ai_analysis/goes.py), and Open-Meteo for the rest (temperature, humidity...).
 
 import { ParentSize } from "@visx/responsive";
+import useMobile from "./useMobile.js";
 
 const pct = (v) => (v == null ? "–" : `${Math.round(v)}%`);
 
@@ -9,7 +10,7 @@ export default function Weather({ w, fill = false }) {
   if (!w) return null;
   return (
     <div className="weather-card">
-      <div className="metric-label">Clouds toward the sun <span className="cp-source">· {cloudSource(w)}{thicknessNote(w) && ` · ${thicknessNote(w)}`}</span></div>
+      <div className="metric-label">Clouds toward the sun <span className="cp-source hide-mobile">· {cloudSource(w)}{thicknessNote(w) && ` · ${thicknessNote(w)}`}</span></div>
       <CloudProfile w={w} fill={fill} />
       <WeatherStats w={w} />
     </div>
@@ -20,6 +21,7 @@ const wind = (speed, gust) => speed != null && `${Math.round(speed)} mph` + (gus
 
 /** Temperature, humidity, rain, wind and sky at capture time. */
 export function WeatherStats({ w }) {
+  const mobile = useMobile();
   if (!w) return null;
   const temp = w.temperature_2m != null && `${Math.round(w.temperature_2m)}°F`;
   const rows = [
@@ -33,15 +35,30 @@ export function WeatherStats({ w }) {
     ["Wind", wind(w.obs_wind_mph ?? w.wind_speed_10m, w.obs_station ? w.obs_gust_mph : w.wind_gusts_10m)],
     ...(w.obs_station ? [[`Sky (${w.obs_station})`, w.obs_sky], [`Weather (${w.obs_station})`, w.obs_wx]] : []),
   ].filter(([, v]) => v);
-  return (
+  const list = (items) => (
     <dl className="weather-stats">
-      {rows.map(([label, value]) => (
+      {items.map(([label, value]) => (
         <div key={label}>
           <dt>{label}</dt>
           <dd>{value}</dd>
         </div>
       ))}
     </dl>
+  );
+  if (!mobile) return list(rows);
+  // Phones: temperature and wind up front, the rest behind a tap.
+  const brief = rows.filter(([l]) => l === "Temperature" || l === "Wind");
+  const rest = rows.filter((r) => !brief.includes(r));
+  return (
+    <>
+      {list(brief)}
+      {rest.length > 0 && (
+        <details className="more-weather">
+          <summary>More weather</summary>
+          {list(rest)}
+        </details>
+      )}
+    </>
   );
 }
 
