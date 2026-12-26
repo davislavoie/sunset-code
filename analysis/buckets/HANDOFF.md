@@ -92,6 +92,24 @@ curl -sG localhost:8086/query --data-urlencode db=sunset_images \
   Re-run it if it stops on the daily cap, then retrain.
 - The dashboard shows each day's sunset type (pill on Day view and Ranked images, a type filter on Ranked).
 
+### Tag review (2026-12-26, later)
+
+- **Second opinion on all 778 tags.** Fresh Sonnet agents re-tagged every day blind (`TAGGING.md`, same
+  composites). Same bucket on only **69%** of days; the main confusions are clear↔canvas, canvas↔breakup and
+  grey↔breakup. Beauty ratings agree well (ρ 0.75–0.95 per batch), so tags weren't mismatched to photos.
+- **Opus ruled on the 242 disagreements** blind to which tag was the original: kept the original 32%, took the
+  second tagger 62%, chose a third type 7%; only 35 rulings were high-confidence. 165 labels changed.
+  Every ruling: `tag_review_2026-12-26.csv`. Corrected labels plus 50 newly tagged days (Dec 16–26 and gaps):
+  `sky_tags_v2.csv` (828 rows).
+- **The corrected labels don't improve the forecast** (same 778 days, leave-one-month-out, old → v2):
+  1h buckets HSV ρ 0.663 → 0.683 but My ranking 0.282 → 0.257; 1h buckets+sky My ranking 0.344 → 0.278;
+  2h flat. So the live model stays on `sky_tags.csv`. `train_live.py --tags sky_tags_v2.csv` trains on v2.
+- With v2 labels you still rank canvas above clear, by less: 57 vs 43 (was 62 vs 40).
+- **Live bucket hit rate vs the Claude tags, days after Dec 15: 7 of 26.** Seven of the misses are grey↔breakup,
+  the boundary the taggers disagree on most. Small, all-December sample; re-check in a month.
+- Composites read photos from `PICTURES_HOST_DIR` now (they moved to /mnt/photos/sunsets);
+  `composites.py --untagged` makes sets only for untagged days.
+
 ## Next steps
 
 1. **Fit the `buckets+sky` variant.** It needs 300+ 1h shots with a qwen read, which there are now. Ideally wait

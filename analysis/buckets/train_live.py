@@ -47,8 +47,8 @@ def load_mine():
     return {(r["camera"], r["date"]): r["score"] for r in (dict(zip(s["columns"], v)) for v in s["values"])}
 
 
-def rows(points):
-    tags = {(r["camera"], r["day"]): r for r in csv.DictReader(open(TAGS))}
+def rows(points, tags_path=None):
+    tags = {(r["camera"], r["day"]): r for r in csv.DictReader(open(tags_path or TAGS))}
     mine = load_mine()
     out = {h: [] for h in ("01_2h_pre", "02_1h_pre")}
     by_cam = {}
@@ -142,8 +142,9 @@ def main():
     ap.add_argument("--export", default=str(ROOT / "analysis_export" / "sunset_images.json"))
     ap.add_argument("--out", default=str(buckets.MODEL_FILE))
     ap.add_argument("--no-cv", action="store_true")
+    ap.add_argument("--tags", default=str(TAGS), help="sky tag CSV for the target bucket (default sky_tags.csv)")
     args = ap.parse_args()
-    data = rows(load_points(args.export))
+    data = rows(load_points(args.export), args.tags)
     variants = []
     sky_rows = [r for r in data["02_1h_pre"] if r["x"]["a_cover"] == r["x"]["a_cover"]]
     plan = []
