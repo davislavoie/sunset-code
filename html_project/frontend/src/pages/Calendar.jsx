@@ -279,6 +279,8 @@ function WeekView({ date, goTo, byDate, rankedByDate, allData, mark, openDay }) 
     [allData],
   );
   const event = allData.some((img) => /^\d+_sunrise/.test(img.Label)) ? "sunrise" : "sunset";
+  // Phones: photo, score and call only; the weather and chart are a tap away in the Day view.
+  const mobile = useMobile();
 
   const days = WEEKDAYS.map((weekday, i) => {
     const dayDate = new Date(weekStart);
@@ -345,13 +347,13 @@ function WeekView({ date, goTo, byDate, rankedByDate, allData, mark, openDay }) 
                 <FlagPill reason={shot.Excluded} className="on-photo" />
               </div>
               <div className="week-score">{`${shot.Score.toFixed(0)}%`}</div>
-              <div className="week-meta">{`${captureName(shot.Label, event)} · ${shot.Time}`}</div>
+              <div className="week-meta">{mobile ? shot.Time : `${captureName(shot.Label, event)} · ${shot.Time}`}</div>
               {call && (
                 <Tip label="Forecast made 1 hr before">
                   <span className={`bubble ${CALL_TONE[call] ?? ""}`}>{call}</span>
                 </Tip>
               )}
-              {!!stats.length && (
+              {!mobile && !!stats.length && (
                 <dl className="week-stats">
                   {stats.map(([label, value]) => (
                     <div key={label} style={{ display: "contents" }}>
@@ -361,7 +363,7 @@ function WeekView({ date, goTo, byDate, rankedByDate, allData, mark, openDay }) 
                   ))}
                 </dl>
               )}
-              <ScoreSparkline dayImages={captures} event={event} />
+              {!mobile && <ScoreSparkline dayImages={captures} event={event} />}
             </div>
           );
         })}

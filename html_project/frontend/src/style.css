@@ -2816,3 +2816,13 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
   /* The sidebar (via More) opens over the tabs. */
   .sidebar { z-index: 30; }
 }
+
+/* ---------- Phones: Ranked images as a photo grid ---------- */
+.rank-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.rank-tile { position: relative; display: block; border-radius: 10px; overflow: hidden; background: var(--tile); color: #fff; text-decoration: none; }
+.rank-tile img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.rank-tile-score {
+  position: absolute; top: 6px; left: 6px; padding: 1px 8px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55); font-weight: 600; font-size: 0.9em; font-variant-numeric: tabular-nums;
+}
+.rank-tile-date { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 8px 5px; font-size: 0.75em; background: linear-gradient(transparent, rgba(0, 0, 0, 0.6)); }

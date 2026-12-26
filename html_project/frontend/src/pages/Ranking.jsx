@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
-import { dayPath, getJson } from "../api.js";
+import { dayPath, getJson, thumb } from "../api.js";
+import Img, { SIZES } from "../Img.jsx";
+import useMobile from "../useMobile.js";
 import DayDetail, { captureName } from "../DayDetail.jsx";
 import { ForecastMetric } from "../Forecast.jsx";
 import HsvHistogram from "../HsvHistogram.jsx";
@@ -26,7 +28,16 @@ const SORTS = {
   Precipitation: (r) => r.Weather?.precipitation, Wind: (r) => r.Weather?.obs_wind_mph ?? r.Weather?.wind_speed_10m,
 };
 
+// Phones: one control instead of Sort by + Order.
+const MOBILE_SORTS = {
+  "Best first": ["Score", "Highest to Lowest"],
+  "Worst first": ["Score", "Lowest to Highest"],
+  "Newest first": ["Date", "Highest to Lowest"],
+  "Oldest first": ["Date", "Lowest to Highest"],
+};
+
 export default function Ranking({ data, camera, onLoadToHsv }) {
+  const mobile = useMobile();
   const [sortBy, setSortBy] = useState("Score");
   const [order, setOrder] = useState("Highest to Lowest");
   const [showHidden, setShowHidden] = useState(false);
@@ -75,9 +86,21 @@ export default function Ranking({ data, camera, onLoadToHsv }) {
     <>
       <h1>Ranked images</h1>
       <div className="ranking-controls">
+        {mobile ? (
+          <Select
+            label="Sort:"
+            options={Object.keys(MOBILE_SORTS)}
+            value={Object.keys(MOBILE_SORTS).find((k) => MOBILE_SORTS[k][0] === sortBy && MOBILE_SORTS[k][1] === order) ?? "Best first"}
+            onChange={(k) => {
+              setSortBy(MOBILE_SORTS[k][0]);
+              setOrder(MOBILE_SORTS[k][1]);
+            }}
+          />
+        ) : (<>
         <Select label="Sort by:" options={Object.keys(SORTS)} value={sortBy} onChange={setSortBy} />
         <Select label="Order:" options={["Highest to Lowest", "Lowest to Highest"]} value={order} onChange={setOrder} />
-        {hiddenCount > 0 && (
+        </>)}
+        {!mobile && hiddenCount > 0 && (
           <button
             className={`rank-chip ranking-hidden-toggle${showHidden ? " active" : ""}`}
             aria-pressed={showHidden}
@@ -89,7 +112,17 @@ export default function Ranking({ data, camera, onLoadToHsv }) {
       </div>
       <hr />
       {!rows.length && <div className="empty">No data available.</div>}
-      {rows.slice(0, visible).map((row) => (
+      {mobile ? (
+        <div className="rank-grid">
+          {rows.slice(0, visible).map((row, i) => (
+            <Link key={row["Ranked Image"]} className="rank-tile" to={dayPath(row.Date)}>
+              <Img src={thumb(row["Raw Image"])} alt={longDate(row.Date)} loading={i < 6 ? "eager" : "lazy"} {...SIZES.photo} />
+              <span className="rank-tile-score">{Math.round(row.Score)}</span>
+              <span className="rank-tile-date">{shortDate(row.Date)}</span>
+            </Link>
+          ))}
+        </div>
+      ) : rows.slice(0, visible).map((row) => (
         <RankingRow key={row["Ranked Image"]} row={row} camera={camera} votes={votes[row.Date]}
           onVoted={(v) => setVotes((all) => ({ ...all, [v.date]: v }))} event={event} allData={data.all_data} onLoadToHsv={onLoadToHsv} />
       ))}
@@ -224,6 +257,8 @@ function Vote({ camera, date, totals, onVoted }) {
 const longDate = (iso) =>
   iso ? new Date(`${iso}T12:00`).toLocaleDateString(undefined, { weekday: "short", month: "long", day: "numeric", year: "numeric" }) : "Unknown date";
 
+const shortDate = (iso) =>
+  iso ? new Date(`${iso}T12:00`).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "";
 /** True when the day's best shot doesn't count (until ai_analysis re-picks the day). */
 function ruledOut(row) {
   return !!row.Excluded;
