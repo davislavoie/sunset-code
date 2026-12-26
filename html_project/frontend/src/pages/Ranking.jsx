@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
-import { dayPath, getJson, thumb } from "../api.js";
+import { dayPath, fetchScoringConfig, getJson, thumb } from "../api.js";
 import Img, { SIZES } from "../Img.jsx";
 import useMobile from "../useMobile.js";
 import { COLOR_META } from "../ScoreBreakdown.jsx";
-import { COLORS } from "../scoring.js";
+import { COLORS, skyShare } from "../scoring.js";
 import DayDetail, { captureName } from "../DayDetail.jsx";
 import { ForecastMetric } from "../Forecast.jsx";
 import HsvHistogram from "../HsvHistogram.jsx";
@@ -40,6 +40,11 @@ const MOBILE_SORTS = {
 
 export default function Ranking({ data, camera, onLoadToHsv }) {
   const mobile = useMobile();
+  // Phones' photo labels give each color's share of the sky, like the desktop overlay; needs the scorer's horizon.
+  const [scoring, setScoring] = useState(null);
+  useEffect(() => {
+    if (mobile) fetchScoringConfig().then(setScoring, () => {});
+  }, [mobile]);
   const [sortBy, setSortBy] = useState("Score");
   const [order, setOrder] = useState("Highest to Lowest");
   const [showHidden, setShowHidden] = useState(false);
@@ -120,10 +125,14 @@ export default function Ranking({ data, camera, onLoadToHsv }) {
             <Link key={row["Ranked Image"]} className="rank-tile" to={dayPath(row.Date)}>
               <Img src={thumb(row["Raw Image"], 960)} alt={longDate(row.Date)} loading={i < 6 ? "eager" : "lazy"} {...SIZES.photo} />
               <span className="rank-tile-score">{Math.round(row.Score)}</span>
-              {topColor(row) && (
-                <span className="rank-tile-color">
-                  <i style={{ background: COLOR_META[topColor(row)].swatch }} />
-                  {COLOR_META[topColor(row)].label}
+              {scoring && colorShares(row, skyShare(scoring, camera, row.Horizon)).length > 0 && (
+                <span className="rank-tile-colors">
+                  {colorShares(row, skyShare(scoring, camera, row.Horizon)).map(([c, share]) => (
+                    <span key={c} className="rank-tile-color">
+                      <i style={{ background: COLOR_META[c].swatch }} />
+                      {`${COLOR_META[c].label} ${share < 10 ? share.toFixed(1) : Math.round(share)}%`}
+                    </span>
+                  ))}
                 </span>
               )}
               <span className="rank-tile-info">
@@ -272,13 +281,12 @@ function Vote({ camera, date, totals, onVoted }) {
 const longDate = (iso) =>
   iso ? new Date(`${iso}T12:00`).toLocaleDateString(undefined, { weekday: "short", month: "long", day: "numeric", year: "numeric" }) : "Unknown date";
 
-/** The color that scored most points in the day's best shot, or null. */
-const topColor = (row) => {
-  const b = row.Breakdown;
-  if (!b) return null;
-  const best = COLORS.reduce((a, c) => ((b[`${c}_points`] ?? 0) > (b[`${a}_points`] ?? 0) ? c : a));
-  return (b[`${best}_points`] ?? 0) >= 0.05 ? best : null;
-};
+/** [[color, % of the sky]] for the colors covering at least 0.5% of the day's best shot's sky, biggest first.
+ *  sky: the share of the frame the scorer reads (stored coverage is of the whole frame), as on the desktop overlay. */
+const colorShares = (row, sky) =>
+  COLORS.map((c) => [c, (100 * (row.Breakdown?.[`${c}_coverage`] ?? 0)) / (sky || 1)])
+    .filter(([, share]) => share >= 0.5)
+    .sort((x, y) => y[1] - x[1]);
 /** True when the day's best shot doesn't count (until ai_analysis re-picks the day). */
 function ruledOut(row) {
   return !!row.Excluded;
