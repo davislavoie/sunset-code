@@ -148,12 +148,13 @@ export default function App() {
             <h2>Sunsets</h2>
           </div>
 
-          <h3>Camera</h3>
+          {/* Phones pick the camera in the top bar instead. */}
+          <h3 className="hide-mobile">Camera</h3>
           <Dropdown
-            className="dd-block"
+            className="dd-block sidebar-camera"
             label="Camera"
             placeholder="Loading cameras…"
-            options={cameras}
+            options={cameras.map((c) => ({ value: c, label: cameraName(c) }))}
             value={camera}
             onChange={(cam) => {
               changeCamera(cam);

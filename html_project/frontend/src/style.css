@@ -2855,3 +2855,6 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
 .rank-tile-type.success::before { background: hsl(150, 55%, 50%); }
 .rank-tile-type.warning::before { background: hsl(45, 85%, 55%); }
 .rank-tile-type.destructive::before { background: hsl(5, 70%, 60%); }
+@media (max-width: 768px) { .sidebar .sidebar-camera { display: none; } }
+/* Watch live: a real button-sized tap target. */
+.config-card a.config-url { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; margin-top: 8px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; }

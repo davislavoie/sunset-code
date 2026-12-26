@@ -532,7 +532,12 @@ function MonthView({ date, goTo, byDate, allData, onLoadToHsv, permalinkFor, exp
             return [cell, ...(day === daysInMonth ? Array.from({ length: trailingBlanks }, (_, t) => (
               <div key={`trail-${t}`} className="calendar-cell empty-cell" />
             )) : []), (
-              <div key="detail" className="cal-inline-detail">
+              <div
+                key="detail"
+                className="cal-inline-detail"
+                // Bring the opened day into view (on a phone it opens below the fold and looked like nothing happened).
+                ref={(el) => el && el.dataset.for !== expanded && ((el.dataset.for = expanded), requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth", block: "nearest" })))}
+              >
                 <DayDetail
                   key={expanded}
                   date={expanded}
