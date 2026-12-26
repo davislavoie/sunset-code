@@ -161,7 +161,7 @@ function ForecastList({ shots, actual, best, event }) {
   );
 }
 
-function ForecastSummary({ totals, event }) {
+export function ForecastSummary({ totals, event }) {
   const rows = Object.entries(totals).sort(([a], [b]) => (a < b ? -1 : 1));
   if (!rows.length) return null;
   return (

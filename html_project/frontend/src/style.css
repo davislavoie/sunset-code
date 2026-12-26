@@ -2826,3 +2826,4 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
   background: rgba(0, 0, 0, 0.55); font-weight: 600; font-size: 0.9em; font-variant-numeric: tabular-nums;
 }
 .rank-tile-date { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 8px 5px; font-size: 0.75em; background: linear-gradient(transparent, rgba(0, 0, 0, 0.6)); }
+.request-camera { margin-top: 16px; } .request-camera > summary { list-style: none; display: inline-flex; } .request-camera > summary::-webkit-details-marker { display: none; }

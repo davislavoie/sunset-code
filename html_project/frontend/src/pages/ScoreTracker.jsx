@@ -13,7 +13,8 @@ import { GRID_STYLE, INSTANT_TOOLTIP, monthTicks } from "../chartTheme.js";
 import { thumb } from "../api.js";
 import { toCsv } from "../csv.js";
 import { captureName } from "../DayDetail.jsx";
-import { horizonOf } from "../forecast.js";
+import { horizonOf, summary } from "../forecast.js";
+import { ForecastSummary } from "../Forecast.jsx";
 import Img, { SIZES } from "../Img.jsx";
 import ScoreOverlay from "../ScoreOverlay.jsx";
 import ScoreHistogram from "./ScoreHistogram.jsx";
@@ -75,7 +76,7 @@ export default function ScoreTracker({ data, camera }) {
           </>
         ) : tab === "chart" ? (
           <>
-            <p className="chart-hint">Click a point to see that day's images.</p>
+            <p className="chart-hint">{matchMedia("(hover: hover)").matches ? "Click" : "Tap"} a point to see that day's images.</p>
             <div className="score-chart">
               <LineChart data={points} aspectRatio="" className="h-full" margin={{ left: 40, right: 16 }} yDomain={[0, 100]}>
                 <Grid {...GRID_STYLE} horizontal rowTickValues={SCORE_TICKS} vertical numTicksColumns={12} />
@@ -114,6 +115,9 @@ export default function ScoreTracker({ data, camera }) {
         <Stat label="Lowest Score" value={Math.min(...scores).toFixed(1)} />
         <Stat label="Total Images" value={rows.length} />
       </div>
+      {/* How often each forecast shot called the day right (moved off the phone Day view). */}
+      <h4>Forecast accuracy</h4>
+      <ForecastSummary totals={summary(data.all_data)} event={data.all_data.some((r) => /^\d+_sunrise/.test(r.Label)) ? "sunrise" : "sunset"} />
     </>
   );
 }

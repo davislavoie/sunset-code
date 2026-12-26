@@ -3,6 +3,7 @@
 // request into one), rebuild. Requests are stored by the backend (camera_requests in InfluxDB).
 
 import { Suspense, lazy, useEffect, useState } from "react";
+import { cameraName } from "../api.js";
 import Dropdown from "../Dropdown.jsx";
 import { Skeleton } from "../Skeleton.jsx";
 
@@ -85,14 +86,19 @@ export default function Config({ admin = false }) {
           />
           <RebuildSection />
         </>
-      ) : (
-        <RequestCameraForm />
-      )}
+      ) : null}
 
       <hr />
       <Suspense fallback={<Skeleton style={{ height: 400 }} />}>
         <CameraMap />
       </Suspense>
+      {/* Public: the request form folds away under the map. */}
+      {!admin && (
+        <details className="request-camera">
+          <summary className="btn">Suggest a camera</summary>
+          <RequestCameraForm />
+        </details>
+      )}
 
       {editing && (
         <EditModal
@@ -122,6 +128,22 @@ function ConfigCard({ config, onEdit, onDelete }) {
   }
 
   const mode = config.MODE || "sunset";
+  // Public page: the camera's name, what it watches and a link to the stream; the raw config is admin-only.
+  if (!onEdit) {
+    return (
+      <div className="config-card">
+        <div className="config-header">
+          <span className="config-name">{cameraName(config.CAMERA_TAG)}</span>
+          <span className="config-file">{mode === "sunrise" ? "Sunrise" : "Sunset"}</span>
+        </div>
+        {config.YOUTUBE_URL && (
+          <a href={config.YOUTUBE_URL} target="_blank" rel="noreferrer" className="config-url">
+            Watch live
+          </a>
+        )}
+      </div>
+    );
+  }
   const details = [
     ["Location", config.LAT && config.LON ? `${(+config.LAT).toFixed(4)}, ${(+config.LON).toFixed(4)}` : "N/A"],
     ["Altitude", `${config.ALTITUDE || "N/A"}m`],
