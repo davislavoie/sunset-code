@@ -2,6 +2,7 @@
 
 Writes analysis_export/buckets/img/<camera>__<day>.jpg and analysis_export/buckets/frames.csv.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -11,7 +12,18 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import data  # noqa: E402
 
-PICS = Path.home() / "Pictures"
+def pictures_dir():
+    """PICTURES_HOST_DIR (environment, else the repo's .env), as docker-compose mounts it; ~/Pictures by default."""
+    if os.environ.get("PICTURES_HOST_DIR"):
+        return Path(os.environ["PICTURES_HOST_DIR"])
+    env = Path(__file__).resolve().parents[2] / ".env"
+    for line in env.read_text().splitlines() if env.exists() else []:
+        if line.startswith("PICTURES_HOST_DIR="):
+            return Path(line.split("=", 1)[1].strip())
+    return Path.home() / "Pictures"
+
+
+PICS = pictures_dir()
 OUT = data.EXPORT / "buckets"
 W = 420
 
@@ -33,12 +45,26 @@ def panel(path, title):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--untagged", action="store_true",
+                    help="only camera-days not in sky_tags.csv; list them in untagged.txt (frames.csv is left alone)")
+    args = ap.parse_args()
     (OUT / "img").mkdir(parents=True, exist_ok=True)
     cap = data.captures()
+    tagged = set()
+    if args.untagged:
+        tags = pd.read_csv(Path(__file__).with_name("sky_tags.csv"))
+        tagged = set(zip(tags.camera, tags.day.astype(str)))
     ok = cap[~cap["excluded"]]
     rows = []
     for (cam, day), g in cap.groupby(["camera", "day"]):
-        win = ok[(ok.camera == cam) & (ok.day == day) & ok.label.isin(data.WINDOW)]
+        if (cam, str(day)) in tagged:
+            continue
+        # The near-dark 30-min frame only when no lit window frame exists (ai_analysis/skytype.py LIT_WINDOW).
+        win = ok[(ok.camera == cam) & (ok.day == day) & ok.label.isin([w for w in data.WINDOW if w != "10_30m_post"])]
+        if win.empty and args.untagged:
+            continue
         if win.empty:
             continue
         best = win.loc[win.score.idxmax()]
@@ -55,7 +81,11 @@ def main():
         name = f"{cam}__{day}.jpg"
         comp.save(OUT / "img" / name, quality=80)
         rows.append(dict(camera=cam, day=day, img=name, best_label=best.label, best_score=best.score))
-    pd.DataFrame(rows).to_csv(OUT / "frames.csv", index=False)
+    if args.untagged:
+        (OUT / "untagged.txt").write_text("".join(r["img"] + "\n" for r in rows))
+        pd.DataFrame(rows).to_csv(OUT / "frames_untagged.csv", index=False)
+    else:
+        pd.DataFrame(rows).to_csv(OUT / "frames.csv", index=False)
     print(len(rows), "composites")
 
 
