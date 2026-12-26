@@ -78,6 +78,20 @@ curl -sG localhost:8086/query --data-urlencode db=sunset_images \
   --data-urlencode "q=SELECT count(sky_type) FROM sunset_images WHERE sky_type_model = 'qwen3-vl:4b' AND label =~ /^02_1h/"
 ```
 
+## Update 2026-12-26
+
+- **`buckets+sky` fitted and live** (commit `85b8368`). On the same 619 days at 1h: HSV ρ 0.696 → 0.699, beauty
+  0.543 → 0.558, My ranking 0.342 → 0.358. Small, but ahead on all three. Plain `buckets` unchanged.
+- **Bug fixed: outcome sky type read on the near-dark 30-min frame** (commit `010e8aa`). On dull evenings that
+  frame won the best shot and qwen called it "bluebird", so most grey days since Dec 17 were typed clear. The
+  read now uses the best shot up to 15 min after; the dashboard skips stored 30-min reads. A re-read ran as
+  container `sunset-skytype-reread`. Re-check the live bucket hit rate after it (it read 6 of 27 before, on
+  bad labels; score ρ 0.54 on 27 sunset-camera days after Dec 15).
+- **Fan history backfill** runs paced: `python -m ai_analysis fan --camera all --pause 20` (container
+  `sunset-fan-backfill`). Open-Meteo 429s after ~40 fast requests; with `--pause` a 429 waits 10 min and retries.
+  Re-run it if it stops on the daily cap, then retrain.
+- The dashboard shows each day's sunset type (pill on Day view and Ranked images, a type filter on Ranked).
+
 ## Next steps
 
 1. **Fit the `buckets+sky` variant.** It needs 300+ 1h shots with a qwen read, which there are now. Ideally wait
