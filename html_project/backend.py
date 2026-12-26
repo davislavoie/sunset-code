@@ -145,9 +145,14 @@ def day_sky_type(shots, best_item):
     """Which kind of sunset the day was: the sky type read on its best shot, else on another of its shots
     (the best shot is often re-picked after the read, e.g. a minute frame wins later). The 1h shot's read
     is a forecast input, not the outcome, so it never counts. Hand-checked tags win over the vision model."""
-    if best_item["SkyType"]:
+    def usable(i):
+        # The vision model's reads of the near-dark 30-min frame say "bluebird" on grey evenings: skip them.
+        t = i["SkyType"]
+        return t and not i["Label"].startswith("02_1h") and (t.get("model") == "claude-tags" or not i["Label"].startswith("10_30m"))
+
+    if usable(best_item):
         return best_item["SkyType"]
-    read = [i["SkyType"] for _, i in shots if i["SkyType"] and not i["Label"].startswith("02_1h")]
+    read = [i["SkyType"] for _, i in shots if usable(i)]
     read.sort(key=lambda t: t.get("model") == "claude-tags", reverse=True)
     return read[0] if read else None
 

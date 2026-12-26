@@ -99,7 +99,9 @@ const MIN_BUCKET_DAYS = 5;
 export function dayBuckets(allData) {
   const out = {};
   for (const r of allData) {
-    if (r.SkyType?.bucket && WINDOW.test(baseLabel(r.Label))) out[r.Date] = r.SkyType.bucket;
+    // Not the vision model's read of the near-dark 30-min frame (it says "bluebird" on grey evenings).
+    const dark = /^10_/.test(baseLabel(r.Label)) && r.SkyType?.model !== "claude-tags";
+    if (r.SkyType?.bucket && WINDOW.test(baseLabel(r.Label)) && !dark) out[r.Date] = r.SkyType.bucket;
   }
   return out;
 }

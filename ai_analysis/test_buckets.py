@@ -117,6 +117,12 @@ class SkyTypeTests(unittest.TestCase):
             day.append({"time": "2026-09-01T22:40:00Z", "label": "10_30m_post", "score": 1, "camera": "btv_echo_cam"})
             self.assertEqual(sorted(p["label"] for p, _ in skytype.todo(day)), ["02_1h_pre", "06_5m_pre"])
 
+    def test_outcome_read_skips_the_dark_30_min_frame_even_when_it_scores_best(self):
+        day = [{"time": f"2026-12-20T21:{m:02d}:00Z", "label": lab, "score": s}
+               for m, lab, s in ((0, "06_5m_pre", 0.1), (10, "09_15m_post", 0.0), (25, "10_30m_post", 0.2))]
+        with mock.patch.object(skytype.store, "exclusion", return_value=False):
+            self.assertEqual(skytype.best_window_shot(day)["label"], "06_5m_pre")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -184,6 +184,14 @@ class DaySkyType(unittest.TestCase):
         best["SkyType"] = t("bluebird")
         self.assertEqual(backend.day_sky_type(shots, best)["type"], "bluebird")
 
+    def test_vision_reads_of_the_dark_30_min_frame_are_skipped(self):
+        t = lambda typ, model="qwen3-vl:4b": {"type": typ, "bucket": "x", "model": model}
+        dark = {"Label": "10_30m_post", "SkyType": t("bluebird")}
+        shots = [(None, {"Label": "09_15m_post", "SkyType": t("overcast")}), (None, dark)]
+        self.assertEqual(backend.day_sky_type(shots, dark)["type"], "overcast")
+        dark["SkyType"] = t("cirrus", "claude-tags")
+        self.assertEqual(backend.day_sky_type(shots, dark)["type"], "cirrus")
+
 
 if __name__ == "__main__":
     unittest.main()
