@@ -110,7 +110,27 @@ curl -sG localhost:8086/query --data-urlencode db=sunset_images \
 - Composites read photos from `PICTURES_HOST_DIR` now (they moved to /mnt/photos/sunsets);
   `composites.py --untagged` makes sets only for untagged days.
 
-## Next steps
+### State at end of 2026-12-26
+
+- **Fan history backfill: done for every camera** (btv 3351, bolton 927, wcax 282 + 280 captures). The vision
+  re-read of sunset types on lit shots is done too. Both job containers were removed.
+- Reports from three review agents, in `analysis_export/` (gitignored):
+  - `AUDIT_2026-12-26.md`: 16 findings. Top ones: **InfluxDB :8086 open on the tailnet with no password**;
+    `predict.py` ignores the minute best frames (13_*_best; 52 days scored too low) and the zoom offsets.
+  - `MIDDAY_FORECAST_2026-12-26.md`: a forecast-weather-only midday model (fan_clear, low cloud toward the sun,
+    humidity) matches the live 2h forecast (ρ 0.68 vs 0.65 on days with fan fields). Good enough for a
+    poor / maybe / good call on the Tonight card. Caveat: the stored values are near-sunset forecasts.
+  - `PHONE_UX_2026-12-26.md`: 14 items; done: one camera picker, Month scrolls to the tapped day, bigger Watch live.
+- Dashboard JSON is gzipped now (/api/data 12.7 MB → 1.5 MB).
+
+## Next steps (in order)
+
+1. **Retrain now that the fan history is complete** (`train_live.py`, compare with the live model on the same days).
+2. Bind InfluxDB to 127.0.0.1 (or add auth) — needs a check of who reads it over the network (Grafana, garmin).
+3. Fix the forecast's best-shot/zoom handling in `predict.py` (audit items 2-3), then retrain.
+4. Midday poor / maybe / good call on the Tonight card, from the MIDDAY_FORECAST model.
+
+## Older next steps
 
 1. **Fit the `buckets+sky` variant.** It needs 300+ 1h shots with a qwen read, which there are now. Ideally wait
    for the backfill to finish first.
