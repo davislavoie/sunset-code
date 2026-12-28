@@ -30,7 +30,7 @@ def main():
     for camera in sorted({p["camera"] for p in pts}):
         for day, dp in store.by_day([p for p in pts if p["camera"] == camera]).items():
             d = skytype.best_window_shot(dp)
-            want += [p for p in dp if p["label"].startswith(("02_1h_pre", "05_15m_pre", "07_"))] + ([d] if d else [])
+            want += [p for p in dp if p["label"].startswith(("02_1h_pre", "05_15m_pre", "06_5m_pre", "07_", "08_5m_post"))] + ([d] if d else [])
     have = json.loads(OUT.read_text()) if OUT.exists() else {}
     todo = list({p["url"]: p for p in want if p["url"] not in have}.values())
     with ProcessPoolExecutor(4) as ex:

@@ -166,12 +166,24 @@ called a lit cirrus / altocumulus evening "canvas": canvas recall 0-9% on the ch
   as an opinion, which is all it is now.
 - **Bucket forecast on v3 labels: mixed** (2h vs My ranking ρ 0.35 vs 0.29; 1h buckets+sky worse vs HSV), and it
   would move `trained_through` to Dec 27. Live forecast left on `sky_tags.csv`.
+- **Out of time, trained through Dec 15, Dec 16-27: 27 of 37 right (73%)**; the vision read 13 of 22. Every
+  miss is a boundary call (breakup vs canvas/grey; haze vs grey on Bolton's smudged lens).
+- Tried and dropped (all within noise or worse, leave-one-month-out, soft labels): texture on 3 more frames
+  (A, 5m pre, 5m post) and GOES at sunset (71.2% / 80.0% clean); derived GOES contrasts (72.6% / 81.9%);
+  dropping vision, METAR, HSV or GOES (69.7-72.9%); depth 2/4, more regularisation. Shipped: 73.1% / 82.7%.
+- **The 1h sky read** (`fuse1h.py`): the same approach on the 1h frame, against the votes' `type_a`, scores
+  64.9% vs the vision model's 54.5% (79% on unanimous days). As a bucket-forecast input it adds little
+  (1h ρ vs HSV 0.684 → 0.692; the vision 1h read itself adds ~0 over no read). Not shipped; it would make the
+  Forecast tab's 1h "what the camera sees" column more accurate if wanted.
 - The host venv moved: `/tmp/sv` lost files to /tmp cleanup. Use `~/.cache/sunset-venv`.
 - Headless tagging: `claude -p` needs `--setting-sources project` because `~/.claude/settings.json` has an
   invalid `"mcp__*"` allow rule (Claude Code refuses to start with it).
 
 ## Next steps (in order)
 
+0. Watch the live sunset type for a few weeks (pill tooltip: how sure, what the vision model said). New days get
+   `skyfuse`; re-tag new days with `label_set.py` + `jobs/` + `votes.py --final` and refit `fuse.py --soft --write`
+   once there are ~100 more.
 1. Bind InfluxDB to 127.0.0.1 (or add auth) — needs a check of who reads it over the network (Grafana, garmin).
 2. Watch the midday call against outcomes for a few weeks (it isn't stored; log it if you want a track record).
 
