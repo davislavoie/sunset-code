@@ -34,7 +34,12 @@ capture is a day's best shot; ai_analysis adds what the score can't know:
   and cloud on the 1h, 45m, 30m and 15m shots, for the forecast. `ai sky --camera all` does history.
 - **Sky type** (`skytype.py`, same model): which kind of evening it looks like (bluebird, cirrus, mid_broken,
   breakup, overcast, haze, ... grouped into buckets) on the 1h shot, and which kind it turned out to be on the
-  day's best shot. `ai skytype --camera all` does history.
+  day's best shot. `ai skytype --camera all` does history. The best-shot read is sent at 896 px, re-asked with the
+  cloud figure when it says bluebird against GOES cloud, and kept as `sky_type_vision` (an opinion, not the call).
+- **Sunset type** (`skyfuse.py`, `skytype_model.json`, `skyfeat.py`): the call shown on the dashboard. Trees over
+  GOES, METAR, the photos' colour and texture and the pre-shot vision reads, on the best lit shot (`sky_type`,
+  `sky_bucket`, `sky_type_probs`, `sky_type_model = skyfuse`). Watch redoes the last day each pass;
+  `ai skyfuse --camera all [--refill]` does history. Days with hand-checked tags keep them.
 - **Cloud fan** (`fan.py`): ICON cloud along the sun line and 35 deg either side, summed up as `fan_*`.
 - **Bucket forecast** (`buckets.py`, `bucket_model.json`): at the 2h and 1h shots the forecast first gives the
   chance of each kind of sunset, then the expected score (`bucket_forecast`, `bucket_probs`).

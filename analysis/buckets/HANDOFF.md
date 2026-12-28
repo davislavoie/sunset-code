@@ -137,6 +137,39 @@ curl -sG localhost:8086/query --data-urlencode db=sunset_images \
   "Good chance / Maybe / Poor chance of a nice sunset". A GBM was only +0.02 ρ. Caveat: fitted on near-sunset
   stored forecasts, so a noon fetch is probably a bit worse. Humidity comes from ICON (training used best_match).
 
+### Sunset type, night of 2026-12-27 (commit `3c97197`, deployed)
+
+The vision model's best-shot read (qwen3-vl:4b) was the dashboard's sunset type for new days, and it never
+called a lit cirrus / altocumulus evening "canvas": canvas recall 0-9% on the checked history. It says
+"bluebird" whenever the clouds glow (btv and wcax 2026-12-22).
+
+- **v3 reference labels** (`sky_tags_v3.csv`, 827 camera-days; every vote in `tag_votes_v3.csv`):
+  `label_set.py` makes 2x2 composites (1h, 15m, sunset, best lit shot) and a data card per day (GOES by layer,
+  top height and optical depth; METAR layers; forecast). Three Haiku votes per day (`jobs/tag_job.sh`: d1, d2
+  see the card, p photos only; guide `TAGGING_v3.md`), then Opus ruled the 335 days without a 3-of-3 bucket
+  (`jobs/adj_job.sh`). `votes.py` combines them.
+  - Agreement: d1-d2 78%, card-photo only 68%. **A blind Opus re-judge of 80 random days matched v3 on 78% and
+    v2 on 81%**: these categories are only ~80% reproducible. The fuzzy edges are canvas/breakup,
+    breakup/grey and puffy/canvas; better labels can't go much past that.
+  - v3 buckets: canvas 298, breakup 162, grey 156, clear 130, haze 44, puffy 25, unusable 12.
+- **`skyfeat.py`**: texture/colour of the sky part of a photo (blue, grey, edges, horizontal streaks,
+  top-vs-horizon brightness). `imgfeat.py` caches it for history.
+- **`skyfuse.py` + `skytype_model.json`**, trained by `fuse.py --soft --write` (every vote as a weighted label):
+  leave-one-month-out bucket accuracy **73% on all days, 83% on clean days** (3/3 or a sure ruling); the vision
+  read alone 55% on the 119 days it has. Per camera 72-75%. Single sources: texture 66%, GOES 60%, HSV colour 59%,
+  METAR 54%, vision pre-shot reads 54%. The forecast adds nothing and is left out.
+  Live and training features match exactly (checked on 16 days).
+- Deployed: v3 imported onto history's best shots (`claude-tags`); `skyfuse` runs in watch for the last day.
+  Dashboard pill says how sure the call is and what the vision model alone said.
+- The vision read's cross-check (896 px, re-ask with the GOES figure) fixes btv/wcax Dec 22 and Mar 16, but the
+  small model gives in to the hint on clear days too (2025-10-11, 2026-11-25 became mid_broken/breakup). Fine
+  as an opinion, which is all it is now.
+- **Bucket forecast on v3 labels: mixed** (2h vs My ranking ρ 0.35 vs 0.29; 1h buckets+sky worse vs HSV), and it
+  would move `trained_through` to Dec 27. Live forecast left on `sky_tags.csv`.
+- The host venv moved: `/tmp/sv` lost files to /tmp cleanup. Use `~/.cache/sunset-venv`.
+- Headless tagging: `claude -p` needs `--setting-sources project` because `~/.claude/settings.json` has an
+  invalid `"mcp__*"` allow rule (Claude Code refuses to start with it).
+
 ## Next steps (in order)
 
 1. Bind InfluxDB to 127.0.0.1 (or add auth) — needs a check of who reads it over the network (Grafana, garmin).

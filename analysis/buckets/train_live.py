@@ -83,7 +83,7 @@ def rows(points, tags_path=None):
                 shot = 0 if store.exclusion(p) else store.zoomed_score(p, zooms.get(str(day), 0))
                 x = buckets.features(p, camera, 100 * predict.percentile(history, shot),
                                      one_h if h == "02_1h_pre" else None)
-                out[h].append(dict(x=x, y=y, bucket=tag["bucket"], beauty=float(tag["beauty"]),
+                out[h].append(dict(x=x, y=y, bucket=tag["bucket"], beauty=float(tag.get("beauty") or "nan"),
                                    mine=mine.get((camera, str(day))), live=p.get("predicted_pct"),
                                    month=str(day)[:7], day=str(day), camera=camera))
     return out
