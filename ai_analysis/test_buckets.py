@@ -123,6 +123,36 @@ class SkyTypeTests(unittest.TestCase):
         with mock.patch.object(skytype.store, "exclusion", return_value=False):
             self.assertEqual(skytype.best_window_shot(day)["label"], "06_5m_pre")
 
+    def test_cloudy_share_uses_goes_then_the_forecast_fan(self):
+        self.assertEqual(skytype.cloudy_share({"goes_fan": 0.64, "fan_clear": 1}), 0.64)
+        self.assertIsNone(skytype.cloudy_share({"goes_fan": 0.1, "fan_clear": 0}))  # satellite says clear
+        self.assertEqual(skytype.cloudy_share({"fan_clear": 0}), 1)
+        self.assertIsNone(skytype.cloudy_share({"fan_clear": 0.5}))
+        self.assertIsNone(skytype.cloudy_share({}))
+
+    def test_outcome_bluebird_against_cloud_data_is_asked_again_with_a_hint(self):
+        answers = [{"sky_type": "bluebird"}, {"sky_type": "cirrus"}]
+        with mock.patch.object(skytype, "ask", side_effect=answers) as ask:
+            a, extra = skytype.read_outcome(b"", {"goes_fan": 0.64}, " around sunset", "u", "sunset")
+        self.assertEqual(a["sky_type"], "cirrus")
+        self.assertEqual(extra, {"sky_type_width": 896, "sky_type_first": "bluebird", "sky_type_hint": 0.64})
+        self.assertEqual(ask.call_args_list[0].args[4:], (896,))
+        self.assertIn("64%", ask.call_args_list[1].args[5])
+        with mock.patch.object(skytype, "ask", return_value={"sky_type": "bluebird"}) as ask:
+            a, extra = skytype.read_outcome(b"", {"goes_fan": 0.05}, "", "u", "sunset")
+        self.assertEqual((ask.call_count, extra), (1, {"sky_type_width": 896}))
+
+    def test_old_outcome_reads_are_read_again_but_not_hand_tags(self):
+        day = [{"time": f"2026-09-01T22:{m:02d}:00Z", "label": lab, "score": s, "camera": "btv_echo_cam",
+                "sky_type_model": "qwen3-vl:4b"}
+               for m, lab, s in ((0, "02_1h_pre", 5), (10, "06_5m_pre", 40), (40, "10_30m_post", 1))]
+        with mock.patch.object(skytype.store, "exclusion", return_value=False):
+            self.assertEqual([p["label"] for p, _ in skytype.todo(day)], ["06_5m_pre"])
+            day[1]["sky_type_width"] = 896
+            self.assertEqual(skytype.todo(day), [])
+            day[1].update(sky_type_model="claude-tags", sky_type_width=None)
+            self.assertEqual(skytype.todo(day), [])
+
     def test_outcome_read_takes_a_lit_minute_best_frame_but_not_a_dark_one(self):
         day = [{"time": f"2026-12-20T21:{m:02d}:00Z", "label": lab, "score": s}
                for m, lab, s in ((0, "06_5m_pre", 10), (5, "13_12m_post_best", 20), (25, "10_30m_post", 0))]

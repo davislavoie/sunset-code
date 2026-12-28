@@ -285,7 +285,14 @@ def sky_type_fields(point):
     day's best shot which kind of sunset it was. None if not read."""
     if not point.get("sky_bucket"):
         return None
-    return {"type": point.get("sky_type"), "bucket": point["sky_bucket"], "model": point.get("sky_type_model")}
+    out = {"type": point.get("sky_type"), "bucket": point["sky_bucket"], "model": point.get("sky_type_model")}
+    # The combined call (ai_analysis/skyfuse.py): how sure it is, and what the vision model alone said.
+    try:
+        out["chance"] = json.loads(point["sky_type_probs"]).get(point["sky_bucket"]) if point.get("sky_type_probs") else None
+    except ValueError:
+        out["chance"] = None
+    out["vision"] = point.get("sky_type_vision")
+    return out
 
 
 def sky_fields(point):

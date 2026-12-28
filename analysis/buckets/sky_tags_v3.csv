@@ -1,0 +1,828 @@
+camera,day,type,bucket,how,type_a,cover,clouds_lit
+bolton_summit_cam,2026-04-23,cirrus,canvas,3 of 3,bluebird,23,some
+bolton_summit_cam,2026-04-24,mid_broken,canvas,ruling (medium),cirrus,17,some
+bolton_summit_cam,2026-04-25,cirrus,canvas,3 of 3,cirrus,72,vivid
+bolton_summit_cam,2026-04-26,bluebird,clear,3 of 3,bluebird,4,none
+bolton_summit_cam,2026-04-27,bluebird,clear,3 of 3,bluebird,6,none
+bolton_summit_cam,2026-04-28,breakup,breakup,3 of 3,overcast,73,some
+bolton_summit_cam,2026-04-29,cirrus,canvas,3 of 3,cirrus,65,none
+bolton_summit_cam,2026-04-30,haze,haze,ruling (high),haze,93,none
+bolton_summit_cam,2026-05-01,mid_broken,canvas,3 of 3,mid_broken,73,some
+bolton_summit_cam,2026-05-02,haze,haze,3 of 3,haze,67,none
+bolton_summit_cam,2026-05-03,mid_broken,canvas,ruling (medium),mid_broken,22,some
+bolton_summit_cam,2026-05-06,haze,haze,ruling (medium),overcast,93,none
+bolton_summit_cam,2026-05-14,haze,haze,3 of 3,haze,95,none
+bolton_summit_cam,2026-05-18,unusable,unusable,3 of 3,unusable,0,none
+bolton_summit_cam,2026-05-19,unusable,unusable,3 of 3,unusable,0,none
+bolton_summit_cam,2026-05-20,unusable,unusable,3 of 3,unusable,0,none
+bolton_summit_cam,2026-05-24,haze,haze,3 of 3,haze,67,none
+bolton_summit_cam,2026-06-12,mid_broken,canvas,ruling (low),mid_broken,37,some
+bolton_summit_cam,2026-06-13,cirrus,canvas,3 of 3,cirrus,32,some
+bolton_summit_cam,2026-06-20,breakup,breakup,ruling (low),overcast,97,some
+bolton_summit_cam,2026-06-21,breakup,breakup,ruling (low),mid_broken,70,some
+bolton_summit_cam,2026-06-22,haze,haze,3 of 3,haze,63,none
+bolton_summit_cam,2026-06-23,mid_broken,canvas,3 of 3,bluebird,20,some
+bolton_summit_cam,2026-06-24,cirrus,canvas,3 of 3,cirrus,58,vivid
+bolton_summit_cam,2026-06-25,overcast,grey,ruling (medium),overcast,65,none
+bolton_summit_cam,2026-06-26,cirrus,canvas,3 of 3,cirrus,27,some
+bolton_summit_cam,2026-06-27,cirrus,canvas,ruling (medium),bluebird,14,some
+bolton_summit_cam,2026-06-28,haze,haze,ruling (medium),haze,7,none
+bolton_summit_cam,2026-06-29,cirrus,canvas,3 of 3,bluebird,30,some
+bolton_summit_cam,2026-06-30,haze,haze,3 of 3,haze,58,none
+bolton_summit_cam,2026-07-01,overcast,grey,ruling (medium),overcast,73,none
+bolton_summit_cam,2026-07-02,cirrus,canvas,3 of 3,haze,53,some
+bolton_summit_cam,2026-07-03,cirrus,canvas,3 of 3,cirrus,38,vivid
+bolton_summit_cam,2026-07-07,bluebird,clear,3 of 3,bluebird,4,none
+bolton_summit_cam,2026-07-08,mid_broken,canvas,3 of 3,mid_broken,43,some
+bolton_summit_cam,2026-07-09,precip,grey,ruling (high),overcast,87,none
+bolton_summit_cam,2026-07-10,haze,haze,3 of 3,haze,8,none
+bolton_summit_cam,2026-07-11,bluebird,clear,ruling (medium),bluebird,2,none
+bolton_summit_cam,2026-07-12,cirrus,canvas,3 of 3,cirrus,60,vivid
+bolton_summit_cam,2026-07-13,mid_broken,canvas,ruling (medium),haze,33,some
+bolton_summit_cam,2026-07-14,overcast,grey,ruling (medium),haze,60,none
+bolton_summit_cam,2026-07-15,bluebird,clear,3 of 3,cumulus,7,none
+bolton_summit_cam,2026-07-16,bluebird,clear,ruling (high),bluebird,6,none
+bolton_summit_cam,2026-07-17,cirrus,canvas,3 of 3,cirrus,57,vivid
+bolton_summit_cam,2026-07-18,haze,haze,3 of 3,haze,97,none
+bolton_summit_cam,2026-07-19,mid_broken,canvas,3 of 3,bluebird,50,some
+bolton_summit_cam,2026-07-20,cirrus,canvas,ruling (medium),mid_broken,32,some
+bolton_summit_cam,2026-07-21,haze,haze,ruling (high),overcast,67,none
+bolton_summit_cam,2026-07-23,bluebird,clear,ruling (medium),cumulus,3,none
+bolton_summit_cam,2026-07-24,bluebird,clear,3 of 3,bluebird,2,none
+bolton_summit_cam,2026-07-25,mid_broken,canvas,3 of 3,cirrus,50,some
+bolton_summit_cam,2026-07-26,mid_broken,canvas,ruling (low),cirrus,40,some
+bolton_summit_cam,2026-07-27,cirrus,canvas,3 of 3,cirrus,50,vivid
+bolton_summit_cam,2026-07-28,haze,haze,ruling (high),haze,67,none
+bolton_summit_cam,2026-07-29,overcast,grey,ruling (medium),overcast,67,none
+bolton_summit_cam,2026-07-30,mid_broken,canvas,ruling (low),haze,42,some
+bolton_summit_cam,2026-07-31,haze,haze,3 of 3,cirrus,15,some
+bolton_summit_cam,2026-08-01,cirrus,canvas,3 of 3,cirrus,60,some
+bolton_summit_cam,2026-08-02,overcast,grey,3 of 3,overcast,95,none
+bolton_summit_cam,2026-08-03,haze,haze,3 of 3,haze,63,none
+bolton_summit_cam,2026-08-04,bluebird,clear,ruling (medium),bluebird,3,none
+bolton_summit_cam,2026-08-05,cirrus,canvas,3 of 3,bluebird,32,some
+bolton_summit_cam,2026-08-06,cirrus,canvas,3 of 3,cirrus,33,some
+bolton_summit_cam,2026-08-07,cirrus,canvas,ruling (medium),mid_broken,60,some
+bolton_summit_cam,2026-08-08,cirrus,canvas,3 of 3,cirrus,43,some
+bolton_summit_cam,2026-08-09,mid_broken,canvas,3 of 3,bluebird,48,some
+bolton_summit_cam,2026-08-10,mid_broken,canvas,ruling (low),cirrus,52,some
+bolton_summit_cam,2026-08-11,mid_broken,canvas,3 of 3,mid_broken,38,some
+bolton_summit_cam,2026-08-12,cirrus,canvas,3 of 3,cirrus,32,vivid
+bolton_summit_cam,2026-08-13,mid_broken,canvas,ruling (medium),cumulus,27,some
+bolton_summit_cam,2026-08-14,cumulus,puffy,ruling (low),cumulus,27,some
+bolton_summit_cam,2026-08-15,bluebird,clear,3 of 3,bluebird,4,none
+bolton_summit_cam,2026-08-16,overcast,grey,3 of 3,overcast,97,none
+bolton_summit_cam,2026-08-17,cirrus,canvas,3 of 3,cirrus,35,some
+bolton_summit_cam,2026-08-18,cirrus,canvas,3 of 3,cirrus,48,some
+bolton_summit_cam,2026-08-19,mid_broken,canvas,ruling (medium),mid_broken,62,some
+bolton_summit_cam,2026-08-20,cirrus,canvas,3 of 3,cirrus,62,vivid
+bolton_summit_cam,2026-08-21,bluebird,clear,3 of 3,bluebird,3,none
+bolton_summit_cam,2026-08-22,cirrus,canvas,3 of 3,bluebird,25,some
+bolton_summit_cam,2026-08-23,haze,haze,3 of 3,haze,23,none
+bolton_summit_cam,2026-08-26,cirrus,canvas,3 of 3,cirrus,53,vivid
+bolton_summit_cam,2026-08-27,mid_broken,canvas,3 of 3,mid_broken,58,some
+bolton_summit_cam,2026-08-28,mid_broken,canvas,ruling (low),bluebird,23,none
+bolton_summit_cam,2026-08-29,cirrus,canvas,3 of 3,bluebird,17,some
+bolton_summit_cam,2026-08-30,haze,haze,3 of 3,haze,60,none
+bolton_summit_cam,2026-08-31,cirrus,canvas,3 of 3,cirrus,48,vivid
+bolton_summit_cam,2026-09-01,overcast,grey,3 of 3,overcast,97,none
+bolton_summit_cam,2026-09-02,haze,haze,3 of 3,haze,93,none
+bolton_summit_cam,2026-09-03,mid_broken,canvas,ruling (medium),mid_broken,42,some
+bolton_summit_cam,2026-09-04,mid_broken,canvas,3 of 3,mid_broken,60,some
+bolton_summit_cam,2026-09-05,overcast,grey,ruling (medium),overcast,90,none
+bolton_summit_cam,2026-09-06,bluebird,clear,3 of 3,bluebird,4,none
+bolton_summit_cam,2026-09-07,cirrus,canvas,3 of 3,cirrus,60,vivid
+bolton_summit_cam,2026-09-08,cirrus,canvas,ruling (medium),haze,32,some
+bolton_summit_cam,2026-09-09,haze,haze,ruling (medium),haze,67,none
+bolton_summit_cam,2026-09-10,breakup,breakup,3 of 3,mid_broken,87,some
+bolton_summit_cam,2026-09-11,bluebird,clear,3 of 3,bluebird,3,none
+bolton_summit_cam,2026-09-12,cirrus,canvas,3 of 3,cirrus,60,vivid
+bolton_summit_cam,2026-09-13,mid_broken,canvas,3 of 3,mid_broken,57,some
+bolton_summit_cam,2026-09-14,mid_broken,canvas,ruling (low),haze,22,some
+bolton_summit_cam,2026-09-15,mid_broken,canvas,3 of 3,mid_broken,68,some
+bolton_summit_cam,2026-09-16,breakup,breakup,ruling (medium),cirrus,75,some
+bolton_summit_cam,2026-09-17,breakup,breakup,ruling (medium),mid_broken,72,some
+bolton_summit_cam,2026-09-18,cirrus,canvas,3 of 3,cirrus,57,some
+bolton_summit_cam,2026-09-19,bluebird,clear,3 of 3,bluebird,7,some
+bolton_summit_cam,2026-09-20,haze,haze,3 of 3,haze,37,none
+bolton_summit_cam,2026-09-21,cirrus,canvas,3 of 3,cirrus,65,some
+bolton_summit_cam,2026-09-22,bluebird,clear,3 of 3,bluebird,5,none
+bolton_summit_cam,2026-09-23,bluebird,clear,3 of 3,bluebird,4,none
+bolton_summit_cam,2026-09-24,bluebird,clear,3 of 3,bluebird,1,none
+bolton_summit_cam,2026-09-25,cirrus,canvas,3 of 3,cirrus,40,vivid
+bolton_summit_cam,2026-09-26,cirrus,canvas,3 of 3,cirrus,60,vivid
+bolton_summit_cam,2026-09-27,overcast,grey,3 of 3,overcast,93,none
+bolton_summit_cam,2026-09-28,haze,haze,3 of 3,haze,47,none
+bolton_summit_cam,2026-09-29,haze,haze,3 of 3,haze,67,none
+bolton_summit_cam,2026-09-30,cirrus,canvas,3 of 3,cirrus,65,some
+bolton_summit_cam,2026-10-01,haze,haze,3 of 3,haze,67,none
+bolton_summit_cam,2026-10-02,haze,haze,ruling (high),haze,93,none
+bolton_summit_cam,2026-10-03,bluebird,clear,3 of 3,bluebird,4,none
+bolton_summit_cam,2026-10-04,mid_broken,canvas,3 of 3,mid_broken,67,some
+bolton_summit_cam,2026-10-05,breakup,breakup,3 of 3,mid_broken,73,some
+bolton_summit_cam,2026-10-06,bluebird,clear,3 of 3,bluebird,3,none
+bolton_summit_cam,2026-10-07,breakup,breakup,3 of 3,breakup,83,some
+bolton_summit_cam,2026-10-08,cumulus,puffy,ruling (medium),cumulus,52,some
+bolton_summit_cam,2026-10-09,precip,grey,ruling (medium),precip,87,some
+bolton_summit_cam,2026-10-10,cirrus,canvas,3 of 3,cirrus,53,some
+bolton_summit_cam,2026-10-11,breakup,breakup,3 of 3,breakup,87,some
+bolton_summit_cam,2026-10-12,haze,haze,3 of 3,haze,97,none
+bolton_summit_cam,2026-10-13,haze,haze,ruling (high),haze,92,none
+bolton_summit_cam,2026-10-14,haze,haze,3 of 3,haze,67,none
+bolton_summit_cam,2026-10-15,cirrus,canvas,ruling (medium),cirrus,33,some
+bolton_summit_cam,2026-10-16,haze,haze,3 of 3,haze,100,none
+bolton_summit_cam,2026-10-17,bluebird,clear,3 of 3,bluebird,2,none
+bolton_summit_cam,2026-10-18,bluebird,clear,3 of 3,bluebird,6,none
+bolton_summit_cam,2026-10-19,bluebird,clear,3 of 3,bluebird,3,none
+bolton_summit_cam,2026-10-20,bluebird,clear,3 of 3,bluebird,2,none
+bolton_summit_cam,2026-10-21,bluebird,clear,3 of 3,bluebird,1,none
+bolton_summit_cam,2026-10-22,cirrus,canvas,ruling (low),bluebird,23,some
+bolton_summit_cam,2026-10-23,cirrus,canvas,3 of 3,cirrus,45,vivid
+bolton_summit_cam,2026-10-24,bluebird,clear,3 of 3,bluebird,2,none
+bolton_summit_cam,2026-10-25,bluebird,clear,ruling (medium),bluebird,10,some
+bolton_summit_cam,2026-10-26,haze,haze,3 of 3,haze,97,none
+bolton_summit_cam,2026-10-27,bluebird,clear,3 of 3,bluebird,5,none
+bolton_summit_cam,2026-10-28,breakup,breakup,ruling (medium),mid_broken,93,none
+bolton_summit_cam,2026-10-29,cirrus,canvas,ruling (medium),cirrus,28,some
+bolton_summit_cam,2026-10-30,breakup,breakup,3 of 3,breakup,82,some
+bolton_summit_cam,2026-10-31,mid_broken,canvas,ruling (medium),mid_broken,47,vivid
+bolton_summit_cam,2026-11-01,bluebird,clear,3 of 3,bluebird,4,none
+bolton_summit_cam,2026-11-02,cirrus,canvas,3 of 3,cirrus,32,some
+bolton_summit_cam,2026-11-03,cirrus,canvas,ruling (medium),cirrus,23,some
+bolton_summit_cam,2026-11-04,cirrus,canvas,ruling (medium),bluebird,22,some
+bolton_summit_cam,2026-11-05,breakup,breakup,ruling (medium),overcast,77,some
+bolton_summit_cam,2026-11-06,mid_broken,canvas,3 of 3,cirrus,42,some
+bolton_summit_cam,2026-11-07,haze,haze,ruling (high),haze,100,none
+bolton_summit_cam,2026-11-08,cirrus,canvas,3 of 3,cirrus,40,some
+bolton_summit_cam,2026-11-09,haze,haze,3 of 3,haze,65,none
+bolton_summit_cam,2026-11-10,breakup,breakup,3 of 3,haze,87,some
+bolton_summit_cam,2026-11-11,breakup,breakup,ruling (medium),cirrus,43,some
+bolton_summit_cam,2026-11-12,breakup,breakup,ruling (high),cirrus,72,some
+bolton_summit_cam,2026-11-13,overcast,grey,3 of 3,overcast,92,none
+bolton_summit_cam,2026-11-14,unusable,unusable,ruling (high),unusable,67,none
+bolton_summit_cam,2026-11-15,overcast,grey,3 of 3,overcast,100,none
+bolton_summit_cam,2026-11-16,bluebird,clear,3 of 3,bluebird,5,none
+bolton_summit_cam,2026-11-17,bluebird,clear,3 of 3,bluebird,9,some
+bolton_summit_cam,2026-11-18,mid_broken,canvas,ruling (medium),mid_broken,53,vivid
+bolton_summit_cam,2026-11-19,bluebird,clear,ruling (high),bluebird,7,none
+bolton_summit_cam,2026-11-20,bluebird,clear,3 of 3,bluebird,5,none
+bolton_summit_cam,2026-11-21,bluebird,clear,3 of 3,bluebird,5,none
+bolton_summit_cam,2026-11-22,cirrus,canvas,3 of 3,mid_broken,53,vivid
+bolton_summit_cam,2026-11-23,mid_broken,canvas,ruling (low),bluebird,23,vivid
+bolton_summit_cam,2026-11-24,bluebird,clear,3 of 3,bluebird,7,none
+bolton_summit_cam,2026-11-25,bluebird,clear,ruling (medium),bluebird,15,some
+bolton_summit_cam,2026-11-26,overcast,grey,ruling (low),overcast,68,none
+bolton_summit_cam,2026-11-27,haze,haze,3 of 3,haze,100,none
+bolton_summit_cam,2026-11-28,unusable,unusable,ruling (high),haze,67,none
+bolton_summit_cam,2026-11-29,breakup,breakup,ruling (low),haze,67,some
+bolton_summit_cam,2026-11-30,haze,haze,ruling (medium),haze,90,none
+bolton_summit_cam,2026-12-01,bluebird,clear,3 of 3,bluebird,8,none
+bolton_summit_cam,2026-12-02,bluebird,clear,3 of 3,bluebird,5,some
+bolton_summit_cam,2026-12-03,cirrus,canvas,ruling (medium),bluebird,23,some
+bolton_summit_cam,2026-12-04,cirrus,canvas,ruling (medium),cirrus,55,none
+bolton_summit_cam,2026-12-05,unusable,unusable,ruling (high),unusable,100,none
+bolton_summit_cam,2026-12-06,cirrus,canvas,ruling (medium),bluebird,45,some
+bolton_summit_cam,2026-12-07,cirrus,canvas,3 of 3,cirrus,43,some
+bolton_summit_cam,2026-12-08,mid_broken,canvas,3 of 3,mid_broken,50,none
+bolton_summit_cam,2026-12-09,overcast,grey,ruling (low),unusable,63,none
+bolton_summit_cam,2026-12-10,cirrus,canvas,ruling (low),bluebird,25,some
+bolton_summit_cam,2026-12-11,overcast,grey,3 of 3,mid_broken,87,none
+bolton_summit_cam,2026-12-12,breakup,breakup,ruling (low),haze,88,none
+bolton_summit_cam,2026-12-13,overcast,grey,ruling (low),overcast,80,none
+bolton_summit_cam,2026-12-14,haze,haze,3 of 3,haze,97,none
+bolton_summit_cam,2026-12-15,overcast,grey,3 of 3,overcast,90,none
+bolton_summit_cam,2026-12-17,cirrus,canvas,3 of 3,bluebird,25,some
+bolton_summit_cam,2026-12-18,haze,haze,ruling (low),overcast,63,none
+bolton_summit_cam,2026-12-19,haze,haze,3 of 3,haze,90,none
+bolton_summit_cam,2026-12-20,unusable,unusable,3 of 3,unusable,0,none
+bolton_summit_cam,2026-12-21,overcast,grey,ruling (medium),overcast,100,none
+bolton_summit_cam,2026-12-22,cirrus,canvas,ruling (medium),cirrus,33,some
+bolton_summit_cam,2026-12-23,haze,haze,3 of 3,haze,67,none
+bolton_summit_cam,2026-12-24,haze,haze,3 of 3,haze,100,none
+bolton_summit_cam,2026-12-25,overcast,grey,ruling (low),unusable,33,none
+bolton_summit_cam,2026-12-26,breakup,breakup,ruling (medium),overcast,85,some
+bolton_summit_cam,2026-12-27,cirrus,canvas,ruling (medium),cirrus,40,some
+btv_echo_cam,2025-05-17,breakup,breakup,3 of 3,breakup,87,some
+btv_echo_cam,2025-05-18,precip,grey,3 of 3,precip,100,none
+btv_echo_cam,2025-05-20,overcast,grey,3 of 3,overcast,97,none
+btv_echo_cam,2025-05-21,cirrus,canvas,ruling (medium),overcast,87,some
+btv_echo_cam,2025-05-22,overcast,grey,3 of 3,overcast,100,none
+btv_echo_cam,2025-05-26,breakup,breakup,3 of 3,mid_broken,70,vivid
+btv_echo_cam,2025-05-29,mid_broken,canvas,3 of 3,precip,67,vivid
+btv_echo_cam,2025-05-30,cirrus,canvas,ruling (low),overcast,92,some
+btv_echo_cam,2025-05-31,overcast,grey,3 of 3,overcast,100,none
+btv_echo_cam,2025-06-01,breakup,breakup,3 of 3,mid_broken,77,vivid
+btv_echo_cam,2025-06-02,bluebird,clear,3 of 3,bluebird,4,none
+btv_echo_cam,2025-06-03,haze,haze,3 of 3,haze,12,none
+btv_echo_cam,2025-06-04,haze,haze,ruling (medium),haze,2,none
+btv_echo_cam,2025-06-05,cirrus,canvas,3 of 3,cirrus,75,some
+btv_echo_cam,2025-06-09,breakup,breakup,ruling (low),overcast,85,some
+btv_echo_cam,2025-06-10,bluebird,clear,3 of 3,bluebird,6,none
+btv_echo_cam,2025-06-12,mid_broken,canvas,ruling (low),bluebird,18,some
+btv_echo_cam,2025-06-16,bluebird,clear,3 of 3,bluebird,7,none
+btv_echo_cam,2025-06-17,overcast,grey,3 of 3,breakup,97,none
+btv_echo_cam,2025-06-18,cirrus,canvas,ruling (medium),cirrus,83,some
+btv_echo_cam,2025-06-19,breakup,breakup,3 of 3,breakup,78,some
+btv_echo_cam,2025-06-20,bluebird,clear,3 of 3,bluebird,11,some
+btv_echo_cam,2025-06-24,breakup,breakup,ruling (high),haze,75,vivid
+btv_echo_cam,2025-06-25,bluebird,clear,ruling (medium),bluebird,18,some
+btv_echo_cam,2025-06-26,cirrus,canvas,ruling (medium),bluebird,14,none
+btv_echo_cam,2025-06-27,breakup,breakup,3 of 3,overcast,87,some
+btv_echo_cam,2025-06-28,cumulus,puffy,3 of 3,cumulus,52,vivid
+btv_echo_cam,2025-06-29,mid_broken,canvas,3 of 3,breakup,48,some
+btv_echo_cam,2025-07-02,cirrus,canvas,3 of 3,haze,32,vivid
+btv_echo_cam,2025-07-03,cirrus,canvas,3 of 3,cirrus,48,vivid
+btv_echo_cam,2025-07-08,mid_broken,canvas,3 of 3,mid_broken,45,vivid
+btv_echo_cam,2025-07-09,cirrus,canvas,3 of 3,cirrus,50,vivid
+btv_echo_cam,2025-07-10,towering,puffy,3 of 3,towering,63,some
+btv_echo_cam,2025-07-11,mid_broken,canvas,ruling (medium),mid_broken,62,some
+btv_echo_cam,2025-07-12,mid_broken,canvas,3 of 3,mid_broken,55,some
+btv_echo_cam,2025-07-13,breakup,breakup,ruling (low),haze,45,some
+btv_echo_cam,2025-07-14,cirrus,canvas,ruling (medium),bluebird,14,some
+btv_echo_cam,2025-07-15,haze,haze,ruling (medium),haze,7,none
+btv_echo_cam,2025-07-16,mid_broken,canvas,ruling (high),cumulus,37,vivid
+btv_echo_cam,2025-07-17,breakup,breakup,3 of 3,breakup,78,vivid
+btv_echo_cam,2025-08-10,mid_broken,canvas,3 of 3,mid_broken,45,vivid
+btv_echo_cam,2025-08-11,bluebird,clear,3 of 3,bluebird,3,none
+btv_echo_cam,2025-08-13,cirrus,canvas,3 of 3,breakup,57,vivid
+btv_echo_cam,2025-08-14,bluebird,clear,3 of 3,bluebird,4,none
+btv_echo_cam,2025-08-15,bluebird,clear,ruling (high),bluebird,21,none
+btv_echo_cam,2025-08-16,bluebird,clear,3 of 3,bluebird,7,none
+btv_echo_cam,2025-08-17,breakup,breakup,3 of 3,breakup,73,vivid
+btv_echo_cam,2025-08-18,cirrus,canvas,3 of 3,cirrus,65,some
+btv_echo_cam,2025-09-19,bluebird,clear,3 of 3,bluebird,0,none
+btv_echo_cam,2025-09-20,cirrus,canvas,3 of 3,bluebird,23,vivid
+btv_echo_cam,2025-09-21,cirrus,canvas,ruling (medium),bluebird,8,none
+btv_echo_cam,2025-09-22,mid_broken,canvas,3 of 3,mid_broken,70,vivid
+btv_echo_cam,2025-09-26,cumulus,puffy,3 of 3,cumulus,30,some
+btv_echo_cam,2025-09-27,cirrus,canvas,3 of 3,mid_broken,73,vivid
+btv_echo_cam,2025-09-28,bluebird,clear,3 of 3,bluebird,1,none
+btv_echo_cam,2025-10-05,bluebird,clear,3 of 3,bluebird,4,none
+btv_echo_cam,2025-10-07,precip,grey,3 of 3,precip,98,none
+btv_echo_cam,2025-10-08,breakup,breakup,3 of 3,mid_broken,78,some
+btv_echo_cam,2025-10-10,cirrus,canvas,3 of 3,cirrus,43,vivid
+btv_echo_cam,2025-10-11,bluebird,clear,ruling (high),bluebird,19,none
+btv_echo_cam,2025-10-12,mid_broken,canvas,3 of 3,mid_broken,72,vivid
+btv_echo_cam,2025-10-13,overcast,grey,ruling (high),overcast,93,none
+btv_echo_cam,2025-10-16,bluebird,clear,3 of 3,bluebird,4,none
+btv_echo_cam,2025-10-17,cirrus,canvas,3 of 3,cirrus,40,some
+btv_echo_cam,2025-10-18,mid_broken,canvas,3 of 3,cirrus,57,some
+btv_echo_cam,2025-10-21,breakup,breakup,3 of 3,mid_broken,83,some
+btv_echo_cam,2025-10-27,breakup,breakup,ruling (high),mid_broken,82,vivid
+btv_echo_cam,2025-10-30,overcast,grey,3 of 3,overcast,92,none
+btv_echo_cam,2025-10-31,overcast,grey,3 of 3,overcast,97,none
+btv_echo_cam,2025-11-01,overcast,grey,3 of 3,overcast,95,some
+btv_echo_cam,2025-11-02,cumulus,puffy,ruling (medium),bluebird,13,some
+btv_echo_cam,2025-11-06,breakup,breakup,3 of 3,breakup,83,vivid
+btv_echo_cam,2025-11-08,bluebird,clear,3 of 3,bluebird,8,some
+btv_echo_cam,2025-11-09,overcast,grey,3 of 3,overcast,100,none
+btv_echo_cam,2025-11-10,precip,grey,ruling (medium),haze,93,none
+btv_echo_cam,2025-11-11,breakup,breakup,3 of 3,overcast,87,some
+btv_echo_cam,2025-11-12,overcast,grey,3 of 3,overcast,98,none
+btv_echo_cam,2025-11-14,overcast,grey,3 of 3,overcast,98,none
+btv_echo_cam,2025-11-15,cirrus,canvas,ruling (low),overcast,80,none
+btv_echo_cam,2025-11-16,precip,grey,3 of 3,breakup,95,some
+btv_echo_cam,2025-11-18,cumulus,puffy,ruling (low),bluebird,40,some
+btv_echo_cam,2025-11-20,cirrus,canvas,3 of 3,bluebird,18,some
+btv_echo_cam,2025-11-21,overcast,grey,3 of 3,overcast,98,none
+btv_echo_cam,2025-11-22,mid_broken,canvas,3 of 3,cumulus,43,some
+btv_echo_cam,2025-12-02,overcast,grey,3 of 3,overcast,100,none
+btv_echo_cam,2025-12-03,breakup,breakup,ruling (high),mid_broken,70,some
+btv_echo_cam,2025-12-04,breakup,breakup,ruling (low),overcast,65,some
+btv_echo_cam,2025-12-05,cirrus,canvas,ruling (medium),cirrus,73,some
+btv_echo_cam,2025-12-06,overcast,grey,3 of 3,overcast,100,none
+btv_echo_cam,2025-12-07,overcast,grey,3 of 3,overcast,100,none
+btv_echo_cam,2025-12-09,breakup,breakup,ruling (medium),overcast,88,some
+btv_echo_cam,2025-12-11,breakup,breakup,3 of 3,overcast,80,vivid
+btv_echo_cam,2025-12-12,breakup,breakup,ruling (high),breakup,68,vivid
+btv_echo_cam,2025-12-13,breakup,breakup,3 of 3,breakup,85,some
+btv_echo_cam,2025-12-14,cumulus,puffy,ruling (medium),breakup,48,some
+btv_echo_cam,2025-12-15,breakup,breakup,3 of 3,breakup,78,vivid
+btv_echo_cam,2025-12-16,cirrus,canvas,3 of 3,cirrus,52,some
+btv_echo_cam,2025-12-17,breakup,breakup,ruling (medium),overcast,90,some
+btv_echo_cam,2025-12-18,cirrus,canvas,3 of 3,cirrus,58,vivid
+btv_echo_cam,2025-12-22,precip,grey,ruling (medium),haze,90,none
+btv_echo_cam,2025-12-23,precip,grey,3 of 3,haze,100,none
+btv_echo_cam,2025-12-26,overcast,grey,3 of 3,overcast,97,none
+btv_echo_cam,2025-12-27,breakup,breakup,ruling (high),mid_broken,62,some
+btv_echo_cam,2025-12-28,cirrus,canvas,ruling (low),cirrus,95,none
+btv_echo_cam,2025-12-29,breakup,breakup,3 of 3,haze,80,vivid
+btv_echo_cam,2025-12-30,breakup,breakup,3 of 3,mid_broken,77,some
+btv_echo_cam,2025-12-31,overcast,grey,3 of 3,overcast,90,none
+btv_echo_cam,2026-01-01,cirrus,canvas,3 of 3,cirrus,22,some
+btv_echo_cam,2026-01-02,breakup,breakup,3 of 3,mid_broken,73,vivid
+btv_echo_cam,2026-01-03,overcast,grey,ruling (high),overcast,67,none
+btv_echo_cam,2026-01-05,overcast,grey,ruling (medium),overcast,87,none
+btv_echo_cam,2026-01-07,precip,grey,3 of 3,overcast,95,none
+btv_echo_cam,2026-01-08,cirrus,canvas,3 of 3,unusable,50,vivid
+btv_echo_cam,2026-01-09,breakup,breakup,3 of 3,overcast,83,some
+btv_echo_cam,2026-01-10,breakup,breakup,ruling (low),overcast,85,some
+btv_echo_cam,2026-01-12,overcast,grey,ruling (medium),overcast,92,some
+btv_echo_cam,2026-01-14,overcast,grey,3 of 3,overcast,95,none
+btv_echo_cam,2026-01-20,mid_broken,canvas,ruling (medium),cumulus,42,some
+btv_echo_cam,2026-01-21,overcast,grey,ruling (high),overcast,67,none
+btv_echo_cam,2026-01-22,mid_broken,canvas,3 of 3,mid_broken,45,vivid
+btv_echo_cam,2026-01-23,mid_broken,canvas,ruling (medium),breakup,80,some
+btv_echo_cam,2026-01-24,bluebird,clear,3 of 3,bluebird,3,none
+btv_echo_cam,2026-01-25,precip,grey,3 of 3,precip,100,none
+btv_echo_cam,2026-01-27,overcast,grey,3 of 3,overcast,100,none
+btv_echo_cam,2026-01-30,cirrus,canvas,3 of 3,breakup,72,vivid
+btv_echo_cam,2026-02-01,bluebird,clear,3 of 3,haze,4,none
+btv_echo_cam,2026-02-05,cirrus,canvas,3 of 3,cirrus,33,some
+btv_echo_cam,2026-02-06,cirrus,canvas,3 of 3,overcast,77,some
+btv_echo_cam,2026-02-07,cirrus,canvas,3 of 3,bluebird,33,vivid
+btv_echo_cam,2026-02-08,bluebird,clear,3 of 3,bluebird,4,none
+btv_echo_cam,2026-02-10,precip,grey,3 of 3,precip,100,none
+btv_echo_cam,2026-02-11,overcast,grey,3 of 3,overcast,100,none
+btv_echo_cam,2026-02-13,cirrus,canvas,3 of 3,cirrus,75,some
+btv_echo_cam,2026-02-14,cumulus,puffy,ruling (medium),cumulus,35,some
+btv_echo_cam,2026-02-15,cirrus,canvas,ruling (low),overcast,83,none
+btv_echo_cam,2026-02-16,cirrus,canvas,ruling (medium),mid_broken,57,some
+btv_echo_cam,2026-02-20,precip,grey,3 of 3,precip,100,none
+btv_echo_cam,2026-02-21,overcast,grey,3 of 3,overcast,98,none
+btv_echo_cam,2026-02-22,overcast,grey,ruling (medium),overcast,93,none
+btv_echo_cam,2026-02-23,breakup,breakup,3 of 3,overcast,90,some
+btv_echo_cam,2026-02-24,overcast,grey,ruling (low),mid_broken,73,none
+btv_echo_cam,2026-02-25,overcast,grey,ruling (medium),overcast,67,none
+btv_echo_cam,2026-02-27,overcast,grey,ruling (high),overcast,93,some
+btv_echo_cam,2026-02-28,cirrus,canvas,3 of 3,bluebird,28,some
+btv_echo_cam,2026-03-01,bluebird,clear,3 of 3,bluebird,4,none
+btv_echo_cam,2026-03-02,bluebird,clear,3 of 3,bluebird,4,none
+btv_echo_cam,2026-03-03,overcast,grey,3 of 3,overcast,98,none
+btv_echo_cam,2026-03-04,cirrus,canvas,ruling (medium),bluebird,11,some
+btv_echo_cam,2026-03-05,breakup,breakup,3 of 3,overcast,88,some
+btv_echo_cam,2026-03-06,overcast,grey,3 of 3,overcast,95,some
+btv_echo_cam,2026-03-07,overcast,grey,ruling (medium),overcast,88,none
+btv_echo_cam,2026-03-08,bluebird,clear,3 of 3,bluebird,8,some
+btv_echo_cam,2026-03-09,cirrus,canvas,ruling (medium),bluebird,12,none
+btv_echo_cam,2026-03-10,mid_broken,canvas,ruling (medium),cumulus,72,some
+btv_echo_cam,2026-03-11,precip,grey,3 of 3,precip,98,none
+btv_echo_cam,2026-03-12,breakup,breakup,3 of 3,breakup,82,vivid
+btv_echo_cam,2026-03-13,overcast,grey,3 of 3,overcast,98,none
+btv_echo_cam,2026-03-14,mid_broken,canvas,ruling (medium),overcast,70,vivid
+btv_echo_cam,2026-03-15,overcast,grey,3 of 3,overcast,98,none
+btv_echo_cam,2026-03-16,overcast,grey,3 of 3,overcast,97,none
+btv_echo_cam,2026-03-17,breakup,breakup,ruling (medium),cumulus,75,vivid
+btv_echo_cam,2026-03-18,breakup,breakup,3 of 3,breakup,85,some
+btv_echo_cam,2026-03-19,overcast,grey,3 of 3,overcast,100,none
+btv_echo_cam,2026-03-20,precip,grey,ruling (high),haze,100,none
+btv_echo_cam,2026-03-21,cirrus,canvas,ruling (medium),breakup,90,none
+btv_echo_cam,2026-03-22,overcast,grey,3 of 3,overcast,98,none
+btv_echo_cam,2026-03-23,overcast,grey,ruling (high),overcast,88,none
+btv_echo_cam,2026-03-24,cirrus,canvas,ruling (low),mid_broken,83,some
+btv_echo_cam,2026-03-26,overcast,grey,3 of 3,overcast,97,none
+btv_echo_cam,2026-03-27,bluebird,clear,3 of 3,bluebird,2,none
+btv_echo_cam,2026-03-28,mid_broken,canvas,ruling (medium),mid_broken,43,some
+btv_echo_cam,2026-03-29,mid_broken,canvas,3 of 3,mid_broken,63,some
+btv_echo_cam,2026-03-30,mid_broken,canvas,ruling (medium),mid_broken,57,vivid
+btv_echo_cam,2026-04-02,precip,grey,ruling (medium),overcast,60,none
+btv_echo_cam,2026-04-03,mid_broken,canvas,3 of 3,mid_broken,75,some
+btv_echo_cam,2026-04-04,overcast,grey,3 of 3,overcast,97,none
+btv_echo_cam,2026-04-05,breakup,breakup,3 of 3,overcast,83,some
+btv_echo_cam,2026-04-06,breakup,breakup,3 of 3,breakup,77,vivid
+btv_echo_cam,2026-04-07,overcast,grey,3 of 3,overcast,97,none
+btv_echo_cam,2026-04-09,mid_broken,canvas,3 of 3,cumulus,63,vivid
+btv_echo_cam,2026-04-10,precip,grey,ruling (medium),precip,97,some
+btv_echo_cam,2026-04-11,mid_broken,canvas,3 of 3,mid_broken,62,vivid
+btv_echo_cam,2026-04-12,precip,grey,ruling (medium),overcast,97,none
+btv_echo_cam,2026-04-13,overcast,grey,3 of 3,overcast,98,none
+btv_echo_cam,2026-04-14,haze,haze,3 of 3,haze,60,none
+btv_echo_cam,2026-04-17,cirrus,canvas,3 of 3,bluebird,17,some
+btv_echo_cam,2026-04-18,breakup,breakup,3 of 3,breakup,85,some
+btv_echo_cam,2026-04-19,breakup,breakup,ruling (high),breakup,73,some
+btv_echo_cam,2026-04-20,cumulus,puffy,ruling (medium),cumulus,25,some
+btv_echo_cam,2026-04-21,breakup,breakup,ruling (medium),overcast,80,some
+btv_echo_cam,2026-04-22,breakup,breakup,ruling (medium),overcast,77,some
+btv_echo_cam,2026-04-23,unusable,unusable,3 of 3,unusable,0,none
+btv_echo_cam,2026-04-26,bluebird,clear,3 of 3,bluebird,2,none
+btv_echo_cam,2026-04-27,bluebird,clear,3 of 3,cirrus,5,none
+btv_echo_cam,2026-04-28,breakup,breakup,ruling (medium),mid_broken,52,vivid
+btv_echo_cam,2026-04-29,breakup,breakup,ruling (low),mid_broken,73,some
+btv_echo_cam,2026-04-30,overcast,grey,ruling (medium),breakup,65,some
+btv_echo_cam,2026-05-01,breakup,breakup,3 of 3,breakup,87,some
+btv_echo_cam,2026-05-02,overcast,grey,3 of 3,overcast,98,none
+btv_echo_cam,2026-05-03,cirrus,canvas,ruling (low),cumulus,25,some
+btv_echo_cam,2026-05-04,cirrus,canvas,ruling (high),cumulus,38,some
+btv_echo_cam,2026-05-05,mid_broken,canvas,3 of 3,overcast,72,some
+btv_echo_cam,2026-05-07,mid_broken,canvas,3 of 3,mid_broken,70,vivid
+btv_echo_cam,2026-05-08,breakup,breakup,3 of 3,breakup,85,some
+btv_echo_cam,2026-05-09,breakup,breakup,3 of 3,breakup,85,vivid
+btv_echo_cam,2026-05-10,mid_broken,canvas,ruling (medium),mid_broken,67,vivid
+btv_echo_cam,2026-05-11,mid_broken,canvas,ruling (high),mid_broken,47,some
+btv_echo_cam,2026-05-12,cirrus,canvas,3 of 3,cirrus,50,some
+btv_echo_cam,2026-05-13,breakup,breakup,ruling (medium),breakup,70,vivid
+btv_echo_cam,2026-05-14,precip,grey,3 of 3,precip,97,none
+btv_echo_cam,2026-05-16,breakup,breakup,ruling (medium),overcast,73,vivid
+btv_echo_cam,2026-05-17,cirrus,canvas,3 of 3,mid_broken,48,vivid
+btv_echo_cam,2026-05-18,bluebird,clear,ruling (medium),bluebird,8,some
+btv_echo_cam,2026-05-19,cumulus,puffy,3 of 3,bluebird,25,vivid
+btv_echo_cam,2026-05-20,cirrus,canvas,3 of 3,bluebird,40,some
+btv_echo_cam,2026-05-21,cirrus,canvas,ruling (medium),bluebird,9,none
+btv_echo_cam,2026-05-22,cirrus,canvas,ruling (high),cirrus,23,some
+btv_echo_cam,2026-05-23,overcast,grey,3 of 3,overcast,97,none
+btv_echo_cam,2026-05-24,breakup,breakup,ruling (medium),unusable,90,none
+btv_echo_cam,2026-05-25,cirrus,canvas,3 of 3,cirrus,20,some
+btv_echo_cam,2026-05-26,cirrus,canvas,ruling (medium),cirrus,31,some
+btv_echo_cam,2026-05-27,mid_broken,canvas,ruling (medium),mid_broken,68,vivid
+btv_echo_cam,2026-05-28,mid_broken,canvas,ruling (high),mid_broken,68,some
+btv_echo_cam,2026-05-29,overcast,grey,3 of 3,overcast,100,none
+btv_echo_cam,2026-05-30,bluebird,clear,ruling (high),cirrus,26,vivid
+btv_echo_cam,2026-05-31,breakup,breakup,3 of 3,breakup,75,some
+btv_echo_cam,2026-06-01,bluebird,clear,3 of 3,bluebird,5,none
+btv_echo_cam,2026-06-02,cirrus,canvas,3 of 3,cirrus,38,vivid
+btv_echo_cam,2026-06-03,cirrus,canvas,ruling (high),bluebird,53,some
+btv_echo_cam,2026-06-04,cirrus,canvas,3 of 3,bluebird,23,some
+btv_echo_cam,2026-06-05,cirrus,canvas,3 of 3,cirrus,58,some
+btv_echo_cam,2026-06-06,breakup,breakup,ruling (medium),towering,85,some
+btv_echo_cam,2026-06-07,bluebird,clear,3 of 3,cumulus,7,some
+btv_echo_cam,2026-06-08,bluebird,clear,ruling (high),bluebird,18,none
+btv_echo_cam,2026-06-09,cirrus,canvas,3 of 3,cirrus,35,some
+btv_echo_cam,2026-06-10,breakup,breakup,ruling (medium),overcast,83,some
+btv_echo_cam,2026-06-11,breakup,breakup,3 of 3,breakup,78,vivid
+btv_echo_cam,2026-06-12,cirrus,canvas,3 of 3,unusable,48,vivid
+btv_echo_cam,2026-06-13,cirrus,canvas,3 of 3,cumulus,45,some
+btv_echo_cam,2026-06-20,breakup,breakup,ruling (medium),mid_broken,70,some
+btv_echo_cam,2026-06-21,mid_broken,canvas,3 of 3,mid_broken,48,vivid
+btv_echo_cam,2026-06-22,breakup,breakup,ruling (high),overcast,65,vivid
+btv_echo_cam,2026-06-23,cirrus,canvas,3 of 3,cirrus,40,some
+btv_echo_cam,2026-06-24,cirrus,canvas,3 of 3,cirrus,55,vivid
+btv_echo_cam,2026-06-25,breakup,breakup,ruling (medium),overcast,73,some
+btv_echo_cam,2026-06-26,cumulus,puffy,3 of 3,bluebird,23,vivid
+btv_echo_cam,2026-06-27,mid_broken,canvas,ruling (low),bluebird,13,some
+btv_echo_cam,2026-06-28,bluebird,clear,3 of 3,bluebird,3,none
+btv_echo_cam,2026-06-29,cirrus,canvas,3 of 3,cirrus,47,some
+btv_echo_cam,2026-06-30,overcast,grey,3 of 3,overcast,95,none
+btv_echo_cam,2026-07-01,breakup,breakup,ruling (medium),overcast,92,some
+btv_echo_cam,2026-07-02,cirrus,canvas,3 of 3,cirrus,30,some
+btv_echo_cam,2026-07-03,mid_broken,canvas,ruling (low),breakup,62,vivid
+btv_echo_cam,2026-07-07,bluebird,clear,3 of 3,bluebird,7,none
+btv_echo_cam,2026-07-08,mid_broken,canvas,3 of 3,breakup,38,some
+btv_echo_cam,2026-07-09,precip,grey,ruling (medium),haze,78,some
+btv_echo_cam,2026-07-10,bluebird,clear,3 of 3,bluebird,5,none
+btv_echo_cam,2026-07-12,cirrus,canvas,3 of 3,cirrus,53,vivid
+btv_echo_cam,2026-07-13,mid_broken,canvas,3 of 3,overcast,52,some
+btv_echo_cam,2026-07-14,haze,haze,ruling (medium),mid_broken,42,some
+btv_echo_cam,2026-07-15,bluebird,clear,ruling (high),bluebird,26,none
+btv_echo_cam,2026-07-16,bluebird,clear,3 of 3,bluebird,4,none
+btv_echo_cam,2026-07-17,cirrus,canvas,3 of 3,cirrus,37,vivid
+btv_echo_cam,2026-07-18,overcast,grey,ruling (medium),overcast,67,none
+btv_echo_cam,2026-07-20,cirrus,canvas,ruling (medium),mid_broken,77,some
+btv_echo_cam,2026-07-21,overcast,grey,3 of 3,overcast,97,none
+btv_echo_cam,2026-07-23,bluebird,clear,3 of 3,bluebird,4,none
+btv_echo_cam,2026-07-24,bluebird,clear,3 of 3,bluebird,2,none
+btv_echo_cam,2026-07-27,mid_broken,canvas,ruling (low),cirrus,63,some
+btv_echo_cam,2026-07-29,overcast,grey,ruling (high),overcast,77,none
+btv_echo_cam,2026-07-30,cumulus,puffy,ruling (low),mid_broken,50,some
+btv_echo_cam,2026-07-31,cirrus,canvas,3 of 3,cirrus,35,some
+btv_echo_cam,2026-08-01,cirrus,canvas,3 of 3,mid_broken,65,some
+btv_echo_cam,2026-08-02,overcast,grey,ruling (medium),overcast,87,none
+btv_echo_cam,2026-08-03,bluebird,clear,3 of 3,cirrus,4,none
+btv_echo_cam,2026-08-04,bluebird,clear,ruling (high),bluebird,15,none
+btv_echo_cam,2026-08-05,mid_broken,canvas,3 of 3,bluebird,45,vivid
+btv_echo_cam,2026-08-06,breakup,breakup,ruling (low),breakup,73,some
+btv_echo_cam,2026-08-07,overcast,grey,ruling (medium),overcast,92,none
+btv_echo_cam,2026-08-08,cirrus,canvas,3 of 3,mid_broken,35,vivid
+btv_echo_cam,2026-08-09,cirrus,canvas,3 of 3,cumulus,38,some
+btv_echo_cam,2026-08-10,breakup,breakup,ruling (medium),mid_broken,65,vivid
+btv_echo_cam,2026-08-11,mid_broken,canvas,3 of 3,mid_broken,48,vivid
+btv_echo_cam,2026-08-13,cirrus,canvas,3 of 3,cirrus,47,vivid
+btv_echo_cam,2026-08-14,bluebird,clear,ruling (medium),cumulus,17,some
+btv_echo_cam,2026-08-15,bluebird,clear,3 of 3,bluebird,5,none
+btv_echo_cam,2026-08-16,overcast,grey,3 of 3,overcast,98,none
+btv_echo_cam,2026-08-17,mid_broken,canvas,3 of 3,cirrus,50,vivid
+btv_echo_cam,2026-08-18,cirrus,canvas,3 of 3,cirrus,55,vivid
+btv_echo_cam,2026-08-19,cumulus,puffy,ruling (medium),mid_broken,50,vivid
+btv_echo_cam,2026-08-20,cirrus,canvas,3 of 3,haze,58,vivid
+btv_echo_cam,2026-08-21,bluebird,clear,3 of 3,bluebird,4,none
+btv_echo_cam,2026-08-22,cumulus,puffy,ruling (medium),cumulus,40,some
+btv_echo_cam,2026-08-23,mid_broken,canvas,ruling (medium),bluebird,12,some
+btv_echo_cam,2026-08-26,cirrus,canvas,3 of 3,bluebird,47,vivid
+btv_echo_cam,2026-08-27,mid_broken,canvas,3 of 3,mid_broken,53,some
+btv_echo_cam,2026-08-28,mid_broken,canvas,3 of 3,mid_broken,58,vivid
+btv_echo_cam,2026-08-29,cirrus,canvas,ruling (low),cumulus,12,some
+btv_echo_cam,2026-08-30,breakup,breakup,ruling (medium),breakup,55,some
+btv_echo_cam,2026-09-01,breakup,breakup,ruling (low),overcast,88,some
+btv_echo_cam,2026-09-02,breakup,breakup,ruling (low),cirrus,70,some
+btv_echo_cam,2026-09-03,mid_broken,canvas,ruling (medium),cirrus,48,vivid
+btv_echo_cam,2026-09-04,mid_broken,canvas,ruling (medium),mid_broken,75,vivid
+btv_echo_cam,2026-09-05,overcast,grey,3 of 3,mid_broken,92,some
+btv_echo_cam,2026-09-06,bluebird,clear,3 of 3,bluebird,6,none
+btv_echo_cam,2026-09-07,cirrus,canvas,3 of 3,cirrus,50,vivid
+btv_echo_cam,2026-09-08,cirrus,canvas,3 of 3,bluebird,27,some
+btv_echo_cam,2026-09-09,precip,grey,ruling (medium),overcast,92,none
+btv_echo_cam,2026-09-10,cirrus,canvas,3 of 3,mid_broken,65,vivid
+btv_echo_cam,2026-09-11,bluebird,clear,3 of 3,bluebird,2,none
+btv_echo_cam,2026-09-15,breakup,breakup,ruling (medium),overcast,72,some
+btv_echo_cam,2026-09-16,cirrus,canvas,3 of 3,cirrus,55,vivid
+btv_echo_cam,2026-09-17,breakup,breakup,ruling (medium),overcast,87,some
+btv_echo_cam,2026-09-18,cirrus,canvas,ruling (high),cirrus,27,vivid
+btv_echo_cam,2026-09-19,bluebird,clear,3 of 3,bluebird,5,none
+btv_echo_cam,2026-09-20,overcast,grey,3 of 3,overcast,97,none
+btv_echo_cam,2026-09-21,breakup,breakup,3 of 3,cirrus,77,some
+btv_echo_cam,2026-09-22,bluebird,clear,3 of 3,cirrus,7,none
+btv_echo_cam,2026-09-23,bluebird,clear,3 of 3,bluebird,3,none
+btv_echo_cam,2026-09-24,bluebird,clear,3 of 3,bluebird,3,none
+btv_echo_cam,2026-09-25,cirrus,canvas,3 of 3,cirrus,33,some
+btv_echo_cam,2026-09-26,mid_broken,canvas,3 of 3,mid_broken,60,vivid
+btv_echo_cam,2026-09-27,breakup,breakup,ruling (low),overcast,90,some
+btv_echo_cam,2026-10-06,bluebird,clear,3 of 3,bluebird,8,none
+btv_echo_cam,2026-10-08,cumulus,puffy,ruling (medium),cumulus,57,some
+btv_echo_cam,2026-10-09,breakup,breakup,ruling (high),overcast,57,some
+btv_echo_cam,2026-10-10,cirrus,canvas,3 of 3,cirrus,60,vivid
+btv_echo_cam,2026-10-11,breakup,breakup,ruling (medium),overcast,93,some
+btv_echo_cam,2026-10-19,bluebird,clear,3 of 3,bluebird,3,none
+btv_echo_cam,2026-10-21,bluebird,clear,3 of 3,bluebird,2,none
+btv_echo_cam,2026-10-24,bluebird,clear,3 of 3,bluebird,1,none
+btv_echo_cam,2026-10-25,cirrus,canvas,3 of 3,bluebird,23,vivid
+btv_echo_cam,2026-10-26,breakup,breakup,3 of 3,overcast,88,some
+btv_echo_cam,2026-10-27,bluebird,clear,3 of 3,bluebird,1,none
+btv_echo_cam,2026-10-28,mid_broken,canvas,ruling (low),mid_broken,75,some
+btv_echo_cam,2026-10-29,unusable,unusable,ruling (high),unusable,27,none
+btv_echo_cam,2026-10-30,breakup,breakup,3 of 3,overcast,80,some
+btv_echo_cam,2026-10-31,breakup,breakup,ruling (medium),overcast,77,none
+btv_echo_cam,2026-11-02,cirrus,canvas,3 of 3,cirrus,68,some
+btv_echo_cam,2026-11-03,breakup,breakup,ruling (low),mid_broken,88,some
+btv_echo_cam,2026-11-04,cirrus,canvas,3 of 3,cirrus,23,vivid
+btv_echo_cam,2026-11-05,mid_broken,canvas,ruling (medium),cumulus,52,some
+btv_echo_cam,2026-11-06,mid_broken,canvas,ruling (medium),mid_broken,85,some
+btv_echo_cam,2026-11-07,overcast,grey,3 of 3,unusable,97,none
+btv_echo_cam,2026-11-09,breakup,breakup,ruling (low),mid_broken,92,none
+btv_echo_cam,2026-11-10,breakup,breakup,3 of 3,breakup,75,some
+btv_echo_cam,2026-11-11,overcast,grey,ruling (medium),overcast,92,some
+btv_echo_cam,2026-11-12,breakup,breakup,ruling (medium),overcast,77,some
+btv_echo_cam,2026-11-13,breakup,breakup,3 of 3,overcast,93,some
+btv_echo_cam,2026-11-14,precip,grey,ruling (medium),precip,85,some
+btv_echo_cam,2026-11-15,breakup,breakup,ruling (medium),overcast,90,none
+btv_echo_cam,2026-11-16,cirrus,canvas,ruling (medium),cirrus,19,some
+btv_echo_cam,2026-11-17,mid_broken,canvas,ruling (high),bluebird,47,none
+btv_echo_cam,2026-11-18,cirrus,canvas,3 of 3,cirrus,30,vivid
+btv_echo_cam,2026-11-19,bluebird,clear,3 of 3,bluebird,5,none
+btv_echo_cam,2026-11-20,bluebird,clear,3 of 3,bluebird,6,some
+btv_echo_cam,2026-11-23,cumulus,puffy,ruling (medium),cumulus,50,vivid
+btv_echo_cam,2026-11-24,bluebird,clear,ruling (high),bluebird,14,some
+btv_echo_cam,2026-11-25,cirrus,canvas,3 of 3,bluebird,22,some
+btv_echo_cam,2026-11-27,precip,grey,3 of 3,precip,100,none
+btv_echo_cam,2026-11-28,overcast,grey,3 of 3,overcast,100,none
+btv_echo_cam,2026-11-29,breakup,breakup,ruling (low),overcast,72,some
+btv_echo_cam,2026-11-30,breakup,breakup,3 of 3,breakup,80,some
+btv_echo_cam,2026-12-01,cirrus,canvas,ruling (medium),unusable,50,some
+btv_echo_cam,2026-12-02,bluebird,clear,3 of 3,mid_broken,5,some
+btv_echo_cam,2026-12-03,cirrus,canvas,3 of 3,cirrus,55,vivid
+btv_echo_cam,2026-12-04,cirrus,canvas,3 of 3,overcast,72,none
+btv_echo_cam,2026-12-05,overcast,grey,3 of 3,overcast,100,none
+btv_echo_cam,2026-12-06,cirrus,canvas,3 of 3,mid_broken,77,none
+btv_echo_cam,2026-12-07,mid_broken,canvas,ruling (low),cumulus,57,some
+btv_echo_cam,2026-12-08,mid_broken,canvas,3 of 3,mid_broken,60,some
+btv_echo_cam,2026-12-09,breakup,breakup,3 of 3,overcast,83,some
+btv_echo_cam,2026-12-10,cirrus,canvas,ruling (low),bluebird,12,none
+btv_echo_cam,2026-12-11,breakup,breakup,ruling (medium),unusable,92,some
+btv_echo_cam,2026-12-12,overcast,grey,3 of 3,overcast,98,none
+btv_echo_cam,2026-12-13,overcast,grey,3 of 3,overcast,98,none
+btv_echo_cam,2026-12-14,overcast,grey,3 of 3,overcast,100,none
+btv_echo_cam,2026-12-17,bluebird,clear,ruling (medium),unusable,20,some
+btv_echo_cam,2026-12-18,overcast,grey,ruling (medium),bluebird,62,some
+btv_echo_cam,2026-12-19,overcast,grey,3 of 3,overcast,97,none
+btv_echo_cam,2026-12-20,overcast,grey,3 of 3,overcast,97,none
+btv_echo_cam,2026-12-21,breakup,breakup,3 of 3,breakup,83,some
+btv_echo_cam,2026-12-22,mid_broken,canvas,ruling (medium),breakup,65,vivid
+btv_echo_cam,2026-12-23,overcast,grey,3 of 3,overcast,100,none
+btv_echo_cam,2026-12-26,cirrus,canvas,3 of 3,cirrus,70,some
+btv_echo_cam,2026-12-27,cirrus,canvas,ruling (high),unusable,40,vivid
+wcax_tower_sunrise,2026-08-26,mid_broken,canvas,ruling (medium),unusable,65,some
+wcax_tower_sunrise,2026-08-27,cirrus,canvas,3 of 3,unusable,65,vivid
+wcax_tower_sunrise,2026-08-28,breakup,breakup,ruling (high),unusable,45,some
+wcax_tower_sunrise,2026-08-29,mid_broken,canvas,ruling (medium),unusable,33,some
+wcax_tower_sunrise,2026-08-30,breakup,breakup,ruling (low),unusable,63,some
+wcax_tower_sunrise,2026-08-31,haze,haze,3 of 3,unusable,63,none
+wcax_tower_sunrise,2026-09-01,breakup,breakup,3 of 3,unusable,80,vivid
+wcax_tower_sunrise,2026-09-02,breakup,breakup,ruling (medium),unusable,80,some
+wcax_tower_sunrise,2026-09-03,mid_broken,canvas,3 of 3,unusable,60,some
+wcax_tower_sunrise,2026-09-04,mid_broken,canvas,ruling (medium),unusable,50,some
+wcax_tower_sunrise,2026-09-05,overcast,grey,3 of 3,unusable,93,none
+wcax_tower_sunrise,2026-09-06,overcast,grey,3 of 3,unusable,95,some
+wcax_tower_sunrise,2026-09-07,bluebird,clear,3 of 3,unusable,5,none
+wcax_tower_sunrise,2026-09-08,breakup,breakup,ruling (high),unusable,67,some
+wcax_tower_sunrise,2026-09-09,cirrus,canvas,3 of 3,unusable,70,vivid
+wcax_tower_sunrise,2026-09-10,mid_broken,canvas,3 of 3,unusable,43,vivid
+wcax_tower_sunrise,2026-09-11,bluebird,clear,3 of 3,unusable,10,some
+wcax_tower_sunrise,2026-09-12,bluebird,clear,3 of 3,unusable,3,none
+wcax_tower_sunrise,2026-09-13,precip,grey,ruling (high),unusable,80,none
+wcax_tower_sunrise,2026-09-14,breakup,breakup,3 of 3,unusable,70,some
+wcax_tower_sunrise,2026-09-15,bluebird,clear,ruling (high),unusable,22,none
+wcax_tower_sunrise,2026-09-16,breakup,breakup,3 of 3,unusable,87,some
+wcax_tower_sunrise,2026-09-17,breakup,breakup,3 of 3,unusable,80,some
+wcax_tower_sunrise,2026-09-18,mid_broken,canvas,ruling (medium),unusable,45,vivid
+wcax_tower_sunrise,2026-09-19,cumulus,puffy,ruling (high),unusable,17,some
+wcax_tower_sunrise,2026-09-20,overcast,grey,ruling (medium),unusable,88,none
+wcax_tower_sunrise,2026-09-21,breakup,breakup,ruling (low),unusable,93,none
+wcax_tower_sunrise,2026-09-22,mid_broken,canvas,3 of 3,unusable,48,vivid
+wcax_tower_sunrise,2026-09-23,bluebird,clear,3 of 3,unusable,3,none
+wcax_tower_sunrise,2026-09-24,bluebird,clear,3 of 3,unusable,4,none
+wcax_tower_sunrise,2026-09-25,mid_broken,canvas,3 of 3,mid_broken,45,some
+wcax_tower_sunrise,2026-09-26,cirrus,canvas,ruling (medium),unusable,59,none
+wcax_tower_sunrise,2026-09-27,overcast,grey,ruling (medium),unusable,63,none
+wcax_tower_sunrise,2026-09-28,precip,grey,ruling (medium),unusable,83,none
+wcax_tower_sunrise,2026-09-29,overcast,grey,ruling (high),unusable,85,none
+wcax_tower_sunrise,2026-09-30,overcast,grey,3 of 3,unusable,100,none
+wcax_tower_sunrise,2026-10-01,cirrus,canvas,3 of 3,unusable,47,vivid
+wcax_tower_sunrise,2026-10-02,precip,grey,ruling (high),overcast,83,some
+wcax_tower_sunrise,2026-10-04,bluebird,clear,ruling (medium),unusable,20,some
+wcax_tower_sunrise,2026-10-05,breakup,breakup,ruling (medium),unusable,82,some
+wcax_tower_sunrise,2026-10-06,cumulus,puffy,ruling (low),unusable,73,none
+wcax_tower_sunrise,2026-10-07,breakup,breakup,ruling (medium),unusable,60,some
+wcax_tower_sunrise,2026-10-08,breakup,breakup,ruling (medium),unusable,70,vivid
+wcax_tower_sunrise,2026-10-09,breakup,breakup,3 of 3,unusable,73,vivid
+wcax_tower_sunrise,2026-10-10,bluebird,clear,3 of 3,unusable,4,none
+wcax_tower_sunrise,2026-10-11,cirrus,canvas,ruling (medium),overcast,60,some
+wcax_tower_sunrise,2026-10-12,overcast,grey,ruling (medium),unusable,67,none
+wcax_tower_sunrise,2026-10-13,overcast,grey,3 of 3,overcast,98,none
+wcax_tower_sunrise,2026-10-14,overcast,grey,3 of 3,unusable,98,none
+wcax_tower_sunrise,2026-10-15,mid_broken,canvas,ruling (medium),unusable,42,some
+wcax_tower_sunrise,2026-10-16,overcast,grey,3 of 3,unusable,95,none
+wcax_tower_sunrise,2026-10-17,breakup,breakup,ruling (medium),breakup,78,some
+wcax_tower_sunrise,2026-10-18,breakup,breakup,ruling (high),unusable,37,some
+wcax_tower_sunrise,2026-10-19,bluebird,clear,3 of 3,unusable,3,none
+wcax_tower_sunrise,2026-10-20,bluebird,clear,3 of 3,unusable,2,none
+wcax_tower_sunrise,2026-10-21,bluebird,clear,ruling (high),unusable,53,some
+wcax_tower_sunrise,2026-10-22,cirrus,canvas,ruling (low),unusable,22,some
+wcax_tower_sunrise,2026-10-23,bluebird,clear,3 of 3,unusable,2,none
+wcax_tower_sunrise,2026-10-24,bluebird,clear,3 of 3,unusable,9,some
+wcax_tower_sunrise,2026-10-25,bluebird,clear,3 of 3,unusable,0,none
+wcax_tower_sunrise,2026-10-26,mid_broken,canvas,3 of 3,unusable,60,vivid
+wcax_tower_sunrise,2026-10-27,bluebird,clear,3 of 3,unusable,5,some
+wcax_tower_sunrise,2026-10-28,cirrus,canvas,ruling (medium),unusable,17,some
+wcax_tower_sunrise,2026-10-29,bluebird,clear,ruling (low),unusable,14,some
+wcax_tower_sunrise,2026-10-30,breakup,breakup,3 of 3,unusable,68,some
+wcax_tower_sunrise,2026-10-31,bluebird,clear,3 of 3,unusable,2,none
+wcax_tower_sunrise,2026-11-01,bluebird,clear,3 of 3,unusable,3,none
+wcax_tower_sunrise,2026-11-02,mid_broken,canvas,ruling (medium),unusable,73,vivid
+wcax_tower_sunrise,2026-11-03,breakup,breakup,ruling (medium),unusable,90,none
+wcax_tower_sunrise,2026-11-04,cirrus,canvas,3 of 3,unusable,42,some
+wcax_tower_sunrise,2026-11-05,cirrus,canvas,3 of 3,unusable,60,vivid
+wcax_tower_sunrise,2026-11-06,breakup,breakup,3 of 3,unusable,80,vivid
+wcax_tower_sunrise,2026-11-07,overcast,grey,3 of 3,unusable,100,none
+wcax_tower_sunrise,2026-11-08,precip,grey,3 of 3,unusable,98,none
+wcax_tower_sunrise,2026-11-09,overcast,grey,3 of 3,unusable,98,none
+wcax_tower_sunrise,2026-11-10,breakup,breakup,3 of 3,unusable,80,some
+wcax_tower_sunrise,2026-11-11,breakup,breakup,ruling (high),unusable,68,some
+wcax_tower_sunrise,2026-11-12,breakup,breakup,ruling (medium),unusable,82,some
+wcax_tower_sunrise,2026-11-13,breakup,breakup,ruling (medium),unusable,90,none
+wcax_tower_sunrise,2026-11-14,breakup,breakup,ruling (medium),overcast,73,vivid
+wcax_tower_sunrise,2026-11-15,overcast,grey,ruling (high),unusable,92,none
+wcax_tower_sunrise,2026-11-16,overcast,grey,3 of 3,unusable,100,none
+wcax_tower_sunrise,2026-11-17,breakup,breakup,ruling (medium),bluebird,50,vivid
+wcax_tower_sunrise,2026-11-18,cirrus,canvas,3 of 3,unusable,62,vivid
+wcax_tower_sunrise,2026-11-19,cirrus,canvas,ruling (high),unusable,42,some
+wcax_tower_sunrise,2026-11-20,mid_broken,canvas,ruling (medium),unusable,50,some
+wcax_tower_sunrise,2026-11-21,cirrus,canvas,3 of 3,unusable,35,vivid
+wcax_tower_sunrise,2026-11-23,cirrus,canvas,3 of 3,unusable,67,some
+wcax_tower_sunrise,2026-11-24,breakup,breakup,3 of 3,overcast,80,vivid
+wcax_tower_sunrise,2026-11-25,cirrus,canvas,3 of 3,unusable,42,some
+wcax_tower_sunrise,2026-11-26,cirrus,canvas,ruling (medium),unusable,90,vivid
+wcax_tower_sunrise,2026-11-27,haze,haze,ruling (high),haze,83,none
+wcax_tower_sunrise,2026-11-28,overcast,grey,3 of 3,unusable,100,none
+wcax_tower_sunrise,2026-11-29,cumulus,puffy,ruling (medium),unusable,58,some
+wcax_tower_sunrise,2026-11-30,overcast,grey,3 of 3,unusable,97,none
+wcax_tower_sunrise,2026-12-01,cumulus,puffy,ruling (medium),unusable,28,some
+wcax_tower_sunrise,2026-12-02,breakup,breakup,ruling (medium),precip,97,none
+wcax_tower_sunrise,2026-12-03,bluebird,clear,ruling (medium),unusable,12,some
+wcax_tower_sunrise,2026-12-04,cirrus,canvas,3 of 3,unusable,45,some
+wcax_tower_sunrise,2026-12-05,precip,grey,ruling (medium),unusable,93,some
+wcax_tower_sunrise,2026-12-06,cirrus,canvas,ruling (low),unusable,55,some
+wcax_tower_sunrise,2026-12-07,precip,grey,3 of 3,precip,100,none
+wcax_tower_sunrise,2026-12-08,breakup,breakup,ruling (high),overcast,88,none
+wcax_tower_sunrise,2026-12-09,overcast,grey,3 of 3,unusable,95,none
+wcax_tower_sunrise,2026-12-10,mid_broken,canvas,3 of 3,unusable,50,vivid
+wcax_tower_sunrise,2026-12-11,breakup,breakup,ruling (high),unusable,63,some
+wcax_tower_sunrise,2026-12-12,breakup,breakup,ruling (medium),unusable,75,some
+wcax_tower_sunrise,2026-12-13,cirrus,canvas,ruling (medium),unusable,22,some
+wcax_tower_sunrise,2026-12-14,overcast,grey,3 of 3,unusable,97,none
+wcax_tower_sunrise,2026-12-18,breakup,breakup,ruling (medium),unusable,60,vivid
+wcax_tower_sunrise,2026-12-19,breakup,breakup,ruling (medium),unusable,38,some
+wcax_tower_sunrise,2026-12-20,mid_broken,canvas,3 of 3,unusable,38,vivid
+wcax_tower_sunrise,2026-12-21,overcast,grey,ruling (medium),haze,100,none
+wcax_tower_sunrise,2026-12-22,overcast,grey,3 of 3,unusable,97,none
+wcax_tower_sunrise,2026-12-23,cirrus,canvas,3 of 3,unusable,68,vivid
+wcax_tower_sunrise,2026-12-24,unusable,unusable,ruling (high),cirrus,42,none
+wcax_tower_sunrise,2026-12-25,unusable,unusable,ruling (high),unusable,93,none
+wcax_tower_sunrise,2026-12-26,cirrus,canvas,ruling (medium),unusable,19,some
+wcax_tower_sunrise,2026-12-27,cirrus,canvas,3 of 3,overcast,47,vivid
+wcax_tower_sunset,2026-08-26,cirrus,canvas,3 of 3,cirrus,62,vivid
+wcax_tower_sunset,2026-08-27,breakup,breakup,ruling (medium),mid_broken,63,vivid
+wcax_tower_sunset,2026-08-28,mid_broken,canvas,3 of 3,mid_broken,45,vivid
+wcax_tower_sunset,2026-08-29,cirrus,canvas,3 of 3,bluebird,38,vivid
+wcax_tower_sunset,2026-08-30,breakup,breakup,ruling (high),mid_broken,70,vivid
+wcax_tower_sunset,2026-08-31,cirrus,canvas,3 of 3,mid_broken,58,vivid
+wcax_tower_sunset,2026-09-01,overcast,grey,ruling (medium),overcast,87,some
+wcax_tower_sunset,2026-09-02,overcast,grey,ruling (low),overcast,90,none
+wcax_tower_sunset,2026-09-03,cirrus,canvas,3 of 3,mid_broken,52,vivid
+wcax_tower_sunset,2026-09-04,breakup,breakup,ruling (medium),mid_broken,73,vivid
+wcax_tower_sunset,2026-09-05,breakup,breakup,3 of 3,overcast,87,some
+wcax_tower_sunset,2026-09-06,bluebird,clear,3 of 3,bluebird,7,none
+wcax_tower_sunset,2026-09-07,cirrus,canvas,3 of 3,cirrus,57,vivid
+wcax_tower_sunset,2026-09-08,cirrus,canvas,3 of 3,cirrus,58,vivid
+wcax_tower_sunset,2026-09-09,precip,grey,3 of 3,precip,100,none
+wcax_tower_sunset,2026-09-10,breakup,breakup,ruling (medium),mid_broken,80,vivid
+wcax_tower_sunset,2026-09-11,bluebird,clear,3 of 3,bluebird,2,none
+wcax_tower_sunset,2026-09-12,cirrus,canvas,3 of 3,cirrus,58,vivid
+wcax_tower_sunset,2026-09-13,mid_broken,canvas,ruling (medium),cirrus,65,vivid
+wcax_tower_sunset,2026-09-14,cumulus,puffy,ruling (low),bluebird,17,some
+wcax_tower_sunset,2026-09-15,breakup,breakup,ruling (medium),breakup,77,some
+wcax_tower_sunset,2026-09-16,mid_broken,canvas,3 of 3,mid_broken,70,vivid
+wcax_tower_sunset,2026-09-17,mid_broken,canvas,ruling (medium),breakup,72,vivid
+wcax_tower_sunset,2026-09-18,cirrus,canvas,3 of 3,cirrus,52,vivid
+wcax_tower_sunset,2026-09-19,cirrus,canvas,ruling (medium),bluebird,16,none
+wcax_tower_sunset,2026-09-20,overcast,grey,ruling (medium),overcast,92,none
+wcax_tower_sunset,2026-09-21,cirrus,canvas,ruling (low),bluebird,38,none
+wcax_tower_sunset,2026-09-22,bluebird,clear,ruling (medium),bluebird,12,some
+wcax_tower_sunset,2026-09-23,bluebird,clear,3 of 3,bluebird,4,none
+wcax_tower_sunset,2026-09-24,bluebird,clear,3 of 3,bluebird,4,none
+wcax_tower_sunset,2026-09-25,cirrus,canvas,ruling (high),breakup,43,vivid
+wcax_tower_sunset,2026-09-26,cirrus,canvas,3 of 3,cirrus,57,vivid
+wcax_tower_sunset,2026-09-27,overcast,grey,3 of 3,overcast,97,none
+wcax_tower_sunset,2026-09-28,overcast,grey,ruling (high),overcast,93,none
+wcax_tower_sunset,2026-09-29,overcast,grey,ruling (high),overcast,67,none
+wcax_tower_sunset,2026-09-30,cirrus,canvas,ruling (medium),breakup,75,vivid
+wcax_tower_sunset,2026-10-01,overcast,grey,ruling (medium),breakup,73,vivid
+wcax_tower_sunset,2026-10-02,mid_broken,canvas,3 of 3,mid_broken,62,vivid
+wcax_tower_sunset,2026-10-03,bluebird,clear,3 of 3,bluebird,5,none
+wcax_tower_sunset,2026-10-04,mid_broken,canvas,ruling (high),cirrus,67,some
+wcax_tower_sunset,2026-10-05,breakup,breakup,3 of 3,breakup,87,vivid
+wcax_tower_sunset,2026-10-06,cirrus,canvas,3 of 3,bluebird,17,vivid
+wcax_tower_sunset,2026-10-07,breakup,breakup,3 of 3,breakup,80,some
+wcax_tower_sunset,2026-10-08,mid_broken,canvas,3 of 3,cumulus,58,some
+wcax_tower_sunset,2026-10-09,precip,grey,ruling (medium),mid_broken,75,some
+wcax_tower_sunset,2026-10-10,cirrus,canvas,3 of 3,cirrus,75,vivid
+wcax_tower_sunset,2026-10-11,cirrus,canvas,ruling (low),overcast,82,none
+wcax_tower_sunset,2026-10-13,overcast,grey,3 of 3,overcast,95,none
+wcax_tower_sunset,2026-10-14,overcast,grey,3 of 3,overcast,98,none
+wcax_tower_sunset,2026-10-15,cirrus,canvas,3 of 3,cirrus,50,some
+wcax_tower_sunset,2026-10-16,breakup,breakup,ruling (medium),breakup,72,some
+wcax_tower_sunset,2026-10-17,bluebird,clear,3 of 3,bluebird,4,none
+wcax_tower_sunset,2026-10-18,cirrus,canvas,3 of 3,cirrus,22,some
+wcax_tower_sunset,2026-10-19,bluebird,clear,3 of 3,cirrus,5,none
+wcax_tower_sunset,2026-10-20,bluebird,clear,3 of 3,bluebird,3,none
+wcax_tower_sunset,2026-10-21,bluebird,clear,ruling (high),bluebird,6,none
+wcax_tower_sunset,2026-10-22,mid_broken,canvas,3 of 3,mid_broken,52,vivid
+wcax_tower_sunset,2026-10-23,bluebird,clear,3 of 3,bluebird,7,some
+wcax_tower_sunset,2026-10-24,bluebird,clear,3 of 3,bluebird,0,none
+wcax_tower_sunset,2026-10-25,bluebird,clear,ruling (high),bluebird,21,none
+wcax_tower_sunset,2026-10-26,breakup,breakup,3 of 3,mid_broken,87,vivid
+wcax_tower_sunset,2026-10-27,cirrus,canvas,ruling (medium),bluebird,12,some
+wcax_tower_sunset,2026-10-28,breakup,breakup,ruling (medium),breakup,80,some
+wcax_tower_sunset,2026-10-29,mid_broken,canvas,3 of 3,mid_broken,62,vivid
+wcax_tower_sunset,2026-10-30,breakup,breakup,ruling (high),overcast,65,vivid
+wcax_tower_sunset,2026-10-31,breakup,breakup,ruling (medium),breakup,78,vivid
+wcax_tower_sunset,2026-11-01,bluebird,clear,ruling (high),cirrus,33,some
+wcax_tower_sunset,2026-11-02,cirrus,canvas,3 of 3,cirrus,68,some
+wcax_tower_sunset,2026-11-03,breakup,breakup,3 of 3,breakup,82,vivid
+wcax_tower_sunset,2026-11-04,cirrus,canvas,3 of 3,cirrus,30,vivid
+wcax_tower_sunset,2026-11-05,cumulus,puffy,ruling (medium),cumulus,53,vivid
+wcax_tower_sunset,2026-11-06,mid_broken,canvas,3 of 3,mid_broken,73,vivid
+wcax_tower_sunset,2026-11-07,overcast,grey,3 of 3,overcast,100,none
+wcax_tower_sunset,2026-11-08,mid_broken,canvas,ruling (low),cirrus,70,some
+wcax_tower_sunset,2026-11-09,overcast,grey,ruling (low),breakup,85,some
+wcax_tower_sunset,2026-11-10,breakup,breakup,3 of 3,breakup,73,vivid
+wcax_tower_sunset,2026-11-12,overcast,grey,ruling (medium),overcast,90,none
+wcax_tower_sunset,2026-11-13,breakup,breakup,3 of 3,breakup,85,some
+wcax_tower_sunset,2026-11-14,precip,grey,ruling (medium),overcast,97,none
+wcax_tower_sunset,2026-11-15,breakup,breakup,ruling (medium),mid_broken,85,some
+wcax_tower_sunset,2026-11-16,cirrus,canvas,3 of 3,cirrus,22,some
+wcax_tower_sunset,2026-11-17,mid_broken,canvas,ruling (low),bluebird,32,some
+wcax_tower_sunset,2026-11-18,mid_broken,canvas,3 of 3,cirrus,37,vivid
+wcax_tower_sunset,2026-11-19,cirrus,canvas,ruling (medium),bluebird,11,some
+wcax_tower_sunset,2026-11-20,cumulus,puffy,ruling (medium),cumulus,16,some
+wcax_tower_sunset,2026-11-21,bluebird,clear,3 of 3,bluebird,5,none
+wcax_tower_sunset,2026-11-22,cirrus,canvas,3 of 3,mid_broken,70,vivid
+wcax_tower_sunset,2026-11-23,cumulus,puffy,ruling (medium),mid_broken,65,vivid
+wcax_tower_sunset,2026-11-24,bluebird,clear,3 of 3,cumulus,8,some
+wcax_tower_sunset,2026-11-26,overcast,grey,3 of 3,overcast,97,none
+wcax_tower_sunset,2026-11-27,overcast,grey,3 of 3,overcast,100,none
+wcax_tower_sunset,2026-11-28,overcast,grey,3 of 3,overcast,100,none
+wcax_tower_sunset,2026-11-29,breakup,breakup,3 of 3,overcast,77,vivid
+wcax_tower_sunset,2026-11-30,breakup,breakup,3 of 3,breakup,82,some
+wcax_tower_sunset,2026-12-02,bluebird,clear,3 of 3,bluebird,6,none
+wcax_tower_sunset,2026-12-03,breakup,breakup,3 of 3,overcast,72,some
+wcax_tower_sunset,2026-12-04,overcast,grey,3 of 3,cirrus,98,none
+wcax_tower_sunset,2026-12-05,overcast,grey,3 of 3,overcast,95,none
+wcax_tower_sunset,2026-12-06,cirrus,canvas,3 of 3,cirrus,77,some
+wcax_tower_sunset,2026-12-07,breakup,breakup,ruling (medium),cumulus,90,some
+wcax_tower_sunset,2026-12-08,breakup,breakup,ruling (low),mid_broken,75,some
+wcax_tower_sunset,2026-12-09,breakup,breakup,3 of 3,overcast,78,some
+wcax_tower_sunset,2026-12-10,mid_broken,canvas,ruling (medium),overcast,73,vivid
+wcax_tower_sunset,2026-12-11,breakup,breakup,ruling (high),breakup,82,some
+wcax_tower_sunset,2026-12-12,breakup,breakup,ruling (high),breakup,82,some
+wcax_tower_sunset,2026-12-13,breakup,breakup,ruling (medium),overcast,83,some
+wcax_tower_sunset,2026-12-14,overcast,grey,3 of 3,overcast,98,none
+wcax_tower_sunset,2026-12-15,breakup,breakup,3 of 3,overcast,88,some
+wcax_tower_sunset,2026-12-17,overcast,grey,3 of 3,overcast,92,none
+wcax_tower_sunset,2026-12-18,breakup,breakup,3 of 3,overcast,83,some
+wcax_tower_sunset,2026-12-19,breakup,breakup,ruling (low),overcast,92,none
+wcax_tower_sunset,2026-12-20,breakup,breakup,3 of 3,unusable,77,vivid
+wcax_tower_sunset,2026-12-21,breakup,breakup,ruling (medium),breakup,87,some
+wcax_tower_sunset,2026-12-22,cirrus,canvas,ruling (medium),breakup,68,vivid
+wcax_tower_sunset,2026-12-23,overcast,grey,3 of 3,overcast,98,none
+wcax_tower_sunset,2026-12-24,unusable,unusable,ruling (high),overcast,97,none
+wcax_tower_sunset,2026-12-25,overcast,grey,3 of 3,overcast,95,none
+wcax_tower_sunset,2026-12-26,breakup,breakup,3 of 3,breakup,82,some
+wcax_tower_sunset,2026-12-27,cirrus,canvas,ruling (medium),cirrus,78,some

@@ -31,7 +31,20 @@ BUCKET = {"bluebird": "clear", "cirrus": "canvas", "mid_broken": "canvas", "cumu
 BUCKETS = ["clear", "canvas", "puffy", "breakup", "grey", "haze"]
 FORECAST_LABEL = "02_1h_pre"
 TAGS_MODEL = "claude-tags"
-WIDTH = 448
+WIDTH = 448  # the 1h read (a forecast input: bucket_model.json was trained on reads at this size)
+# The outcome read (the evening's best shot) is sent bigger: at 448 px thin lit streaks are a few pixels thick
+# and the model called vivid cirrus evenings "bluebird" (e.g. btv 2026-12-22).
+OUTCOME_WIDTH = 896
+# Cross-check of an outcome "bluebird" against cloud data: GOES's observed cloudy share toward the sun
+# (goes_fan), else the forecast's clear share of the fan (fan_clear). On the tagged history, 86% of breakup and
+# 71% of canvas days have goes_fan >= 0.4, and 18% of clear days. Above the line the model is asked again with
+# the cloud figure in the prompt; its second answer stands.
+CLOUDY_GOES = 0.4
+CLEAR_FAN = 0.1  # fan_clear at or below this when there is no GOES read
+HINT = """
+Satellite and weather data say about {share:.0%} of the sky toward the sun was cloudy around then. Thin, lit or
+coloured streaks, bands and veils are cloud (cirrus or mid_broken), not bluebird. Only answer bluebird if you can
+really see no cloud."""
 
 PROMPT = """This webcam photo looks toward the {event}{when}. Look at the sky only (ignore trees, buildings, poles,
 dirt or drops on the lens). Pick the one sky type that fits best:
@@ -54,19 +67,50 @@ SCHEMA = {"type": "object",
           "required": ["sky_type", "cloud_cover", "horizon_gap"]}
 
 
-def ask(image_bytes, when, ollama_url, event="sunset"):
+def ask(image_bytes, when, ollama_url, event="sunset", width=WIDTH, hint=""):
     img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
-    img = img.resize((WIDTH, round(img.height * WIDTH / img.width)))
+    img = img.resize((width, round(img.height * width / img.width)))
     buf = io.BytesIO()
     img.save(buf, format="JPEG", quality=90)
     body = {"model": sky.MODEL, "stream": False, "think": False, "format": SCHEMA,
             "options": {"temperature": 0, "num_predict": 120},
-            "messages": [{"role": "user", "content": PROMPT.format(event=event, when=when),
+            "messages": [{"role": "user", "content": PROMPT.format(event=event, when=when) + hint,
                           "images": [base64.b64encode(buf.getvalue()).decode()]},
                          {"role": "assistant", "content": "<think>\n\n</think>\n\n"}]}
     resp = requests.post(f"{ollama_url.rstrip('/')}/api/chat", json=body, timeout=900)
     resp.raise_for_status()
     return json.loads(resp.json()["message"]["content"])
+
+
+def cloudy_share(point):
+    """Share of the sky toward the sun that the cloud data calls cloudy, if it says there's enough cloud that a
+    "bluebird" read should be checked; else None."""
+    goes, fan_clear = point.get("goes_fan"), point.get("fan_clear")
+    if goes is not None:
+        return goes if goes >= CLOUDY_GOES else None
+    return 1 - fan_clear if fan_clear is not None and fan_clear <= CLEAR_FAN else None
+
+
+def read_outcome(image_bytes, point, when, ollama_url, event):
+    """The outcome read at OUTCOME_WIDTH, asked again with the cloud figure when it says bluebird against the
+    cloud data. -> (answer, extra fields)"""
+    a = ask(image_bytes, when, ollama_url, event, OUTCOME_WIDTH)
+    extra = {"sky_type_width": OUTCOME_WIDTH}
+    share = cloudy_share(point)
+    if a.get("sky_type") == "bluebird" and share is not None:
+        a = ask(image_bytes, when, ollama_url, event, OUTCOME_WIDTH, HINT.format(share=share))
+        extra.update(sky_type_first="bluebird", sky_type_hint=round(float(share), 3))
+    return a, extra
+
+
+def outcome_fields(point, a, extra):
+    """The outcome read goes to sky_type_vision*; it only becomes the shot's sky_type when nothing better is there
+    (no combined call from skyfuse.py, no hand-checked tag)."""
+    f = fields(a["sky_type"], a["cloud_cover"], a["horizon_gap"], sky.MODEL)
+    out = {"sky_type_vision": f["sky_type"], "sky_type_vision_cover": f["sky_type_cover"], **extra}
+    if point.get("sky_type_model") in (None, sky.MODEL) or (point.get("sky_type_model") or "").startswith("qwen"):
+        out.update(f)
+    return out
 
 
 def fields(sky_type, cover, gap, model):
@@ -105,7 +149,9 @@ def todo(points, event="sunset"):
         if event == "sunset" and one_h and not one_h.get("sky_type_model"):
             out.append((one_h, ", about 1 hour before sunset"))
         best = best_window_shot(day_points)
-        if best and not best.get("sky_type_model"):
+        # Vision reads from before OUTCOME_WIDTH are read again; hand-checked tags and missing photos are left.
+        if best and best.get("sky_type_model") not in (TAGS_MODEL, "missing") and \
+                best.get("sky_type_width") != OUTCOME_WIDTH:
             out.append((best, f" around {event}"))
     return sorted(out, key=lambda x: x[0]["time"], reverse=True)
 
@@ -116,8 +162,14 @@ def fill(client, camera, ollama_url, recent=None, limit=None):
     jobs = todo(store.captures(client, camera, recent=recent), event)[:limit]
     for p, when in jobs:
         try:
-            a = ask(store.image_bytes(p), when, ollama_url, event)
-            client.write_points([store.field_point(p, fields(a["sky_type"], a["cloud_cover"], a["horizon_gap"], sky.MODEL))])
+            img, extra = store.image_bytes(p), {}
+            if p.get("label", "").startswith(FORECAST_LABEL):
+                a = ask(img, when, ollama_url, event)
+                out = fields(a["sky_type"], a["cloud_cover"], a["horizon_gap"], sky.MODEL)
+            else:
+                a, extra = read_outcome(img, p, when, ollama_url, event)
+                out = outcome_fields(p, a, extra)
+            client.write_points([store.field_point(p, out)])
             done += 1
         except requests.HTTPError as e:
             if e.response is not None and e.response.status_code == 404 and not e.request.url.endswith("/api/chat"):
@@ -137,8 +189,9 @@ def import_tags(client, camera, path):
     writes = []
     for day, day_points in store.by_day(store.captures(client, camera)).items():
         row, best = tags.get(str(day)), best_window_shot(day_points)
-        if row and best and best.get("sky_type_model") in (None, TAGS_MODEL):
-            writes.append(store.field_point(best, fields(row["type_c"], row["cover_c"], True, TAGS_MODEL)))
+        if row and best and best.get("sky_type_model") != "missing":  # a hand-checked tag beats any model read
+            t, cover = (row["type"], row["cover"]) if "type" in row else (row["type_c"], row["cover_c"])
+            writes.append(store.field_point(best, fields(t, cover, True, TAGS_MODEL)))
     if writes:
         client.write_points(writes, batch_size=500)
     log.info("%s: sky type imported onto %d days' best shots", camera, len(writes))
