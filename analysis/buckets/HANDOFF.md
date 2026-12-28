@@ -123,12 +123,24 @@ curl -sG localhost:8086/query --data-urlencode db=sunset_images \
   - `PHONE_UX_2026-12-26.md`: 14 items; done: one camera picker, Month scrolls to the tapped day, bigger Watch live.
 - Dashboard JSON is gzipped now (/api/data 12.7 MB → 1.5 MB).
 
+### Done 2026-12-27 (commit `0de6541`, deployed)
+
+- **Forecast history fixed:** `predict.WINDOW` includes the `13_*_best` minute frames, and daily bests and shot
+  scores take the zoom offset (`store.ZOOMED_DAYS` + `day_zoom`; keep `store.ZOOMED_DAYS` in sync with backend.py).
+  `train_live.py` reads `analysis_export/day_zoom.json` (export it with the other two).
+  `predict --refill --since 2026-12-16` ran; older forecasts were left as made.
+- **Retrained** with the complete fan history and the fixed targets (still trained through 2026-12-15, since
+  `sky_tags.csv` ends there). LOMO is within ±0.01 of the old code on the same export; 1h buckets+sky
+  HSV ρ 0.684 vs live 0.661, My ranking 0.339 vs 0.229.
+- **Midday call on the Tonight card** (`tonight.MIDDAY`): ridge on fan_clear/low/mid/high/spread_tot + humidity,
+  722 sunset-camera days, LOMO ρ 0.60 / AUC 0.74 (live 2h on the same days: 0.60 / 0.75). Sunsets only. Shown as
+  "Good chance / Maybe / Poor chance of a nice sunset". A GBM was only +0.02 ρ. Caveat: fitted on near-sunset
+  stored forecasts, so a noon fetch is probably a bit worse. Humidity comes from ICON (training used best_match).
+
 ## Next steps (in order)
 
-1. **Retrain now that the fan history is complete** (`train_live.py`, compare with the live model on the same days).
-2. Bind InfluxDB to 127.0.0.1 (or add auth) — needs a check of who reads it over the network (Grafana, garmin).
-3. Fix the forecast's best-shot/zoom handling in `predict.py` (audit items 2-3), then retrain.
-4. Midday poor / maybe / good call on the Tonight card, from the MIDDAY_FORECAST model.
+1. Bind InfluxDB to 127.0.0.1 (or add auth) — needs a check of who reads it over the network (Grafana, garmin).
+2. Watch the midday call against outcomes for a few weeks (it isn't stored; log it if you want a track record).
 
 ## Older next steps
 
@@ -165,7 +177,7 @@ curl -sG localhost:8086/query --data-urlencode db=sunset_images \
 
 - Open-Meteo's historical-forecast API returned 429 for hours on 2026-12-17. The plain forecast API only covers
   about the last 85 days. `fan.py` tries both.
-- The rebuild webhook only rebuilds when called by hand, so pushing doesn't deploy. Rebuild the containers yourself.
+- There is no rebuild webhook any more: pushing doesn't deploy. Rebuild the containers yourself.
 - qwen reads compete for one Ollama (6 GB cap): `sky.py`, `skytype.py` in `watch`, and any backfill. They queue.
 - A bad sky tag is the commonest error. Bolton's smudged lens reads as "haze"; a textured lit deck reads as
   "overcast". `TAGGING.md` and the qwen prompt both warn about this.
