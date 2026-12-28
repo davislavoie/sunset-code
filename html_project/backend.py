@@ -797,7 +797,6 @@ def add_compose_service():
         new_service = {
             "build": ".",  # the one shared image; its default command is the capture loop
             "restart": "unless-stopped",
-            "depends_on": ["influxdb"],
             "env_file": [f"config/{camera_tag}.env"],
             "environment": {
                 "INFLUXDB_HOST": "influxdb",

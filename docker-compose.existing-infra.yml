@@ -1,17 +1,10 @@
 # Use this file if you have an existing InfluxDB and photos folder.
+# InfluxDB runs from its own project (~/Documents/influxdb on the NUC): start that first, it makes the network "influx".
 # Photos live in PICTURES_HOST_DIR (.env), default ~/Pictures. A missing folder stops the containers
 # instead of writing to the system drive, e.g. when the photo drive isn't mounted.
 # Run with: docker compose -f docker-compose.existing-infra.yml up -d --build --remove-orphans
 
 services:
-  influxdb:
-    image: influxdb:1.8.10
-    restart: unless-stopped
-    volumes:
-      - influxdb-storage:/var/lib/influxdb
-    ports:
-      - "8086:8086"
-
   imageserver:
     image: python:3.12.16-slim-trixie
     restart: unless-stopped
@@ -29,8 +22,6 @@ services:
   capture-bolton_summit_cam:
     build: .   # the one shared image (Dockerfile); its default command is the capture loop
     restart: unless-stopped
-    depends_on:
-      - influxdb
     env_file:
       - config/bolton_summit_cam.env
     environment:
@@ -47,8 +38,6 @@ services:
   capture-btv_echo_cam:
     build: .   # the one shared image (Dockerfile); its default command is the capture loop
     restart: unless-stopped
-    depends_on:
-      - influxdb
     env_file:
       - config/btv_echo_cam.env
     environment:
@@ -65,8 +54,6 @@ services:
   capture-wcax_tower_sunrise:
     build: .   # the one shared image (Dockerfile); its default command is the capture loop
     restart: unless-stopped
-    depends_on:
-      - influxdb
     env_file:
       - config/wcax_tower_sunrise.env
     environment:
@@ -83,8 +70,6 @@ services:
   capture-wcax_tower_sunset:
     build: .   # the one shared image (Dockerfile); its default command is the capture loop
     restart: unless-stopped
-    depends_on:
-      - influxdb
     env_file:
       - config/wcax_tower_sunset.env
     environment:
@@ -103,8 +88,6 @@ services:
     working_dir: /app/html_project
     command: ["python", "backend.py"]
     restart: unless-stopped
-    depends_on:
-      - influxdb
     environment:
       INFLUXDB_HOST: influxdb
       INFLUXDB_PORT: "8086"
@@ -148,7 +131,6 @@ services:
     restart: unless-stopped
     depends_on:
       - ollama
-      - influxdb
       - imageserver
     environment:
       OLLAMA_URL: http://ollama:11434
@@ -182,8 +164,11 @@ services:
     expose:
       - "9999"
 
-volumes:
-  influxdb-storage:
+networks:
+  default:          # every service here joins the shared InfluxDB network
+    name: influx
     external: true
+
+volumes:
   thumb-cache:
   ollama-models:
