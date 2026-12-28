@@ -16,6 +16,13 @@ class TonightTest(unittest.TestCase):
         self.assertEqual(tonight.verdict(0.5), "Some gaps toward the sun")
         self.assertEqual(tonight.verdict(0), "Clouded over toward the sun")
 
+    def test_midday_call_clear_is_good_and_overcast_is_poor(self):
+        clear = {"fan_clear": 1, "fan_low": 0, "fan_mid": 0, "fan_high": 10, "fan_spread_tot": 2, "rh": 50}
+        grey = dict(clear, fan_clear=0, fan_low=90, fan_mid=80, fan_high=60, rh=95)
+        self.assertEqual(tonight.midday_call(clear)[1], "good")
+        self.assertEqual(tonight.midday_call(grey)[1], "poor")
+        self.assertGreater(tonight.midday_call(clear)[0], tonight.midday_call(dict(clear, fan_low=40, fan_clear=0.5))[0])
+
     def test_tonight_until_half_an_hour_after_sunset_then_tomorrow(self):
         noon = datetime(2026, 12, 26, 12, 0, tzinfo=NY)
         label, t = tonight.next_event(*BTV, NY, now=noon)

@@ -70,9 +70,10 @@ class FillTests(unittest.TestCase):
         start = date(2026, 8, 1)
         return [capture(start + timedelta(days=i), "07_sunset", score=float(i)) for i in range(n)]
 
-    def run_fill(self, points):
+    def run_fill(self, points, zooms=None):
         client = mock.Mock()
-        with mock.patch.object(predict.store, "captures", return_value=points):
+        with mock.patch.object(predict.store, "captures", return_value=points), \
+                mock.patch.object(predict.store, "zooms", return_value=zooms or {}):
             n = predict.fill(client, "btv_echo_cam")
         return n, ([w for call in client.write_points.call_args_list for w in call.args[0]] if n else [])
 
@@ -97,6 +98,12 @@ class FillTests(unittest.TestCase):
         self.assertEqual(n, 0)
         n, _ = self.run_fill(self.history() + [capture("2026-09-01", "01_2h_pre", predicted_pct=40.0, predicted_with="base")])
         self.assertEqual(n, 0)
+
+    def test_daily_best_counts_the_minute_best_frame_and_the_zoom_offset(self):
+        day = [capture("2026-09-01", "07_sunset", score=30.0), capture("2026-09-01", "13_12m_post_best", score=55.0),
+               capture("2026-09-02", "07_sunset", score=100.0)]
+        self.assertEqual(predict.daily_bests(day, {"2026-09-02": -40}),
+                         {date(2026, 9, 1): 55.0, date(2026, 9, 2): 60.0})
 
     def test_redoes_a_forecast_when_better_inputs_arrive(self):
         late = capture("2026-09-01", "02_1h_pre", predicted_pct=40.0, predicted_with="base", goes_over=0.1, goes_near=0.1,

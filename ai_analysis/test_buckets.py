@@ -123,6 +123,14 @@ class SkyTypeTests(unittest.TestCase):
         with mock.patch.object(skytype.store, "exclusion", return_value=False):
             self.assertEqual(skytype.best_window_shot(day)["label"], "06_5m_pre")
 
+    def test_outcome_read_takes_a_lit_minute_best_frame_but_not_a_dark_one(self):
+        day = [{"time": f"2026-12-20T21:{m:02d}:00Z", "label": lab, "score": s}
+               for m, lab, s in ((0, "06_5m_pre", 10), (5, "13_12m_post_best", 20), (25, "10_30m_post", 0))]
+        with mock.patch.object(skytype.store, "exclusion", return_value=False):
+            self.assertEqual(skytype.best_window_shot(day)["label"], "13_12m_post_best")
+            day[1]["label"] = "13_22m_post_best"
+            self.assertEqual(skytype.best_window_shot(day)["label"], "06_5m_pre")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -33,7 +33,8 @@ log = logging.getLogger(__name__)
 
 PATH_KM = (13, 40, 80)
 HORIZONS = ("01_2h_pre", "02_1h_pre", "03_45m_pre", "04_30m_pre", "05_15m_pre", "06_5m_pre")
-WINDOW = ("05_15m_pre", "06_5m_pre", "07_sunset", "07_sunrise", "08_5m_post", "09_15m_post", "10_30m_post")
+# 13_: the night's best minute frame, saved only when it beat every normal capture (13_12m_post_best, ...)
+WINDOW = ("05_15m_pre", "06_5m_pre", "07_sunset", "07_sunrise", "08_5m_post", "09_15m_post", "10_30m_post", "13_")
 MODELS = json.loads((Path(__file__).with_name("predict_coefs.json")).read_text())["models"]
 # predicted_pct cut points for the calls (calibrated in analysis/horizons.md)
 POOR, GOOD, BANGER = 0.35, 0.6, 0.8
@@ -82,13 +83,14 @@ def label_of(point):
     return next((h for h in HORIZONS if point.get("label", "").startswith(h)), None)
 
 
-def daily_bests(points):
-    """Each past day's best score in the sunset window, among shots allowed to be the best."""
+def daily_bests(points, zooms=None):
+    """Each past day's best score in the sunset window, among shots allowed to be the best.
+    zooms: {date string: offset} (store.zooms), so zoomed-in days count as the dashboard shows them."""
     best = {}
     for p in points:
         if p.get("label", "").startswith(WINDOW) and not store.exclusion(p):
             day = store.local_date(p)
-            best[day] = max(best.get(day, 0), p.get("score") or 0)
+            best[day] = max(best.get(day, 0), store.zoomed_score(p, (zooms or {}).get(str(day), 0)))
     return best
 
 
@@ -111,7 +113,8 @@ def fill(client, camera, since=None, before=None, refill=False):
     """Add the forecast to pre shots that have weather but no forecast yet."""
     model = buckets.load()
     points = store.captures(client, camera)
-    bests = daily_bests(points)
+    zooms = store.zooms(client, camera)
+    bests = daily_bests(points, zooms)
     writes = []
     for day, day_points in store.by_day(points).items():
         if (since and day < since) or (before and day >= before):
@@ -124,7 +127,7 @@ def fill(client, camera, since=None, before=None, refill=False):
         one_h = next((p for p in day_points if label_of(p) == "02_1h_pre"), None)
         for p in sorted((p for p in day_points if label_of(p)), key=lambda p: HORIZONS.index(label_of(p))):
             # A shot that can't be the day's best (thumbs down, blocked view) counts as 0, as on the dashboard.
-            shot = 0 if store.exclusion(p) else p.get("score") or 0
+            shot = 0 if store.exclusion(p) else store.zoomed_score(p, zooms.get(str(day), 0))
             seen = max(seen, shot)
             pct, used = forecast(label_of(p), features(p, percentile(history, shot), percentile(history, seen)))
             extra = {}

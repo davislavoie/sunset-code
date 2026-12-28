@@ -88,6 +88,25 @@ def exclusion(point):
 GLASS_BONUS = ((0.45, 8), (0.35, 5))  # (mirror_score at least, points)
 
 
+# Days the camera was zoomed in on the sun: the HSV score maxed out, so the dashboard takes an offset off the
+# shown score. Same table as html_project/backend.py (keep in sync); an admin's Day-view setting (day_zoom) wins.
+ZOOMED_DAYS = {
+    "btv_echo_cam": dict.fromkeys(["2026-01-30", "2026-01-31", "2026-02-01", "2026-02-26"], -40),
+    "wcax_tower_sunset": {"2026-09-14": -40, "2026-09-23": -15, "2026-09-24": -15, "2026-10-06": -15},
+}
+
+
+def zooms(client, camera):
+    """{local date string: zoom offset} for the camera: ZOOMED_DAYS, overridden by the day_zoom measurement."""
+    rows = client.query("SELECT zoom FROM day_zoom WHERE camera = $camera", bind_params={"camera": camera}).get_points()
+    return {**ZOOMED_DAYS.get(camera, {}), **{r["time"][:10]: int(r["zoom"]) for r in rows}}
+
+
+def zoomed_score(point, zoom=0):
+    """The HSV score with the day's zoom offset, kept within 0-100 (the dashboard's score without the glass bump)."""
+    return max(0, min(100, (point.get("score") or 0) + zoom))
+
+
 def image_bytes(point):
     """Download the capture. IMAGE_FETCH_URL lets a container reach the image server by its
     compose name (http://imageserver:8080) instead of the public IMAGE_BASE_URL in the stored url."""

@@ -78,13 +78,21 @@ def fields(sky_type, cover, gap, model):
 LIT_WINDOW = tuple(w for w in predict.WINDOW if not w.startswith("10_30m_post"))
 
 
+def lit(point):
+    """In the sunset window and at most 15 min after (a minute best frame from 16-30m post is near dark too)."""
+    label = point.get("label", "")
+    if label.startswith("13_") and label.split("_")[2] == "post":
+        return int(label.split("_")[1].rstrip("m")) <= 15
+    return label.startswith(LIT_WINDOW)
+
+
 def best_window_shot(day_points):
     """The day's best sunset-window shot (as the forecast scores it), once the window is over; else None."""
     if not any(p.get("label", "").startswith("10_30m_post") for p in day_points):
         return None
     # Not the 30-min-after frame: on dull evenings it wins with a near-zero score, and in the near dark the
     # vision model calls the sky "bluebird" (most grey days of Dec 2026 were read that way).
-    shots = [p for p in day_points if p.get("label", "").startswith(LIT_WINDOW) and not store.exclusion(p)]
+    shots = [p for p in day_points if lit(p) and not store.exclusion(p)]
     return max(shots, key=lambda p: p.get("score") or 0, default=None)
 
 

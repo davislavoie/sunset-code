@@ -47,15 +47,28 @@ def load_mine():
     return {(r["camera"], r["date"]): r["score"] for r in (dict(zip(s["columns"], v)) for v in s["values"])}
 
 
+def load_zooms():
+    """{camera: {date: offset}}: store.ZOOMED_DAYS plus the admin's day_zoom rows (analysis_export/day_zoom.json)."""
+    out = {c: dict(d) for c, d in store.ZOOMED_DAYS.items()}
+    path = ROOT / "analysis_export" / "day_zoom.json"
+    series = json.loads(path.read_text())["results"][0].get("series", []) if path.exists() else []
+    for s in series:
+        for r in (dict(zip(s["columns"], v)) for v in s["values"]):
+            out.setdefault(r["camera"], {})[r["time"][:10]] = int(r["zoom"])
+    return out
+
+
 def rows(points, tags_path=None):
     tags = {(r["camera"], r["day"]): r for r in csv.DictReader(open(tags_path or TAGS))}
     mine = load_mine()
+    all_zooms = load_zooms()
     out = {h: [] for h in ("01_2h_pre", "02_1h_pre")}
     by_cam = {}
     for p in points:
         by_cam.setdefault(p["camera"], []).append(p)
     for camera, pts in by_cam.items():
-        bests = predict.daily_bests(pts)
+        zooms = all_zooms.get(camera, {})
+        bests = predict.daily_bests(pts, zooms)
         for day, day_points in store.by_day(pts).items():
             history = sorted(v for d, v in bests.items() if d < day)
             tag = tags.get((camera, str(day)))
@@ -67,7 +80,7 @@ def rows(points, tags_path=None):
                 h = predict.label_of(p)
                 if h not in out:
                     continue
-                shot = 0 if store.exclusion(p) else p.get("score") or 0
+                shot = 0 if store.exclusion(p) else store.zoomed_score(p, zooms.get(str(day), 0))
                 x = buckets.features(p, camera, 100 * predict.percentile(history, shot),
                                      one_h if h == "02_1h_pre" else None)
                 out[h].append(dict(x=x, y=y, bucket=tag["bucket"], beauty=float(tag["beauty"]),
