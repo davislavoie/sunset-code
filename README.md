@@ -22,7 +22,7 @@ Cameras (one `config/<tag>.env` each): `bolton_summit_cam`, `btv_echo_cam`, `wca
 - **Ranking explained**: interactive, in-browser version of the scorer (`frontend/src/scoring.js`).
 - **Camera map**: Leaflet map with sun-direction lines and a yearly sunrise/sunset chart.
 - **Compare**: any two sunsets side by side.
-- **Admin** (`/admin/*`): Config (camera configs, add a compose service, trigger a rebuild), Scoring (color multipliers, written back into `sunset_process.py`), Archive (every capture that doesn't count, with a way to clear a thumbs down).
+- **Admin** (`/admin/*`): Config (camera configs, add a compose service), Scoring (color multipliers, written back into `sunset_process.py`), Archive (every capture that doesn't count, with a way to clear a thumbs down).
 
 Every write goes through `/admin/*` in the UI and `/api/admin/*` in the API, so those paths can sit behind reverse-proxy auth if the site goes public. `/sunset/<camera>/<date>` is a shareable permalink with link-preview tags. Gallery images go through `/api/image-proxy` (locked to `IMAGE_BASE_URL`) so the canvas-based HSV tools can read their pixels.
 
@@ -37,12 +37,11 @@ html_project/
   backend.py            Flask: JSON API, image proxy, serves frontend/dist
   frontend/src/         React app: App.jsx (nav, routes), pages/, components/charts (bklit), scoring.js, hsv.js
 config/                 one .env per camera: YOUTUBE_URL, CAMERA_TAG, LAT, LON, ALTITUDE, TIMEZONE, MODE
-webhook.py              tiny token-protected endpoint the dashboard calls to run `docker compose up -d --build`
 tests/                  sunset_process_testing.py (score + debug overlay for a few photos), example images
 skills/                 vendored UI/animation design skills for Claude Code (not part of the app)
 
 docker-compose.yml                  self-contained stack: InfluxDB + image server + 2 cameras + dashboard
-docker-compose.existing-infra.yml   the NUC deployment: all 4 cameras, ai-analysis + Ollama, ~/Pictures, rebuild webhook
+docker-compose.existing-infra.yml   the NUC deployment: all 4 cameras, ai-analysis + Ollama, PICTURES_HOST_DIR
 Dockerfile                          the one image every Python service runs (capture, ai-analysis, dashboard)
 ```
 
@@ -74,7 +73,7 @@ Two addresses to keep straight: `INFLUXDB_HOST` is server-to-server and can be a
 
 ### Adding a camera
 
-Add a `config/<tag>.env` and a matching `capture-<tag>` service in the compose file (copy an existing block), or use **Admin → Config** in the dashboard, which can write both and trigger a rebuild.
+Add a `config/<tag>.env` and a matching `capture-<tag>` service in the compose file (copy an existing block), or use **Admin → Config** in the dashboard, which can write both; then run `docker compose -f docker-compose.existing-infra.yml up -d --build` on the NUC.
 
 ### Without Docker
 

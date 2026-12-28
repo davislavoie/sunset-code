@@ -2457,9 +2457,10 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
 .day-view-card.selected { box-shadow: 0 0 0 2px var(--sun), var(--shadow-card); }
 .day-view-card > img[class]:not(.zoomable) { cursor: pointer; }
 @media (min-width: 769px) {
-  /* Photo keeps its 16:9 shape at the top, so the arrows stay put between shots. */
-  .sunset-hero-photo { align-self: start; }
-  .sunset-hero-photo .sunset-hero-img { aspect-ratio: 16 / 9; height: auto; }
+  /* Photo is at least 16:9 and stretches to the stats card when that's taller (narrow window, collapsed
+     sidebar), cropping a little from the sides, so the two always end level. */
+  .sunset-hero-photo { align-self: stretch; }
+  .sunset-hero-photo .sunset-hero-img { aspect-ratio: 16 / 9; height: 100%; }
   .sunset-hero-photo.generated .sunset-hero-img { object-fit: contain; background: var(--card); }
 }
 @media (max-width: 768px) {

@@ -1,6 +1,6 @@
 // Cameras page. Public (/cameras): the cameras we watch, a form to request a new one, and the map.
 // Admin (/admin/config, the same page): edit/delete the config/*.env files, add a camera (or turn a
-// request into one), rebuild. Requests are stored by the backend (camera_requests in InfluxDB).
+// request into one). Requests are stored by the backend (camera_requests in InfluxDB).
 
 import { Suspense, lazy, useEffect, useState } from "react";
 import { cameraName } from "../api.js";
@@ -48,7 +48,7 @@ export default function Config({ admin = false }) {
   return (
     <>
       <h1>{admin ? "Camera configuration" : "Cameras"}</h1>
-      <p>{admin ? "Manage the cameras, review requests, and rebuild." : "The webcams we watch every day, and where they point."}</p>
+      <p>{admin ? "Manage the cameras and review requests." : "The webcams we watch every day, and where they point."}</p>
       <hr />
 
       <section>
@@ -84,7 +84,6 @@ export default function Config({ admin = false }) {
               loadConfigs();
             }}
           />
-          <RebuildSection />
         </>
       ) : null}
 
@@ -431,42 +430,7 @@ function AddCameraForm({ onAdded, prefill }) {
       </form>
       <div className="add-camera-note">
         <strong>Note:</strong> Adding a camera will create the config file and automatically update docker-compose.yml.
-        After adding, click Rebuild below or run: <code>{COMPOSE_CMD}</code>
-      </div>
-    </section>
-  );
-}
-
-function RebuildSection() {
-  const [busy, setBusy] = useState(false);
-  const [status, setStatus] = useState(null);
-
-  async function rebuild() {
-    if (!confirm("Rebuild all containers? This will briefly interrupt the dashboard.")) return;
-    setBusy(true);
-    setStatus({ text: "Starting rebuild..." });
-    try {
-      const { ok, result } = await sendJson("/api/admin/rebuild", "POST");
-      setStatus(
-        ok
-          ? { text: "Rebuild started! Page may disconnect briefly.", className: "status-success" }
-          : { text: result.error || "Rebuild failed", className: "status-error" },
-      );
-    } catch (err) {
-      setStatus({ text: "Error: " + err.message, className: "status-error" });
-    }
-    setBusy(false);
-  }
-
-  return (
-    <section>
-      <h3>Rebuild containers</h3>
-      <p>Apply config changes by rebuilding the Docker containers.</p>
-      <div className="rebuild-actions">
-        <button className="btn btn-primary" disabled={busy} onClick={rebuild}>
-          Rebuild All Containers
-        </button>
-        <span className={status?.className}>{status?.text}</span>
+        After adding, run on the NUC: <code>{COMPOSE_CMD}</code>
       </div>
     </section>
   );
