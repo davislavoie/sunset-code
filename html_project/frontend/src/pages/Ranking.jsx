@@ -143,10 +143,11 @@ export default function Ranking({ data, camera, onLoadToHsv }) {
               <span className="rank-tile-score">{Math.round(row.Score)}</span>
               {scoring && colorShares(row, skyShare(scoring, camera, row.Horizon)).length > 0 && (
                 <span className="rank-tile-colors">
-                  {colorShares(row, skyShare(scoring, camera, row.Horizon)).map(([c, share]) => (
+                  {/* The top two only, in whole percents: more chips covered the sky they describe. */}
+                  {colorShares(row, skyShare(scoring, camera, row.Horizon)).slice(0, 2).map(([c, share]) => (
                     <span key={c} className="rank-tile-color">
                       <i style={{ background: COLOR_META[c].swatch }} />
-                      {`${COLOR_META[c].label} ${share < 10 ? share.toFixed(1) : Math.round(share)}%`}
+                      {`${COLOR_META[c].label} ${Math.max(1, Math.round(share))}%`}
                     </span>
                   ))}
                 </span>
@@ -189,7 +190,7 @@ function RankingRow({ row, camera, votes, onVoted, event, allData, onLoadToHsv }
           <Vote camera={camera} date={row.Date} totals={votes} onVoted={onVoted} />
           <div className="ranking-score">
             <div className="metric-label">Score</div>
-            <div className="ranking-score-value">{row.Score.toFixed(1)}%</div>
+            <div className="ranking-score-value">{Math.round(row.Score)}</div>
             {!!(row.Glass || row.Zoom) && (
               <div className="metric-label">
                 {[row["HSV Score"].toFixed(1), row.Glass && `+ ${row.Glass.bonus} glass`, row.Zoom && `− ${-row.Zoom} zoomed in`]

@@ -114,6 +114,8 @@ const KM_TO_KFT = 3.28084;
 /** "31k ft" from a cloud-top height in km; "Tops 31k ft" where there's no "Tops" axis label beside it. */
 const topsFt = (km) => `${Math.round(km * KM_TO_KFT)}k ft`;
 const tops = (km) => `Tops ${topsFt(km)}`;
+/** The cloud's height in plain words, from its top (km): below 2 km low, below 6 km mid, else high. */
+const levelOf = (km) => (km < 2 ? "low" : km < 6 ? "mid" : "high");
 const ZONE_COL = (SUN_X - 16 - LEFT - GAP * (ZONES.length - 1)) / ZONES.length;
 
 function SatelliteSvg({ w, ground }) {
@@ -148,7 +150,8 @@ function SatelliteSvg({ w, ground }) {
             </text>
             {w[z.top] != null && v > 0 && (
               <text className="cp-tops" x={x(i) + ZONE_COL / 2} y={top + cellH / 2 + 32 - up} textAnchor="middle">
-                {topsFt(w[z.top])}
+                {levelOf(w[z.top])}
+                <title>{`Cloud tops at ${topsFt(w[z.top])}`}</title>
               </text>
             )}
             {thick(z) && (
@@ -163,7 +166,7 @@ function SatelliteSvg({ w, ground }) {
       })}
       <text x={LEFT - 8} y={top + cellH / 2 + 4 - up} textAnchor="end" className="cp-axis">Cloud</text>
       {ZONES.some((z) => w[z.top] != null && w[z.key] > 0) && (
-        <text x={LEFT - 8} y={top + cellH / 2 + 30 - up} textAnchor="end" className="cp-axis">Tops</text>
+        <text x={LEFT - 8} y={top + cellH / 2 + 30 - up} textAnchor="end" className="cp-axis">Height</text>
       )}
       <text x={SUN_X} y={ground + 18} textAnchor="middle" className="cp-axis cp-sun">Sun</text>
     </svg>

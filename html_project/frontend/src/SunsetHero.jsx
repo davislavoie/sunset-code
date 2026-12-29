@@ -11,13 +11,11 @@ import { FlagPill } from "./Thumbs.jsx";
 import Tip from "./Tip.jsx";
 import Weather from "./Weather.jsx";
 import { captureName } from "./DayDetail.jsx";
-import useMobile from "./useMobile.js";
 import SkyTypePill from "./SkyTypePill.jsx";
 
 export default function SunsetHero({ shots, index, onSelect, best, camera, date }) {
   const shot = shots[index];
   const isBest = !!best && shot.Image === best["Raw Image"];
-  const mobile = useMobile();
   const score = isBest ? best.Score : shot.Score;
   const step = (d) => onSelect((index + d + shots.length) % shots.length);
 
@@ -68,7 +66,7 @@ export default function SunsetHero({ shots, index, onSelect, best, camera, date 
         </div>
         <div className="score-row">
           {/* Phones: a whole number out of 100 (a decimal percent reads like a probability). */}
-          <div className="sunset-score">{mobile ? <>{Math.round(score)}<small>/100</small></> : `${score.toFixed(1)}%`}</div>
+          <div className="sunset-score">{Math.round(score)}<small>/100</small></div>
           <div className="score-row-meta">
             {isBest && <span className="bubble">Best shot</span>}
             <SkyTypePill sky={best?.SkyType} />

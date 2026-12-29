@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { captureName } from "./DayDetail.jsx";
 import {
   BUCKET_TONE,
+  CALL_MEANING,
   CALL_TONE,
   VERDICT_TONE,
   accuracy,
@@ -63,7 +64,7 @@ export function ForecastCard({ date, dayImages, allData, event = "sunset" }) {
         <span>
           {bests[date] == null
             ? "No sunset-window shots yet"
-            : `Day's best ${bests[date].toFixed(1)}%${actual == null ? "" : ` · ${pctText(actual)} of days · ${callFor(actual)}`}${
+            : `Day's best ${Math.round(bests[date])}${actual == null ? "" : ` · ${pctText(actual)} of days · ${callFor(actual)}`}${
                 buckets[date] ? ` · ${bucketName(buckets[date])}${inBucket == null ? "" : `, ${pctText(inBucket)} of ${bucketName(buckets[date]).toLowerCase()} evenings`}` : ""
               }`}
         </span>
@@ -87,9 +88,9 @@ export function ForecastCard({ date, dayImages, allData, event = "sunset" }) {
             return (
               <tr key={img.Image}>
                 <td className="forecast-shot">{captureName(img.Label, event)}</td>
-                <td data-label="Shot score">{`${img.Score.toFixed(1)}%`}</td>
+                <td data-label="Shot score">{Math.round(img.Score)}</td>
                 <td data-label="Predicted best">
-                  {f.score != null && `${f.score.toFixed(1)}% · `}
+                  {f.score != null && `${Math.round(f.score)} · `}
                   <span className="muted">{pctText(f.pct)}</span>
                 </td>
                 <td data-label="Call">
@@ -130,6 +131,8 @@ export function ForecastCard({ date, dayImages, allData, event = "sunset" }) {
   );
 }
 
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
 /** Phones: one line per shot (call and how it went); tap a line for the details. */
 function ForecastList({ shots, actual, best, event }) {
   return (
@@ -138,6 +141,9 @@ function ForecastList({ shots, actual, best, event }) {
         <h3>Forecast</h3>
         <span>{best == null ? "Waiting for sunset" : `Actual: ${callFor(actual)}`}</span>
       </div>
+      {best == null && shots.length > 0 && CALL_MEANING[shots.at(-1).Forecast.call] && (
+        <p className="muted forecast-meaning">{`${cap(shots.at(-1).Forecast.call)}: ${CALL_MEANING[shots.at(-1).Forecast.call]}.`}</p>
+      )}
       {shots.map((img) => {
         const f = img.Forecast;
         const acc = accuracy(f.pct, actual);
@@ -164,17 +170,28 @@ function ForecastList({ shots, actual, best, event }) {
 export function ForecastSummary({ totals, event }) {
   const rows = Object.entries(totals).sort(([a], [b]) => (a < b ? -1 : 1));
   if (!rows.length) return null;
+  const pct = (n, d) => `${Math.round((100 * n) / d)}%`;
   return (
     <div className="forecast-summary">
-      <span className="metric-label">All days</span>
-      {rows.map(([h, s]) => (
-        <span key={h}>
-          {`${captureName(h, event)}: ${Math.round((100 * s.Hit) / s.days)}% hit, ${Math.round(
-            (100 * (s.Hit + s.Close)) / s.days,
-          )}% hit or close`}
-          <span className="muted">{` (${s.days} days)`}</span>
-        </span>
-      ))}
+      <table className="forecast-summary-table">
+        <thead>
+          <tr><th>Forecast made</th><th>Right call</th><th>Right or one off</th><th>Days</th></tr>
+        </thead>
+        <tbody>
+          {rows.map(([h, s]) => (
+            <tr key={h}>
+              <td>{captureName(h, event)}</td>
+              <td>{pct(s.Hit, s.days)}</td>
+              <td>{pct(s.Hit + s.Close, s.days)}</td>
+              <td className="muted">{s.days}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="muted forecast-summary-note">
+        The forecast calls each day poor, maybe, good or banger. "Right call" means the day turned out in that same
+        band; "one off" means the next band up or down (said maybe, turned out good).
+      </p>
     </div>
   );
 }
@@ -189,7 +206,7 @@ export function ForecastMetric({ date, allData }) {
     <div className="ranking-score">
       <div className="metric-label">1 hr forecast</div>
       <div className="forecast-metric">
-        {shot.Forecast.score != null && <span className="ranking-score-value">{`${shot.Forecast.score.toFixed(1)}%`}</span>}
+        {shot.Forecast.score != null && <span className="ranking-score-value">{Math.round(shot.Forecast.score)}</span>}
         <Bubble tone={CALL_TONE[shot.Forecast.call] ?? ""}>{shot.Forecast.call}</Bubble>
         {shot.Forecast.bucket && (
           <Bubble tone={BUCKET_TONE[shot.Forecast.bucket] ?? ""}>{bucketName(shot.Forecast.bucket)}</Bubble>

@@ -254,7 +254,7 @@ export function CaptureCard({ img, camera, admin = false, event = "sunset", sele
       <div className="day-view-caption">
         <strong>{captureName(img.Label, event)}</strong>
         <span>
-          {img.Time} &middot; Score: {(excluded ? 0 : img["HSV Score"] ?? img.Score).toFixed(1)}%
+          {img.Time} &middot; Score {Math.round(excluded ? 0 : img["HSV Score"] ?? img.Score)}
           {img.Weather?.temperature_2m != null && <> &middot; {Math.round(img.Weather.temperature_2m)}°F</>}
         </span>
         <FlagPill reason={excluded} />
@@ -349,7 +349,7 @@ function WeekView({ date, goTo, byDate, rankedByDate, allData, mark, openDay }) 
                 <Img src={small(image)} alt={`${weekday} ${iso}`} loading="lazy" {...SIZES.photo} />
                 <FlagPill reason={shot.Excluded} className="on-photo" />
               </div>
-              <div className="week-score">{`${shot.Score.toFixed(0)}%`}</div>
+              <div className="week-score">{Math.round(shot.Score)}</div>
               <div className="week-meta">{mobile ? shot.Time : `${captureName(shot.Label, event)} · ${shot.Time}`}</div>
               {call && (
                 <Tip label="Forecast made 1 hr before">
@@ -397,6 +397,16 @@ function YearView({ date, goTo, byDate, allData, onLoadToHsv, permalinkFor, mark
         onNext={() => goTo(shiftDate(date, { years: 1 }))}
         nextDisabled={year >= new Date().getFullYear()}
       />
+      {/* The year is a very long page: jump straight to a month. */}
+      {months.length > 1 && (
+        <nav className="year-jump" aria-label="Jump to month">
+          {months.map(([name, m]) => (
+            <button key={m} className="rank-chip" onClick={() => document.getElementById(`year-month-${m}`)?.scrollIntoView({ block: "start", behavior: "smooth" })}>
+              {name.slice(0, 3)}
+            </button>
+          ))}
+        </nav>
+      )}
       <div className="year-view-list">
         {!months.length && <div className="empty">No captures this year.</div>}
         {months.map(([name, m]) => (
@@ -424,7 +434,7 @@ function YearMonthRow({ year, month, name, byDate, allData, onLoadToHsv, permali
 
   return (
     <>
-      <div className="year-month-row">
+      <div className="year-month-row" id={`year-month-${month}`}>
         <div className="year-month-row-label">{name}</div>
         <div className="year-month-row-strip">
           {days.map(({ iso, entry }) => (
@@ -433,7 +443,7 @@ function YearMonthRow({ year, month, name, byDate, allData, onLoadToHsv, permali
               className={`year-mini-cell has-image${entry.Excluded ? " flagged" : ""}${iso === (openDate ?? mark) ? " selected" : ""}`}
               onClick={() => setOpenDate(iso === openDate ? null : iso)}
             >
-              <Tip label={`${iso} · ${entry.Score.toFixed(0)}%${entry.Excluded ? ` · doesn't count: ${entry.Excluded}` : ""}`}>
+              <Tip label={`${iso} · score ${Math.round(entry.Score)}${entry.Excluded ? ` · doesn't count: ${entry.Excluded}` : ""}`}>
                 <Img src={small(entry.Image)} alt={iso} loading="lazy" {...SIZES.photo} />
               </Tip>
             </div>
@@ -520,7 +530,7 @@ function MonthView({ date, goTo, byDate, allData, onLoadToHsv, permalinkFor, exp
                   <>
                     <Img src={small(entry.Image)} alt={iso} loading="lazy" />
                     <div className="day-time">{entry.Time}</div>
-                    <div className="day-score">{`${entry.Score.toFixed(0)}%`}</div>
+                    <div className="day-score">{Math.round(entry.Score)}</div>
                     <FlagPill reason={entry.Excluded} className="on-photo" />
                   </>
                 )}

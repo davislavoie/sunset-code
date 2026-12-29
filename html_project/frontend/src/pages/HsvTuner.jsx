@@ -49,7 +49,7 @@ export default function HsvTuner({ allData, tuner, setTuner, onLoadToHsv }) {
     .filter((item) => item.Date === selectedDate)
     .map((item) => {
       const label = /^(07_|11_|12_)/.test(item.Label) ? item.Label.slice(3) : item.Label;
-      return { value: item.Image, label: `${item.Time} - ${label} (Score: ${item.Score.toFixed(1)}%)` };
+      return { value: item.Image, label: `${item.Time} - ${label} (score ${Math.round(item.Score)})` };
     });
   const [status, setStatus] = useState("");
 

@@ -57,7 +57,7 @@ export default function MinuteChart({ camera, date, dayImages, current, onSelect
     <div className="detail minute-chart">
       <div className="detail-title">
         <h3>{`Score through the ${event}`}</h3>
-        <span>{mobile ? `Peak ${Math.round(best.score)}/100 ${when(best.minutes, event)}` : `Peak ${best.score.toFixed(1)}% ${when(best.minutes, event)}${rows.length ? " · a frame every minute from 15 before to 30 after" : ""}`}</span>
+        <span>{mobile ? `Peak ${Math.round(best.score)}/100 ${when(best.minutes, event)}` : `Peak ${Math.round(best.score)}/100 ${when(best.minutes, event)}${rows.length ? " · a frame every minute from 15 before to 30 after" : ""}`}</span>
       </div>
       {!mobile && <div className="minute-chart-legend">
         <span><i style={{ background: "var(--sun)" }} /> Score</span>
@@ -112,7 +112,7 @@ export default function MinuteChart({ camera, date, dayImages, current, onSelect
                 {hover && (
                   <div className="scatter-tip minute-chart-tip" style={x(hover.minutes) > width / 2 ? { right: width - x(hover.minutes) + 10, top: 4 } : { left: x(hover.minutes) + 10, top: 4 }}>
                     <div className="scatter-tip-title">{hover.label ? captureName(hover.label, event) : when(hover.minutes, event)}</div>
-                    <div><span>Score</span><b>{`${hover.score.toFixed(1)}%`}</b></div>
+                    <div><span>Score</span><b>{Math.round(hover.score)}</b></div>
                     {!mobile && COLORS.map((c, k) => <div key={c}><span>{COLOR_META[c].label}</span><b>{`${hover.colors[k].toFixed(1)}%`}</b></div>)}
                     {hover.index != null && <div className="minute-chart-hint">Click to show this photo</div>}
                   </div>
@@ -143,7 +143,7 @@ export function ScoreSparkline({ dayImages, event }) {
       <figcaption>{`Score through the ${event}`}</figcaption>
       <div className="week-spark-y" aria-hidden="true"><span>100</span><span>0</span></div>
       <svg className="week-spark" viewBox="0 0 150 40" role="img"
-        aria-label={`Score through the ${event}: peak ${best.score.toFixed(0)}%`}>
+        aria-label={`Score through the ${event}: peak ${Math.round(best.score)} of 100`}>
         <line className="week-spark-zero" x1={x(0)} x2={x(0)} y1={0} y2={40} />
         <polyline points={points.map((p) => `${x(p.minutes)},${y(p.score)}`).join(" ")} />
         <circle cx={x(best.minutes)} cy={y(best.score)} r={2.5} />

@@ -47,7 +47,7 @@ export default function DayDetail({ date, allData, onClose, onLoadToHsv, permali
       <div className="detail-header">
         <div className="detail-title">
           <h3>{captureName(current.Label, event)}</h3>
-          <span>{`${current.Time} · Score ${current.Score.toFixed(1)}%`}</span>
+          <span>{`${current.Time} · Score ${Math.round(current.Score)}`}</span>
           <FlagPill reason={current.Excluded} />
           <GlassPill glass={current.Glass} hsv={current["HSV Score"]} />
         </div>

@@ -7,6 +7,7 @@ import { SkipForward, Undo2 } from "lucide-react";
 import { thumb } from "../api.js";
 import { captureName } from "../DayDetail.jsx";
 import Img, { SIZES } from "../Img.jsx";
+import { queueOrder } from "../myRank.js";
 import SkyTypePill from "../SkyTypePill.jsx";
 
 // Anchors as in analysis/buckets/TAGGING.md's beauty scale.
@@ -17,12 +18,6 @@ export const LEVELS = [
   [70, "Great", "coloured clouds"],
   [90, "On fire", "the sky lit up"],
 ];
-
-/** A stable shuffle (by date), so the queue mixes seasons and doesn't reorder between visits. */
-export function queueOrder(dates) {
-  const h = (s) => [...s].reduce((a, c) => (Math.imul(a ^ c.charCodeAt(0), 2654435761) >>> 0), 2166136261);
-  return [...dates].sort((a, b) => h(a) - h(b) || (a < b ? -1 : 1));
-}
 
 export default function QuickRate({ rows, frames, skyTypes, save, onDone }) {
   const queue = useMemo(() => queueOrder(rows.filter((r) => r.auto).map((r) => r.date)), []); // fixed for the visit

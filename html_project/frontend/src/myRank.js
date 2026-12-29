@@ -1,4 +1,4 @@
-// Ordering helpers for the My ranking page.
+// Ordering helpers for the My ranking page (and the Score tracker's trend line).
 
 const round = (x) => Math.round(x * 100) / 100;
 export const byScore = (a, b) => b.score - a.score || (a.date < b.date ? 1 : -1);
@@ -28,5 +28,22 @@ export function withAuto(ranks, frames, rankedImages) {
     const b = best[date];
     const f = frames[date].find((x) => x.Image === b?.["Raw Image"]) ?? frames[date].find((x) => /^07_/.test(x.Label)) ?? frames[date][0];
     return { date, ts: f.ts, label: f.Label, url: f.Image, score: b && !b.Excluded ? round(b.Score) : 0, auto: true };
+  });
+}
+
+/** A stable shuffle (by date), so the queue mixes seasons and doesn't reorder between visits. */
+export function queueOrder(dates) {
+  const h = (s) => [...s].reduce((a, c) => (Math.imul(a ^ c.charCodeAt(0), 2654435761) >>> 0), 2166136261);
+  return [...dates].sort((a, b) => h(a) - h(b) || (a < b ? -1 : 1));
+}
+
+/** Adds avg: the mean score of the days in the 7 days up to each point. */
+export function withRollingAverage(points, days = 7) {
+  let start = 0;
+  let sum = 0;
+  return points.map((p, i) => {
+    sum += p.value;
+    while (p.date - points[start].date >= days * 864e5) sum -= points[start++].value;
+    return { ...p, avg: sum / (i - start + 1) };
   });
 }

@@ -12,6 +12,13 @@ export const CALLS = [
   [0, "poor"],
 ];
 export const callFor = (pct) => CALLS.find(([cut]) => pct >= cut)[1];
+/** What each call means, in a line: where among this camera's past days the evening should land. */
+export const CALL_MEANING = {
+  banger: "should be one of this camera's best fifth of evenings",
+  good: "should beat most of this camera's evenings (top 40%)",
+  maybe: "about an average evening for this camera: could go either way",
+  poor: "likely one of this camera's duller evenings (bottom third)",
+};
 export const CALL_TONE = { banger: "success", good: "success", maybe: "warning", poor: "destructive" };
 
 const baseLabel = (label) => (label ?? "").split("/").pop();

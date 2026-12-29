@@ -1061,10 +1061,12 @@ a.btn { text-decoration: none; color: var(--text); }
     gap: 16px;
   }
 
+  /* Sort and Sunset type side by side, so the first photo is higher up the screen. */
   .ranking-controls {
-    flex-direction: column;
-    gap: 10px;
+    flex-direction: row;
+    gap: 8px;
   }
+  .ranking-controls > * { flex: 1 1 0; min-width: 0; }
 
   .score-cell {
     flex-direction: row;
@@ -2311,6 +2313,7 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
 
 /* Score Tracker (bklit line chart) */
 .score-chart { height: 420px; cursor: pointer; }
+@media (max-width: 600px) { .score-chart { height: 260px; } }
 .minute-chart-plot { height: 240px; position: relative; cursor: crosshair; }
 .minute-chart-plot svg { display: block; user-select: none; }
 .minute-chart-legend { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 6px 0 2px; font-size: 12px; color: var(--text-muted); }
@@ -2667,7 +2670,11 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
 .forecast-acc { display: inline-flex; align-items: center; gap: 8px; }
 .forecast-sky { max-width: 340px; }
 .forecast-sky .muted { font-size: 0.85em; line-height: 1.3; margin-top: 2px; }
-.forecast-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: 12px; font-size: 0.9em; font-variant-numeric: tabular-nums; }
+.forecast-summary { margin-top: 12px; font-size: 0.9em; font-variant-numeric: tabular-nums; }
+.forecast-summary-table { border-collapse: collapse; width: 100%; max-width: 520px; }
+.forecast-summary-table th { text-align: left; font-weight: 600; color: var(--text-muted); font-size: 0.85em; padding: 4px 10px 4px 0; }
+.forecast-summary-table td { padding: 4px 10px 4px 0; border-top: 1px solid var(--border); }
+.forecast-summary-note { margin: 6px 0 0; font-size: 0.85em; max-width: 520px; }
 .forecast-metric { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .forecast-metric .ranking-score-value { font-size: 1.4em; }
 /* Phones: each forecast row becomes a small card (the six columns don't fit), labels from data-label. */
@@ -2866,7 +2873,8 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
 .quickrate-count { margin-left: auto; font-variant-numeric: tabular-nums; }
 .quickrate-photo { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--tile); }
 .quickrate-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
-.quickrate-strip .myrank-frame { flex: none; width: 96px; }
+.quickrate-strip .myrank-frame { flex: none; width: 84px; padding: 0; }
+.quickrate-strip .myrank-frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .quickrate-levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .quickrate-level {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
@@ -2892,3 +2900,17 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
   .quickrate-hint { display: none; }
   .quickrate-name { font-size: 0.95em; }
 }
+
+/* Touch screens: tap targets at least 44px (phone review 2026-12-26). */
+@media (pointer: coarse) {
+  .tab-btn { min-height: 44px; min-width: 44px; padding: 6px 10px; }
+  .lightbox-hud button { min-width: 44px; height: 44px; }
+  .lightbox-close { width: 44px; height: 44px; }
+}
+
+/* Year view: month jump bar, sticky under the phone top bar. */
+.year-jump { display: flex; gap: 6px; overflow-x: auto; padding: 6px 0; margin-bottom: 8px; position: sticky; top: 0; z-index: 5; background: var(--bg); }
+.year-jump .rank-chip { flex: none; }
+.year-month-row { scroll-margin-top: 110px; }
+@media (max-width: 768px) { .year-jump { top: 52px; } }
+.forecast-meaning { margin: 0 0 8px; font-size: 0.9em; }

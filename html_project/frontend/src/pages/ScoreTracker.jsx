@@ -12,6 +12,7 @@ import { YAxis } from "@/components/charts/y-axis";
 import { GRID_STYLE, INSTANT_TOOLTIP, monthTicks } from "../chartTheme.js";
 import { thumb } from "../api.js";
 import { toCsv } from "../csv.js";
+import { withRollingAverage } from "../myRank.js";
 import { captureName } from "../DayDetail.jsx";
 import { horizonOf, summary } from "../forecast.js";
 import { ForecastSummary } from "../Forecast.jsx";
@@ -26,13 +27,9 @@ export default function ScoreTracker({ data, camera }) {
   const rows = data.ranked_images;
   const [tab, setTab] = useState("chart");
   const [selected, setSelected] = useState(null);
-  const points = useMemo(
-    () =>
-      rows
-        .map((row) => ({ date: new Date(row.dt_local), score: row.Score, value: row.Score, row }))
-        .sort((a, b) => a.date - b.date),
-    [rows],
-  );
+  const points = useMemo(() => withRollingAverage(
+    rows.map((row) => ({ date: new Date(row.dt_local), score: row.Score, value: row.Score, row })).sort((a, b) => a.date - b.date),
+  ), [rows]);
 
   const xTicks = useMemo(() => (points.length ? monthTicks(points[0].date, points.at(-1).date) : {}), [points]);
 
@@ -80,21 +77,24 @@ export default function ScoreTracker({ data, camera }) {
             <div className="score-chart">
               <LineChart data={points} aspectRatio="" className="h-full" margin={{ left: 40, right: 16 }} yDomain={[0, 100]}>
                 <Grid {...GRID_STYLE} horizontal rowTickValues={SCORE_TICKS} vertical numTicksColumns={12} />
-                {/* Straight segments between days (no smoothing) with every day drawn as a point */}
+                {/* Every day as a dot (joining them drew a 0-to-100 zigzag), and a 7-day average line for the trend */}
                 <Line
                   dataKey="value"
-                  stroke="var(--chart-2)"
-                  strokeWidth={1.5}
+                  stroke="transparent"
+                  strokeWidth={0}
                   curve={curveLinear}
+                  showHighlight={false}
                   showMarkers
-                  markers={{ radius: 2.5, strokeWidth: 0, ringGap: 0, fadeOnHover: false }}
+                  markers={{ radius: 2.5, strokeWidth: 0, ringGap: 0, fadeOnHover: false, fill: "color-mix(in srgb, var(--chart-2) 55%, transparent)" }}
                 />
+                <Line dataKey="avg" stroke="var(--chart-3)" strokeWidth={2} curve={curveLinear} />
                 <YAxis tickValues={SCORE_TICKS} formatValue={(v) => `${v}`} />
                 <XAxis {...xTicks} />
                 <ChartTooltip
                   {...INSTANT_TOOLTIP}
                   rows={(point) => [
-                    { color: "var(--chart-2)", label: "Color score", value: `${point.score.toFixed(1)}%` },
+                    { color: "var(--chart-2)", label: "Color score", value: `${Math.round(point.score)}` },
+                    { color: "var(--chart-3)", label: "7-day average", value: `${Math.round(point.avg)}` },
                     { color: "var(--chart-3)", label: "Best shot", value: point.row.Time },
                   ]}
                 />
@@ -110,9 +110,9 @@ export default function ScoreTracker({ data, camera }) {
 
       <h4>Summary Statistics</h4>
       <div className="stats-row">
-        <Stat label="Average Score" value={(scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1)} />
-        <Stat label="Highest Score" value={Math.max(...scores).toFixed(1)} />
-        <Stat label="Lowest Score" value={Math.min(...scores).toFixed(1)} />
+        <Stat label="Average Score" value={Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)} />
+        <Stat label="Highest Score" value={Math.round(Math.max(...scores))} />
+        <Stat label="Lowest Score" value={Math.round(Math.min(...scores))} />
         <Stat label="Total Images" value={rows.length} />
       </div>
       {/* How often each forecast shot called the day right (moved off the phone Day view). */}

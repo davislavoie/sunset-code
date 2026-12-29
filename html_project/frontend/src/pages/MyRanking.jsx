@@ -77,11 +77,13 @@ export default function MyRanking({ data, camera }) {
   return (
     <>
       <h1>My ranking</h1>
-      <p className="muted">
+      {filter === "quick" ? (
+        <p className="muted">One day you haven't reviewed at a time: tap how good it was. {ranks.length} of {all.length} days reviewed.</p>
+      ) : <p className="muted">
         Every day starts with the auto ranking's best frame and score. Fix the ones that are wrong: change the score,
         nudge it with the arrows (half a point a press), or choose another frame. Only days you've touched are saved as yours.{" "}
         {ranks.length} of {all.length} days reviewed.
-      </p>
+      </p>}
       <div className="ranking-controls">
         {Object.entries(FILTERS).map(([k, label]) => (
           <button key={k} className={`rank-chip${filter === k ? " active" : ""}`} aria-pressed={filter === k}
