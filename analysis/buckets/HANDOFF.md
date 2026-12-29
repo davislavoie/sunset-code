@@ -217,15 +217,21 @@ outcome prompt, no hint); `bench_report.py` scores it. Results in `bench/`. 46-5
 - Ollama: 28 GB cap, 2 models loaded, 4k context. Watch loop reads only the last 3 days (audit 12, `e1390b2`).
 - An eGPU over Thunderbolt 4 (NVIDIA, 16-24 GB) would make reads ~2-5 s and a 30B-class backfill an hour.
 
+### Done 2026-12-29
+
+- **InfluxDB bound to 127.0.0.1** (audit's top finding; `~/Documents/influxdb/compose.yml`, not in git). Every
+  container uses `http://influxdb:8086` on the `influx` network; the only port users in 72 h of logs were the host
+  crons (geotag, tracy refresh) and curl, all on localhost. `influx -host 100.107.153.41` no longer works: use
+  `influx` (localhost) on the NUC, or an SSH tunnel from elsewhere.
+
 ## Next steps (in order)
 
 1. Rate days with Quick rate (a few hundred), then refit the forecast against My ranking as the target.
 2. After ~3 weeks: `python -m ai_analysis track`: is "good" from the midday call right about half the time?
    Does the combined sunset type match new hand tags (re-tag with `label_set.py` + `jobs/` + `votes.py`)?
-3. Bind InfluxDB to 127.0.0.1 (or add auth): check who reads it over the network first (Grafana, garmin).
-4. Open audit items: image proxy / image server expose more than photos (5-7), watch loop rereads full
-   history every pass (12), `drop-ranked --delete` (13), thumbnail race and pruning (14-15).
-5. Optional: the combined 1h sky read for the Forecast tab's "what the camera sees at 1h" (fuse1h.py, 65% vs 55%).
+3. Open audit items: image proxy / image server expose more than photos (5-7), `drop-ranked --delete` (13),
+   thumbnail race and pruning (14-15). (12, the watch loop rereading full history, is done: `e1390b2`.)
+4. Optional: the combined 1h sky read for the Forecast tab's "what the camera sees at 1h" (fuse1h.py, 65% vs 55%).
 
 ## Older next steps
 
@@ -263,7 +269,7 @@ outcome prompt, no hint); `bench_report.py` scores it. Results in `bench/`. 46-5
 - Open-Meteo's historical-forecast API returned 429 for hours on 2026-12-17. The plain forecast API only covers
   about the last 85 days. `fan.py` tries both.
 - There is no rebuild webhook any more: pushing doesn't deploy. Rebuild the containers yourself.
-- qwen reads compete for one Ollama (6 GB cap): `sky.py`, `skytype.py` in `watch`, and any backfill. They queue.
+- qwen reads compete for one Ollama (28 GB cap, 2 models loaded): `sky.py`, `skytype.py` in `watch`, and any backfill. They queue.
 - A bad sky tag is the commonest error. Bolton's smudged lens reads as "haze"; a textured lit deck reads as
   "overcast". `TAGGING.md` and the qwen prompt both warn about this.
 - `analysis_export/` is gitignored. Recreate it from InfluxDB as above.
