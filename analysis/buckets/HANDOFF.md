@@ -197,6 +197,26 @@ called a lit cirrus / altocumulus evening "canvas": canvas recall 0-9% on the ch
 - First live combined sunset types (Dec 28): wcax overcast 90%, Bolton haze 97% (summit in the low deck); btv
   none (every shot view_blocked).
 
+### Vision model benchmark, night of 2026-12-28 (64 GB RAM)
+
+`bench_vision.py` (runs in the ai-analysis container) reads each labelled day's best lit shot (896 px, the
+outcome prompt, no hint); `bench_report.py` scores it. Results in `bench/`. 46-51 clean v3 days:
+
+| | right | clear | canvas | median s/read |
+|---|---|---|---|---|
+| qwen3-vl:30b (MoE, CPU) | 23/46 | 1/9 | 7/17 | 114 |
+| qwen3-vl:4b (CPU) | 23/46 | 6/9 | 2/17 | 73 |
+| qwen3-vl:4b (Iris Xe, Vulkan) | 27/51 | | | 31 |
+| combined classifier (held out) | 37/46 | | | |
+
+- The 30B is no better overall (better on canvas, calls clear evenings "haze"), and right on only 1 of the
+  combined classifier's misses: not worth a 45 h CPU backfill. qwen3-vl:8b was slower than both (417 s).
+  Both deleted; the 4B stays.
+- **The Iris Xe is on** (`OLLAMA_IGPU_ENABLE`, /dev/dri): the 4B agrees with the CPU on 49/51 days at 2.3x
+  speed. It returns garbage for the 30B: test any other model before using it on the iGPU.
+- Ollama: 28 GB cap, 2 models loaded, 4k context. Watch loop reads only the last 3 days (audit 12, `e1390b2`).
+- An eGPU over Thunderbolt 4 (NVIDIA, 16-24 GB) would make reads ~2-5 s and a 30B-class backfill an hour.
+
 ## Next steps (in order)
 
 1. Rate days with Quick rate (a few hundred), then refit the forecast against My ranking as the target.

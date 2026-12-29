@@ -119,8 +119,13 @@ services:
       OLLAMA_NUM_PARALLEL: "1"        # one photo at a time
       OLLAMA_MAX_LOADED_MODELS: "2"   # the live 4B and a second model (benchmarks) without swapping
       OLLAMA_CONTEXT_LENGTH: "4096"   # a read is ~1,500 tokens; the default context reserves GBs of cache
+      # Iris Xe via Vulkan: qwen3-vl:4b reads 2.3x faster (31 vs 73 s) and agree with the CPU on 49 of 51 days.
+      # qwen3-vl:30b returns garbage on it (cloud_cover -3333333333333333): run anything else with num_gpu 0 or test first.
+      OLLAMA_IGPU_ENABLE: "1"
       OLLAMA_KEEP_ALIVE: "10m"        # unload the model between batches to free RAM
-    mem_limit: 28g                    # 64 GB NUC: room for qwen3-vl:30b (~22 GB) beside capture, InfluxDB and the rest
+    devices:
+      - /dev/dri:/dev/dri
+    mem_limit: 28g                    # 64 GB NUC: room for a second, bigger model beside capture, InfluxDB and the rest
     expose:
       - "11434"
 
