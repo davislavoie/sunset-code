@@ -23,6 +23,8 @@ from . import store, weather
 log = logging.getLogger(__name__)
 
 MODEL = os.environ.get("SKY_MODEL", "qwen3-vl:4b")
+# One read takes 70-200 s on the NUC's CPU when Ollama is busy; past this it is stuck, not slow.
+OLLAMA_TIMEOUT = 300
 LABELS = {"02_1h_pre": "1 hour", "03_45m_pre": "45 minutes", "04_30m_pre": "30 minutes", "05_15m_pre": "15 minutes"}
 WIDTH = 320
 
@@ -66,7 +68,7 @@ def ask(image_bytes, label, ollama_url):
             "messages": [{"role": "user", "content": PROMPT.format(when=LABELS[label]),
                           "images": [base64.b64encode(buf.getvalue()).decode()]},
                          {"role": "assistant", "content": "<think>\n\n</think>\n\n"}]}
-    resp = requests.post(f"{ollama_url.rstrip('/')}/api/chat", json=body, timeout=900)
+    resp = requests.post(f"{ollama_url.rstrip('/')}/api/chat", json=body, timeout=OLLAMA_TIMEOUT)
     resp.raise_for_status()
     return json.loads(resp.json()["message"]["content"])
 
@@ -101,6 +103,10 @@ def fill(client, camera, ollama_url, recent=None, limit=None):
                 client.write_points([store.field_point(p, {"sky_model": MODEL})])  # photo gone: don't retry
             else:
                 log.warning("%s: sky read failed for %s: %s", camera, p.get("url"), e)
+        except requests.Timeout:
+            # A stuck Ollama would hold the whole watch loop for one timeout per shot: give up for this pass.
+            log.warning("%s: Ollama timed out on %s; skipping the rest of this pass", camera, p.get("url"))
+            break
         except (requests.RequestException, ValueError, KeyError, TypeError) as e:
             log.warning("%s: sky read failed for %s: %s", camera, p.get("url"), e)
     if todo:

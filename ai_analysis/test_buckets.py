@@ -142,6 +142,17 @@ class SkyTypeTests(unittest.TestCase):
             a, extra = skytype.read_outcome(b"", {"goes_fan": 0.05}, "", "u", "sunset")
         self.assertEqual((ask.call_count, extra), (1, {"sky_type_width": 896}))
 
+    def test_an_ollama_timeout_ends_the_pass(self):
+        jobs = [({"url": f"u{i}", "label": "02_1h_pre", "camera": "btv_echo_cam", "time": "2026-09-01T22:00:00Z"}, "")
+                for i in range(3)]
+        with mock.patch.object(skytype, "todo", return_value=jobs), \
+                mock.patch.object(skytype.store, "captures", return_value=[]), \
+                mock.patch.object(skytype.store, "image_bytes", return_value=b""), \
+                mock.patch.object(skytype.weather, "camera_config", return_value={}), \
+                mock.patch.object(skytype, "ask", side_effect=skytype.requests.Timeout) as ask:
+            self.assertEqual(skytype.fill(mock.Mock(), "btv_echo_cam", "u"), 0)
+        self.assertEqual(ask.call_count, 1)
+
     def test_old_outcome_reads_are_read_again_but_not_hand_tags(self):
         day = [{"time": f"2026-09-01T22:{m:02d}:00Z", "label": lab, "score": s, "camera": "btv_echo_cam",
                 "sky_type_model": "qwen3-vl:4b"}

@@ -31,6 +31,7 @@ BUCKET = {"bluebird": "clear", "cirrus": "canvas", "mid_broken": "canvas", "cumu
 BUCKETS = ["clear", "canvas", "puffy", "breakup", "grey", "haze"]
 FORECAST_LABEL = "02_1h_pre"
 TAGS_MODEL = "claude-tags"
+OLLAMA_TIMEOUT = sky.OLLAMA_TIMEOUT
 WIDTH = 448  # the 1h read (a forecast input: bucket_model.json was trained on reads at this size)
 # The outcome read (the evening's best shot) is sent bigger: at 448 px thin lit streaks are a few pixels thick
 # and the model called vivid cirrus evenings "bluebird" (e.g. btv 2026-12-22).
@@ -77,7 +78,7 @@ def ask(image_bytes, when, ollama_url, event="sunset", width=WIDTH, hint=""):
             "messages": [{"role": "user", "content": PROMPT.format(event=event, when=when) + hint,
                           "images": [base64.b64encode(buf.getvalue()).decode()]},
                          {"role": "assistant", "content": "<think>\n\n</think>\n\n"}]}
-    resp = requests.post(f"{ollama_url.rstrip('/')}/api/chat", json=body, timeout=900)
+    resp = requests.post(f"{ollama_url.rstrip('/')}/api/chat", json=body, timeout=OLLAMA_TIMEOUT)
     resp.raise_for_status()
     return json.loads(resp.json()["message"]["content"])
 
@@ -176,6 +177,10 @@ def fill(client, camera, ollama_url, recent=None, limit=None):
                 client.write_points([store.field_point(p, {"sky_type_model": "missing"})])  # photo gone: don't retry
             else:
                 log.warning("%s: sky type failed for %s: %s", camera, p.get("url"), e)
+        except requests.Timeout:
+            # A stuck Ollama would hold the whole watch loop for one timeout per shot: give up for this pass.
+            log.warning("%s: Ollama timed out on %s; skipping the rest of this pass", camera, p.get("url"))
+            break
         except (requests.RequestException, ValueError, KeyError, TypeError) as e:
             log.warning("%s: sky type failed for %s: %s", camera, p.get("url"), e)
     if jobs:

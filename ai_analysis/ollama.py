@@ -16,7 +16,8 @@ def ensure_model(model, ollama_url):
         return
     log.info("Downloading %s into Ollama (one-time, a few GB)...", model)
     # Stream the pull so progress shows up instead of a long silence.
-    with requests.post(f"{base}/api/pull", json={"model": model, "stream": True}, stream=True, timeout=None) as resp:
+    with requests.post(f"{base}/api/pull", json={"model": model, "stream": True}, stream=True,
+                       timeout=(30, 600)) as resp:  # a pull that sends nothing for 10 min is stuck
         resp.raise_for_status()
         last_logged = -10
         for line in resp.iter_lines():

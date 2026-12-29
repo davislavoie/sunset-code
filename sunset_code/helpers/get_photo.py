@@ -2,6 +2,7 @@ from yt_dlp import YoutubeDL
 import os
 import cv2
 from datetime import date
+from sunset_code.helpers.helpers import local_today
 
 
 def get_video_url(stream_url):
@@ -35,7 +36,7 @@ def get_photo(photo_interval, stream_url, influx_tag):
     success, frame = cap.read()
 
     if success:
-        filename = photo_interval + "_" + date.today().strftime("%m-%d-%Y") + ".jpg"
+        filename = photo_interval + "_" + local_today().strftime("%m-%d-%Y") + ".jpg"
         frame, photo_filepath = image_push(frame, filename, influx_tag)
         cap.release()
         return frame, photo_filepath
@@ -48,9 +49,10 @@ def get_photo(photo_interval, stream_url, influx_tag):
 
 def image_push(frame, filename, influx_tag):
 
-    year = date.today().strftime('%Y')
-    month = date.today().strftime("%m") + "-" + date.today().strftime("%B")
-    day =  date.today().strftime("%m-%d-%Y")
+    today = local_today()  # the camera's date, not the container's UTC one
+    year = today.strftime('%Y')
+    month = today.strftime("%m") + "-" + today.strftime("%B")
+    day = today.strftime("%m-%d-%Y")
 
     pictures_dir = os.environ.get("PICTURES_DIR", os.path.expanduser("~/Pictures"))
     photo_dir = os.path.join(pictures_dir, "sunset_images", influx_tag, year, month, day)

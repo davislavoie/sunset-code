@@ -2,19 +2,27 @@ import json
 from astral.sun import sun
 from astral import Observer
 from datetime import date, timedelta, datetime, timezone
+from zoneinfo import ZoneInfo
 import os
 import numpy as np
-from matplotlib import pyplot as plt
 from influxdb import InfluxDBClient
 from sunset_code.helpers.open_metro_weater_api import weather_fetch, path_clouds
 
 
-def sunset_time(day=date.today(), lat=44.477101, lon=-73.221253, altitude=200, timezone_str='America/New_York', mode='sunset'):
+def local_today(timezone_str=None):
+    """Today's date where the camera is. The containers run on UTC, and a summer evening's sunset (and its
+    post-sunset shots) is after midnight UTC, so date.today() would be tomorrow."""
+    return datetime.now(ZoneInfo(timezone_str or os.environ.get("TIMEZONE") or "America/New_York")).date()
+
+
+def sunset_time(day=None, lat=44.477101, lon=-73.221253, altitude=200, timezone_str='America/New_York', mode='sunset'):
 
     """
-    Returns dict of UTC time intervals before and after sunset or sunrise.
+    Returns dict of UTC time intervals before and after sunset or sunrise, for `day` (default: the camera's
+    local today; a default of date.today() would be fixed at import time and be the UTC date).
     mode: 'sunset' or 'sunrise'
     """
+    day = day or local_today(timezone_str)
     observer = Observer(latitude=lat, longitude=lon, elevation=altitude)
     s = sun(observer, date=day, tzinfo=timezone_str)
 
