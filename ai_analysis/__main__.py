@@ -14,6 +14,7 @@ after a change to sunset_process.py / hsv_score.json.
   python -m ai_analysis fan      --camera all [--since ...] [--before ...]   # ICON cloud on 3 lines toward the sun (fan_*)
   python -m ai_analysis skytype  --camera all [--limit N] [--import analysis/buckets/sky_tags.csv]   # sky type of the 1h and best shots
   python -m ai_analysis skyfuse  --camera all [--refill]   # the sunset type from every source (skytype_model.json) on best shots
+  python -m ai_analysis track    # the logged midday calls and combined sunset types against the outcomes
   python -m ai_analysis reflect  --camera all   # "Glass lake" badge: mirror score on btv_echo_cam captures
   python -m ai_analysis cleanup  --camera all [--delete]   # list (or remove) entries whose photo you deleted
   python -m ai_analysis rescore  --camera all [--since ...] [--before ...] [--dry-run]   # new HSV scores, in place
@@ -35,7 +36,7 @@ from datetime import date
 import requests
 from influxdb import InfluxDBClient
 
-from . import band, fan, goes, metar, predict, reflect, sky, skyfuse, skytype, store, views, weather
+from . import band, fan, goes, metar, midday, predict, reflect, sky, skyfuse, skytype, store, views, weather
 from .ollama import ensure_model
 from .rescore import drop_ranked, rescore
 
@@ -69,6 +70,7 @@ def watch(_args):
                      lambda: skytype.fill(client, camera, OLLAMA_URL, recent="2d"),
                      # Redone each pass for the last day: GOES and METAR can land after the first call.
                      lambda: skyfuse.fill(client, camera, recent="1d", refill=True),
+                     lambda: midday.fill(client, camera),
                      lambda: predict.fill(client, camera),
                      lambda: views.fill_fingerprints(client, camera), lambda: reflect.fill(client, camera)]
             steps.append(lambda: views.apply_bad_views(client, camera))
@@ -179,6 +181,11 @@ def skyfuse_cmd(args):
         skyfuse.fill(client, camera, refill=args.refill)
 
 
+def track_cmd(_args):
+    client = influx()
+    midday.report(client, store.cameras(client))
+
+
 def band_cmd(args):
     client = influx()
     for camera in camera_list(client, args.camera):
@@ -235,6 +242,7 @@ def main():
     u = sub.add_parser("skyfuse", help="the evening's sunset type from every data source, on each day's best lit shot")
     u.add_argument("--camera", required=True, help="camera tag, or 'all'")
     u.add_argument("--refill", action="store_true", help="redo days that already have one")
+    sub.add_parser("track", help="how the logged midday calls and combined sunset types have done")
     b = sub.add_parser("band", help="add the horizon light band (horizon_lift) to the pre shots that lack it")
     b.add_argument("--camera", required=True, help="camera tag, or 'all'")
     x = sub.add_parser("cleanup", help="list (or --delete) entries whose photo file is gone")
@@ -242,7 +250,7 @@ def main():
     x.add_argument("--delete", action="store_true", help="actually remove them (default: just list)")
     args = parser.parse_args()
     commands = {"rescore": rescore_cmd, "drop-ranked": drop_ranked_cmd, "weather": weather_cmd, "predict": predict_cmd,
-                "views": views_cmd, "reflect": reflect_cmd, "band": band_cmd, "fan": fan_cmd, "skytype": skytype_cmd, "skyfuse": skyfuse_cmd, "sky": sky_cmd, "metar": metar_cmd, "goes": goes_cmd, "cleanup": cleanup_cmd}
+                "views": views_cmd, "reflect": reflect_cmd, "band": band_cmd, "fan": fan_cmd, "skytype": skytype_cmd, "skyfuse": skyfuse_cmd, "track": track_cmd, "sky": sky_cmd, "metar": metar_cmd, "goes": goes_cmd, "cleanup": cleanup_cmd}
     commands.get(args.command, watch)(args)
 
 

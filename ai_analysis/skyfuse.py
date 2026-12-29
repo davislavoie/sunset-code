@@ -142,8 +142,10 @@ def fill(client, camera, recent=None, refill=False, model=None):
             continue  # neither satellite nor airport data yet: try again next pass
         x, d = day_features(camera, day, day_points, texture)
         bucket, typ, probs = classify(model, x)
+        # sky_type_fused keeps the call when a hand-checked tag later replaces sky_type (its track record).
         writes.append(store.field_point(d, {"sky_type": typ, "sky_bucket": bucket, "sky_type_model": MODEL_NAME,
-                                            "sky_type_probs": json.dumps({b: round(v, 3) for b, v in probs.items()})}))
+                                            "sky_type_probs": json.dumps({b: round(v, 3) for b, v in probs.items()}),
+                                            "sky_type_fused": typ, "sky_bucket_fused": bucket}))
     if writes:
         client.write_points(writes)
     log.info("%s: combined sunset type on %d days", camera, len(writes))
