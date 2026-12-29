@@ -43,11 +43,11 @@ def mirror_score(image_bytes):
     return best
 
 
-def fill(client, camera):
+def fill(client, camera, recent=None):
     """Score captures that don't have a mirror_score yet (all of history the first time)."""
     if camera not in CAMERAS:
         return 0
-    todo = [p for p in store.captures(client, camera) if p.get("mirror_score") is None]
+    todo = [p for p in store.captures(client, camera, recent=recent) if p.get("mirror_score") is None]
     writes = []
     for p in todo:
         try:

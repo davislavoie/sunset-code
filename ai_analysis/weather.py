@@ -56,10 +56,11 @@ def weather_for(point, hours):
     return {k: float(v) for k, v in hours.get(hour, {}).items() if v is not None}
 
 
-def fill(client, camera, since=None, before=None, refill=False):
-    """Add weather overhead and toward the sunset to captures missing either."""
-    return (fill_overhead(client, camera, since, before, refill) + fill_path(client, camera, since, before, refill)
-            + fill_path(client, camera, since, before, refill, icon=True))
+def fill(client, camera, since=None, before=None, refill=False, recent=None):
+    """Add weather overhead and toward the sunset to captures missing either.
+    recent: only look at captures this new (InfluxQL duration, e.g. "3d"): the watch loop's setting."""
+    return (fill_overhead(client, camera, since, before, refill, recent) + fill_path(client, camera, since, before, refill, recent=recent)
+            + fill_path(client, camera, since, before, refill, icon=True, recent=recent))
 
 
 # ICON (DWD) predicts the sunset better from the path cloud than best_match, which is HRRR over
@@ -90,7 +91,7 @@ def icon_path_hourly(latitude, longitude, bearing, start_date, end_date):
     return hours
 
 
-def fill_path(client, camera, since=None, before=None, refill=False, icon=False):
+def fill_path(client, camera, since=None, before=None, refill=False, icon=False, recent=None):
     """Clouds along the sunset (sunrise) direction, with the pipeline's own functions so history
     matches what captures get live (icon=True: the same points from the ICON model). One request
     per run of days sharing a sun bearing, covering just those days: Open-Meteo counts a long date
@@ -98,7 +99,7 @@ def fill_path(client, camera, since=None, before=None, refill=False, icon=False)
     from sunset_code.helpers.open_metro_weater_api import path_hourly, sun_bearing
 
     fetch, key = (icon_path_hourly, "path80_icon_cloud_cover_low") if icon else (path_hourly, "path80_cloud_cover_low")
-    todo = [p for p in store.captures(client, camera, since=since, before=before)
+    todo = [p for p in store.captures(client, camera, recent=recent, since=since, before=before)
             if refill or p.get(key) is None]
     if not todo:
         return 0
@@ -131,9 +132,9 @@ def fill_path(client, camera, since=None, before=None, refill=False, icon=False)
     return done
 
 
-def fill_overhead(client, camera, since=None, before=None, refill=False):
+def fill_overhead(client, camera, since=None, before=None, refill=False, recent=None):
     """Add weather to the camera's captures that don't have it yet. Returns how many got it."""
-    todo = [p for p in store.captures(client, camera, since=since, before=before)
+    todo = [p for p in store.captures(client, camera, recent=recent, since=since, before=before)
             if refill or p.get("cloud_cover_total") is None]
     if not todo:
         return 0

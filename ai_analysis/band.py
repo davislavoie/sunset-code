@@ -46,9 +46,9 @@ def horizon_lift(image_bytes):
     return float(band.mean() - sky.mean())
 
 
-def fill(client, camera):
-    """Add horizon_lift to pre shots that don't have it (all of history the first time)."""
-    todo = [p for p in store.captures(client, camera)
+def fill(client, camera, recent=None):
+    """Add horizon_lift to pre shots that don't have it (all of history the first time; recent: only this new)."""
+    todo = [p for p in store.captures(client, camera, recent=recent)
             if predict.label_of(p) and p.get("horizon_lift") is None]
     writes = []
     for p in todo:

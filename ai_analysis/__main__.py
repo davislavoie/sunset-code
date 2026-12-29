@@ -54,6 +54,9 @@ def influx():
     )
 
 
+RECENT = "3d"  # how far back the watch loop looks for captures to fill in
+
+
 def watch(_args):
     client = influx()
     try:
@@ -64,7 +67,11 @@ def watch(_args):
     while True:
         for camera in store.cameras(client):
             # Each step on its own, so e.g. Open-Meteo being down doesn't stop thumbs from applying.
-            steps = [lambda: weather.fill(client, camera), lambda: metar.fill(client, camera), lambda: goes.fill(client, camera), lambda: band.fill(client, camera),
+            # Steps that only fill in new captures look at the last 3 days (audit 12: reading every camera's whole
+            # history ~9 times a pass loaded InfluxDB and, through one never-filled capture, made Open-Meteo calls
+            # for months of data). History is the CLI backfills' job. predict and the bad-view rule need all of it.
+            steps = [lambda: weather.fill(client, camera, recent=RECENT), lambda: metar.fill(client, camera, recent=RECENT),
+                     lambda: goes.fill(client, camera), lambda: band.fill(client, camera, recent=RECENT),
                      lambda: fan.fill(client, camera, recent="3d"),
                      lambda: sky.fill(client, camera, OLLAMA_URL, recent="2d"),
                      lambda: skytype.fill(client, camera, OLLAMA_URL, recent="2d"),
@@ -72,7 +79,7 @@ def watch(_args):
                      lambda: skyfuse.fill(client, camera, recent="1d", refill=True),
                      lambda: midday.fill(client, camera),
                      lambda: predict.fill(client, camera),
-                     lambda: views.fill_fingerprints(client, camera), lambda: reflect.fill(client, camera)]
+                     lambda: views.fill_fingerprints(client, camera, recent=RECENT), lambda: reflect.fill(client, camera, recent=RECENT)]
             steps.append(lambda: views.apply_bad_views(client, camera))
             for step in steps:
                 try:

@@ -45,9 +45,9 @@ def vector(fp):
     return v / n if n else None
 
 
-def fill_fingerprints(client, camera):
+def fill_fingerprints(client, camera, recent=None):
     """Fingerprint captures that don't have one yet (all of history the first time)."""
-    todo = [p for p in store.captures(client, camera) if p.get("view_fp") is None]
+    todo = [p for p in store.captures(client, camera, recent=recent) if p.get("view_fp") is None]
     writes = []
     for p in todo:
         try:
