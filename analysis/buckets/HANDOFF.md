@@ -222,7 +222,9 @@ outcome prompt, no hint); `bench_report.py` scores it. Results in `bench/`. 46-5
 - **InfluxDB bound to 127.0.0.1** (audit's top finding; `~/Documents/influxdb/compose.yml`, not in git). Every
   container uses `http://influxdb:8086` on the `influx` network; the only port users in 72 h of logs were the host
   crons (geotag, tracy refresh) and curl, all on localhost. `influx -host 100.107.153.41` no longer works: use
-  `influx` (localhost) on the NUC, or an SSH tunnel from elsewhere.
+  `influx` (localhost) on the NUC, or `ssh -L 8086:localhost:8086 nuc12` from elsewhere. The web apps (Grafana :3000,
+  dashboard :8502, track-map :8090/:8092, tracy :8094, Immich :2283) still work over the tailnet. To undo: put
+  the port back to `"8086:8086"` and `docker compose up -d` there (or add auth instead).
 
 ## Next steps (in order)
 
