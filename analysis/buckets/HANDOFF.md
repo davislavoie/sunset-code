@@ -179,13 +179,33 @@ called a lit cirrus / altocumulus evening "canvas": canvas recall 0-9% on the ch
 - Headless tagging: `claude -p` needs `--setting-sources project` because `~/.claude/settings.json` has an
   invalid `"mcp__*"` allow rule (Claude Code refuses to start with it).
 
+### Done 2026-12-28 (deployed: captures, ai-analysis, dashboard)
+
+- **Capture date bug fixed** (`22e2249`): `sunset_time` defaulted to `date.today()` (UTC, fixed at import); a
+  restart between midnight UTC and a summer sunset scheduled tomorrow, and post-sunset shots went into
+  tomorrow's folder. Now `helpers.local_today()` (camera's TIMEZONE).
+- **Ollama**: reads time out at 300 s (real reads take 70-200 s) and a timeout ends that step's pass; the model
+  pull gives up after 10 silent minutes.
+- **Track records** (`cca073e`): `midday.py` logs the Tonight card's call once a day per sunset camera between
+  11:00 and 2 h before sunset (measurement `midday_call`, with its cloud inputs); `skyfuse` also writes
+  `sky_type_fused`, which tag imports don't overwrite. `python -m ai_analysis track` reports both.
+- **Quick rate** (My ranking): one unreviewed day at a time, Dud/Meh/Nice/Great/On fire (10-90), Skip/Undo,
+  keys 1-5. 157 of 432 btv days were rated.
+- **Phone fixes**: dots + 7-day average on the score chart, forecast accuracy table, whole-number scores
+  everywhere, low/mid/high cloud words, side-by-side selects, two colour chips, Year jump bar, call meaning,
+  44 px tap targets.
+- First live combined sunset types (Dec 28): wcax overcast 90%, Bolton haze 97% (summit in the low deck); btv
+  none (every shot view_blocked).
+
 ## Next steps (in order)
 
-0. Watch the live sunset type for a few weeks (pill tooltip: how sure, what the vision model said). New days get
-   `skyfuse`; re-tag new days with `label_set.py` + `jobs/` + `votes.py --final` and refit `fuse.py --soft --write`
-   once there are ~100 more.
-1. Bind InfluxDB to 127.0.0.1 (or add auth) — needs a check of who reads it over the network (Grafana, garmin).
-2. Watch the midday call against outcomes for a few weeks (it isn't stored; log it if you want a track record).
+1. Rate days with Quick rate (a few hundred), then refit the forecast against My ranking as the target.
+2. After ~3 weeks: `python -m ai_analysis track`: is "good" from the midday call right about half the time?
+   Does the combined sunset type match new hand tags (re-tag with `label_set.py` + `jobs/` + `votes.py`)?
+3. Bind InfluxDB to 127.0.0.1 (or add auth): check who reads it over the network first (Grafana, garmin).
+4. Open audit items: image proxy / image server expose more than photos (5-7), watch loop rereads full
+   history every pass (12), `drop-ranked --delete` (13), thumbnail race and pruning (14-15).
+5. Optional: the combined 1h sky read for the Forecast tab's "what the camera sees at 1h" (fuse1h.py, 65% vs 55%).
 
 ## Older next steps
 
