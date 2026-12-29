@@ -2859,3 +2859,36 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
 @media (max-width: 768px) { .sidebar .sidebar-camera { display: none; } }
 /* Watch live: a real button-sized tap target. */
 .config-card a.config-url { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; margin-top: 8px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; }
+
+/* Quick rate (My ranking): one day at a time, five big buttons. */
+.quickrate { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.quickrate-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.quickrate-count { margin-left: auto; font-variant-numeric: tabular-nums; }
+.quickrate-photo { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--tile); }
+.quickrate-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.quickrate-strip .myrank-frame { flex: none; width: 96px; }
+.quickrate-levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.quickrate-level {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 64px; padding: 8px 4px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--card); color: var(--text); font-family: inherit; cursor: pointer;
+  transition: transform 0.12s var(--ease-out), background 0.12s;
+}
+.quickrate-level:active { transform: scale(0.96); }
+@media (hover: hover) { .quickrate-level:hover { background: var(--hover); } }
+.quickrate-name { font-weight: 700; font-size: 1.05em; }
+.quickrate-hint { font-size: 0.75em; color: var(--text-muted); text-align: center; }
+.quickrate-level.level-1 { border-bottom: 4px solid #8b93a0; }
+.quickrate-level.level-2 { border-bottom: 4px solid #e8c37a; }
+.quickrate-level.level-3 { border-bottom: 4px solid var(--sun); }
+.quickrate-level.level-4 { border-bottom: 4px solid #e2552f; }
+.quickrate-level.level-5 { border-bottom: 4px solid var(--sunrise); }
+.quickrate-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.quickrate-actions .btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.quickrate-done { text-align: center; padding: 40px 0; }
+@media (max-width: 600px) {
+  .quickrate-levels { grid-template-columns: repeat(5, 1fr); gap: 5px; }
+  .quickrate-level { min-height: 72px; }
+  .quickrate-hint { display: none; }
+  .quickrate-name { font-size: 0.95em; }
+}

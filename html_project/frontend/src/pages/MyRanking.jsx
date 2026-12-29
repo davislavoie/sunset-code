@@ -10,12 +10,13 @@ import Img, { SIZES } from "../Img.jsx";
 import Reveal from "../Reveal.jsx";
 import Tip from "../Tip.jsx";
 import { autoScores, byScore, step, withAuto } from "../myRank.js";
+import QuickRate from "./QuickRate.jsx";
 
 const PAGE_SIZE = 20;
 // The card an arrow just moved and where it was on screen, so the page scrolls to keep it under
 // the pointer and the next press hits the same day.
 let anchor = null;
-const FILTERS = { all: "All days", mine: "Mine", auto: "Not reviewed" };
+const FILTERS = { quick: "Quick rate", all: "All days", mine: "Mine", auto: "Not reviewed" };
 
 export default function MyRanking({ data, camera }) {
   const [ranks, setRanks] = useState(null);
@@ -53,7 +54,8 @@ export default function MyRanking({ data, camera }) {
 
   const all = withAuto(ranks, frames, data.ranked_images);
   const algo = autoScores(data.ranked_images);
-  const rows = all.filter((r) => filter === "all" || (filter === "auto") === !!r.auto).sort(byScore);
+  const rows = all.filter((r) => filter === "all" || filter === "quick" || (filter === "auto") === !!r.auto).sort(byScore);
+  const skyTypes = Object.fromEntries(data.ranked_images.filter((r) => r.SkyType).map((r) => [r.Date, r.SkyType]));
 
   async function save({ auto, ...row }) {
     const previous = ranks;
@@ -89,9 +91,10 @@ export default function MyRanking({ data, camera }) {
         ))}
       </div>
       <hr />
-      {!rows.length && <div className="empty">No days here.</div>}
-      <div className="myrank-list">
-        {rows.slice(0, visible).map((r, i) => (
+      {filter === "quick" && <QuickRate rows={all} frames={frames} skyTypes={skyTypes} save={save} onDone={() => setFilter("all")} />}
+      {filter !== "quick" && !rows.length && <div className="empty">No days here.</div>}
+      <div className="myrank-list" hidden={filter === "quick"}>
+        {filter !== "quick" && rows.slice(0, visible).map((r, i) => (
           <RankCard key={r.date} r={r} place={i + 1} algo={algo[r.date]} frames={frames[r.date] ?? []} save={save}
             onMove={(dir, el) => {
               anchor = { date: r.date, top: el.getBoundingClientRect().top };
@@ -100,7 +103,7 @@ export default function MyRanking({ data, camera }) {
         ))}
       </div>
       <div ref={sentinel} />
-      {visible < rows.length && (
+      {filter !== "quick" && visible < rows.length && (
         <button className="btn show-more-btn" onClick={() => setVisible((v) => v + PAGE_SIZE)}>
           Show more ({rows.length - visible} left)
         </button>
