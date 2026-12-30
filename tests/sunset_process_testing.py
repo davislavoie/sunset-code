@@ -16,8 +16,62 @@ if project_root not in sys.path:
 import sunset_code.helpers.sunset_process
 importlib.reload(sunset_code.helpers.sunset_process)
 
-from sunset_code.helpers.sunset_process import rank_sunset
-from sunset_code.helpers.sunset_process import draw_overlay
+from sunset_code.helpers.sunset_process import CONFIG, rank_sunset, sky_height
+
+
+def draw_overlay(frame, camera=None):
+    """Debug view only, not used by the pipeline: the photo with the counted sky pixels painted in
+    (red, orange, pink, yellow) and the coverage of each written on it."""
+    img = cv2.imread(frame)
+    sky_image = img[:sky_height(img, camera)]
+    bot_image = img[sky_height(img, camera):]
+    hsv = cv2.cvtColor(sky_image, cv2.COLOR_BGR2HSV)
+    h, s, v = hsv[:,:,0], hsv[:,:,1], hsv[:,:,2]
+    paint = {"red": (0, 0, 255), "orange": (0, 140, 255), "pink": (255, 0, 255), "yellow": (0, 255, 255)}
+    out, texts, bg_colors = sky_image, [], []
+    for color, band in CONFIG["bands"].items():
+        mask = (h >= band["hue"][0]) & (h <= band["hue"][1]) & (s >= band["sat_min"]) & (v >= band["val_min"])
+        out = opacity_overlay(out, mask, color=paint[color], opacity=0.5)
+        texts.append(f"{color.title()}: {np.count_nonzero(mask) / img[:, :, 0].size:.2%}")
+        bg_colors.append(paint[color])
+    return put_text_with_opacity_bg(np.vstack((out, bot_image)), texts, bg_colors)
+
+def opacity_overlay(image, mask, color=(0, 0, 255), opacity=0.5):
+    overlay = image.copy()
+    mask_bool = mask.astype(bool)
+    color_arr = np.array(color, dtype=np.float32)
+    
+    overlay[mask_bool] = (opacity * color_arr + (1 - opacity) * overlay[mask_bool]).astype(np.uint8)
+    
+    return overlay
+def put_text_with_opacity_bg(image, texts,  bg_colors, position=(5, 50),font_scale=1.55, thickness=3, 
+                             line_spacing=31, bg_opacity=0.4,):
+   
+    img = image.copy()
+    x, y = position
+    font=cv2.FONT_HERSHEY_COMPLEX_SMALL
+    text_color=(255, 255, 255)
+
+    for i, text in enumerate(texts):
+        (text_w, text_h), baseline = cv2.getTextSize(text, font, font_scale, thickness)
+        y_pos = y + i * (text_h + line_spacing)
+        
+        # Define mask for background rectangle region
+        top_left = (x - 5, y_pos - text_h - baseline - 5)
+        bottom_right = (x + text_w + 5, y_pos + baseline + 5)
+        
+        # Create mask of zeros with same shape as image, single channel
+        mask = np.zeros(img.shape[:2], dtype=bool)
+        mask[top_left[1]:bottom_right[1], top_left[0]:bottom_right[0]] = True
+        
+        # Apply semi-transparent background using your opacity_overlay function
+        img = opacity_overlay(img, mask, color=bg_colors[i], opacity=bg_opacity)
+        
+        # Draw the text on top
+        cv2.putText(img, text, (x, y_pos), font, font_scale, text_color, thickness, cv2.LINE_AA)
+        
+    return img
+
 
 
 #LOWER

@@ -9,9 +9,9 @@ Cameras (one `config/<tag>.env` each): `bolton_summit_cam`, `btv_echo_cam`, `wca
 1. **Capture** (`sunset_code/`). `__main__.py` reads one camera's config from env vars, computes that day's sunset or sunrise (`MODE`) with `astral`, and sleeps until each interval (2h, 1h, 45m, 30m, 15m, 5m before, at the event, then 5m, 15m, 30m after). At each one `helpers/get_photo.py` grabs a frame with `yt_dlp` + OpenCV.
 2. **Score**. `helpers/sunset_process.py` (`rank_sunset`) converts the sky (top half) to HSV and scores it 0 to 100 from saturation-weighted red, orange, yellow and pink coverage times a cloud-contrast factor, soft-capped. Every number is in `helpers/hsv_score.json` (the dashboard reads it too). It returns the score's breakdown and the sky's HSV histograms with it.
 3. **Store**. `helpers/helpers.py` (`influxdb_push`) writes each capture's URL, score, score breakdown and label to InfluxDB (histograms go in `sunset_hist`) (database and measurement `sunset_images`, tagged by `camera`), along with Open-Meteo weather (`helpers/open_metro_weater_api.py`): overhead cloud, temperature, visibility, and low/mid/high cloud at 8, 25 and 50 miles toward the sun. If the weather call fails the capture is still saved and `ai_analysis` fills it in later.
-4. **Rank**. Nothing to do: the dashboard takes each day's highest-scoring capture as its best shot (thumbs and exclusions applied). The old ranked-image PNGs (`helpers/generate_ranked_image.py`) are turned off.
+4. **Rank**. Nothing to do: the dashboard takes each day's highest-scoring capture as its best shot (thumbs and exclusions applied). (The old ranked-image PNGs and their InfluxDB points were deleted on 2026-12-29.)
 5. **AI analysis** (`ai_analysis/`, sidecar). Backfills weather, METAR, GOES and view fingerprints, applies the dashboard's thumbs up/down (a 👎 can rule out every shot with the same camera view), forecasts each sunset by sky type first (`buckets.py`, at 2h and 1h), makes the midday good/maybe/poor call, types each evening's sky (clear, canvas, puffy, breakup, grey, haze) from photo texture, satellite, METAR and the local vision model (`skyfuse.py`; qwen3-vl:4b in Ollama), and rescores stored captures after a score change (`python -m ai_analysis rescore`). `python -m ai_analysis track` reports how the midday call and sky type do live. The research behind the forecast is in `analysis/buckets/` (start with `HANDOFF.md`). See [`ai_analysis/README.md`](ai_analysis/README.md).
-6. **Dashboard** (`html_project/`). Flask API (`backend.py`) plus a Vite + React app (`frontend/`).
+6. **Dashboard** (`html_project/`). Flask API (`backend.py`, served by waitress) plus a Vite + React app (`frontend/`).
 
 ## Dashboard pages
 
@@ -22,7 +22,7 @@ Cameras (one `config/<tag>.env` each): `bolton_summit_cam`, `btv_echo_cam`, `wca
 - **Cameras**: Leaflet map with sun-direction lines and a yearly sunrise/sunset chart.
 - **Admin** (`/admin/*`): My ranking (your own scores; Quick rate shows one unrated day at a time with five buttons, keys 1-5), HSV tuner (scoring thresholds against reference, gallery or uploaded images), Config (camera configs, add a compose service), Archive (every capture that doesn't count, with a way to clear a thumbs down).
 
-Every write goes through `/admin/*` in the UI and `/api/admin/*` in the API, so those paths can sit behind reverse-proxy auth if the site goes public. `/sunset/<camera>/<date>` is a shareable permalink with link-preview tags. Galleries use cached thumbnails (`/api/thumb`). Gallery images go through `/api/image-proxy` (locked to `IMAGE_BASE_URL`) so the canvas-based HSV tools can read their pixels.
+Every write goes through `/admin/*` in the UI and `/api/admin/*` in the API, so those paths can sit behind reverse-proxy auth if the site goes public. `/sunset/<camera>/<date>` is a shareable permalink with link-preview tags. Galleries use cached thumbnails (`/api/thumb`; thumbnails of deleted photos are pruned daily). Gallery images go through `/api/image-proxy` (locked to `IMAGE_BASE_URL`) so the canvas-based HSV tools can read their pixels.
 
 ## Project layout
 

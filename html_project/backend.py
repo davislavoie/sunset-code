@@ -12,7 +12,13 @@ import glob
 import hmac
 import html
 import re
+import sys
+import tempfile
+import threading
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the repo root, for ai_analysis
+from ai_analysis.weather import parse_env as parse_env_file  # noqa: E402
 
 app = Flask(__name__, static_folder=None)
 
@@ -384,8 +390,10 @@ def make_thumb(src, out, width):
         im = im.convert("RGB")
         im.thumbnail((width, width * 4))
         out.parent.mkdir(parents=True, exist_ok=True)
-        tmp = out.with_name(out.name + ".tmp")
-        im.save(tmp, "JPEG", quality=80, optimize=True, progressive=True)
+        # A temp name of its own: two first requests for the same thumbnail must not share one.
+        with tempfile.NamedTemporaryFile(dir=out.parent, prefix=out.name + ".", suffix=".tmp", delete=False) as f:
+            tmp = Path(f.name)
+            im.save(f, "JPEG", quality=80, optimize=True, progressive=True)
     os.replace(tmp, out)
 
 
@@ -421,6 +429,29 @@ def warm_thumbs():
                 make_thumb(src, out, width)
                 made += 1
     print(f"made {made} thumbnails")
+
+
+def prune_thumbs():
+    """Delete thumbnails whose photo is gone (deleted by hand or by `ai_analysis cleanup --delete`)."""
+    root, removed = PICTURES_DIR.resolve(), 0
+    for width in THUMB_WIDTHS:
+        base = THUMB_DIR / str(width)
+        for out in base.rglob("*"):
+            stale_tmp = out.suffix == ".tmp" and time.time() - out.stat().st_mtime > 3600
+            if out.is_file() and (stale_tmp or not (root / out.relative_to(base)).is_file()):
+                out.unlink(missing_ok=True)
+                removed += 1
+    return removed
+
+
+def prune_thumbs_daily():
+    while True:
+        try:
+            if PICTURES_DIR.is_dir() and any(PICTURES_DIR.iterdir()):  # never on an unmounted photo drive
+                print(f"pruned {prune_thumbs()} thumbnails", flush=True)
+        except OSError as e:
+            print(f"thumbnail prune failed: {e}", flush=True)
+        time.sleep(24 * 3600)
 
 
 @app.route("/api/image-proxy")
@@ -492,18 +523,6 @@ def frontend(path):
         page = (FRONTEND_DIST / "index.html").read_text(encoding="utf-8")
         return Response(page.replace("<title>Sunset Dashboard</title>", tags, 1), mimetype="text/html")
     return send_from_directory(FRONTEND_DIST, "index.html")
-
-
-def parse_env_file(filepath):
-    """Parse a .env file and return a dict of key-value pairs."""
-    config = {}
-    with open(filepath, "r") as f:
-        for line in f:
-            line = line.strip()
-            if line and not line.startswith("#") and "=" in line:
-                key, value = line.split("=", 1)
-                config[key.strip()] = value.strip()
-    return config
 
 
 @app.route("/api/admin/zoom", methods=["POST"])
@@ -652,8 +671,6 @@ def tonight():
     cached = TONIGHT_CACHE.get(camera)
     if cached and time.time() - cached[0] < TONIGHT_TTL:
         return jsonify(cached[1])
-    import sys
-    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the repo root, for ai_analysis
     from ai_analysis import tonight as tonight_forecast
     try:
         result = tonight_forecast.forecast(parse_env_file(path))
@@ -874,7 +891,10 @@ def get_scoring_config():
 @app.route("/api/minutes")
 def get_minutes():
     """One local day's minute-by-minute scores around sunset/sunrise (sunset_code/helpers/minute_frames.py)."""
-    day = local_tz.localize(datetime.strptime(request.args.get("date", ""), "%Y-%m-%d"))
+    try:
+        day = local_tz.localize(datetime.strptime(request.args.get("date", ""), "%Y-%m-%d"))
+    except ValueError:
+        return jsonify({"error": "date must look like 2026-10-27"}), 400
     start, end = (d.astimezone(pytz.utc).strftime("%Y-%m-%dT%H:%M:%SZ") for d in (day, day + timedelta(days=1)))
     rows = client.query("SELECT * FROM sunset_minutes WHERE camera = $camera AND time >= $start AND time < $end",
                         bind_params={"camera": request.args.get("camera", ""), "start": start, "end": end}).get_points()
@@ -892,4 +912,6 @@ def get_hist():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8502, debug=False)
+    threading.Thread(target=prune_thumbs_daily, daemon=True).start()
+    from waitress import serve  # a production server; Flask's own is for development
+    serve(app, host="0.0.0.0", port=8502, threads=8)

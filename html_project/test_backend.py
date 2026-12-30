@@ -169,6 +169,39 @@ class Hardening(unittest.TestCase):
                 self.assertEqual(get(url), 404, url)
 
 
+class ThumbCache(unittest.TestCase):
+    """Audit 2026-12-26 items 14 and 15."""
+
+    def test_two_first_requests_for_one_thumbnail_both_succeed(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as pics, tempfile.TemporaryDirectory() as thumbs, \
+                mock.patch.object(backend, "PICTURES_DIR", Path(pics)), mock.patch.object(backend, "THUMB_DIR", Path(thumbs)):
+            Image.new("RGB", (2000, 1200), "orange").save(Path(pics, "x.jpg"))
+            src = Path(pics, "x.jpg").resolve()
+            outs = [backend.thumb_path(src, 480)] * 8
+            with ThreadPoolExecutor(8) as pool:
+                list(pool.map(lambda out: backend.make_thumb(src, out, 480), outs))  # raised FileNotFoundError before
+            self.assertEqual([p.name for p in Path(thumbs).rglob("*")], ["480", "x.jpg"])
+
+    def test_prune_removes_thumbnails_of_deleted_photos_only(self):
+        with tempfile.TemporaryDirectory() as pics, tempfile.TemporaryDirectory() as thumbs, \
+                mock.patch.object(backend, "PICTURES_DIR", Path(pics)), mock.patch.object(backend, "THUMB_DIR", Path(thumbs)):
+            Path(pics, "a").mkdir()
+            Path(pics, "a", "kept.jpg").write_bytes(b"jpg")
+            for width in backend.THUMB_WIDTHS:
+                Path(thumbs, str(width), "a").mkdir(parents=True)
+                Path(thumbs, str(width), "a", "kept.jpg").write_bytes(b"t")
+                Path(thumbs, str(width), "a", "gone.jpg").write_bytes(b"t")
+            self.assertEqual(backend.prune_thumbs(), 2)
+            self.assertEqual(sorted(p.name for p in Path(thumbs).rglob("*.jpg")), ["kept.jpg", "kept.jpg"])
+
+    def test_minutes_with_a_bad_date_is_a_400(self):
+        app = backend.app.test_client()
+        self.assertEqual(app.get("/api/minutes?camera=cam").status_code, 400)
+        self.assertEqual(app.get("/api/minutes?camera=cam&date=yesterday").status_code, 400)
+
+
 class Votes(unittest.TestCase):
     def test_switching_a_vote_moves_one_count_and_unknown_days_are_refused(self):
         fake = mock.Mock()

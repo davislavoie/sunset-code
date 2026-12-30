@@ -236,14 +236,22 @@ outcome prompt, no hint); `bench_report.py` scores it. Results in `bench/`. 46-5
     `drop-ranked`, `store.is_raw_capture` and the backend's label filter. The analysis scripts still skip
     11_/12_ rows, since exports made before today hold them.
   - `html_project/test_backend.py` passes (18) in the dashboard image; the old `KeyError: 'zoom'` is gone.
+- **Rest of the audit done** (deployed: dashboard, ai-analysis, all 4 captures):
+  - 14: thumbnails are written to a temp file of their own (`tempfile.NamedTemporaryFile`).
+  - 15: the dashboard prunes thumbnails whose photo is gone, at start and daily (`prune_thumbs`; skipped if the
+    photo folder is empty, i.e. the drive isn't mounted).
+  - 16: `/api/minutes` gives 400 on a bad date; the dashboard runs on waitress (8 threads), not Flask's dev server.
+  - Dead code: `generate_ranked_image.py` deleted, matplotlib out of the image (and 7 packages from
+    `constraints.txt`), the commented test main gone, `draw_overlay` and its helpers moved into
+    `tests/sunset_process_testing.py` (the only user), and the backend uses `ai_analysis.weather.parse_env`.
+  - Tests: backend 21, ai_analysis 69, all pass.
 
 ## Next steps (in order)
 
 1. Rate days with Quick rate (a few hundred), then refit the forecast against My ranking as the target.
 2. After ~3 weeks: `python -m ai_analysis track`: is "good" from the midday call right about half the time?
    Does the combined sunset type match new hand tags (re-tag with `label_set.py` + `jobs/` + `votes.py`)?
-3. Open audit items: thumbnail race and pruning (14-15), `/api/minutes` 500 on a bad date and the Flask dev
-   server (16), dead code (section 4). Done: 1-13.
+3. The 2026-12-26 audit is fully done.
 4. Optional: the combined 1h sky read for the Forecast tab's "what the camera sees at 1h" (fuse1h.py, 65% vs 55%).
 
 ## Older next steps

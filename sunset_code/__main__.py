@@ -7,7 +7,6 @@ from sunset_code.helpers.helpers import sunset_time, influxdb_push
 from sunset_code.helpers.get_photo import get_photo
 from sunset_code.helpers.sunset_process import rank_sunset
 from sunset_code.helpers.minute_frames import WINDOW_START, WINDOW_END, minute_times, minute_capture, minute_push, check_best, save_best_frame
-# generate_ranked_image is no longer called: see the note at the end of main().
 from datetime import datetime
 import os
 import time
@@ -62,7 +61,7 @@ def main(youtube_url, lat, lon, altitude, timezone_str, camera_tag, mode='sunset
     # Ranked image + histogram PNGs (11_ranked / 12_histogram) are turned off (2026-10-13). The dashboard
     # works out each day's best shot from the captures' scores, draws the colour overlay in the browser and
     # shows the breakdown + histograms stored with each capture above, so the PNGs and their InfluxDB points
-    # were extra work nobody saw. generate_ranked_image.py is kept for reference.
+    # were extra work nobody saw (generate_ranked_image.py was deleted 2026-12-29).
 
     print(f"[INFO] Script finished at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}", flush=True)
 
@@ -85,17 +84,3 @@ if __name__ == "__main__":
     mode = os.environ.get("MODE", "sunset").lower()
 
     main(youtube_url, lat, lon, altitude, timezone_str, camera_tag, mode)
-
-
-#TEST MAIN FOR DEBUGGING
-#MAIN
-# if __name__ == "__main__":
-
-#     intervals = sunset_time()
-    
-#     # TEST: Only process one image
-#     photo_interval = "07_sunset"
-#     epoch_time = intervals[photo_interval]
-#     frame, photo_file = get_photo(photo_interval)
-#     score, final_txt_img, name, hist_h, hist_s, hist_v, combined_mask_full_image, texts, bg_colors = rank_sunset(photo_file)
-

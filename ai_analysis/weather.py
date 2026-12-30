@@ -25,11 +25,16 @@ FIELDS = ["temperature_2m", "relative_humidity_2m", "dew_point_2m", "precipitati
 STORED = {"cloud_cover": "cloud_cover_total"}
 
 
+def parse_env(path):
+    """A .env file as a dict (blank lines and # comments skipped). The dashboard uses it too."""
+    pairs = (line.split("=", 1) for line in Path(path).read_text().splitlines()
+             if "=" in line and not line.lstrip().startswith("#"))
+    return {key.strip(): value.strip() for key, value in pairs}
+
+
 def camera_config(camera):
     """config/<camera>.env (the files the dashboard's Config page manages) as a dict."""
-    config = Path(os.environ.get("CONFIG_DIR", "config")) / f"{camera}.env"
-    return dict(line.strip().split("=", 1) for line in config.read_text().splitlines()
-                if "=" in line and not line.lstrip().startswith("#"))
+    return parse_env(Path(os.environ.get("CONFIG_DIR", "config")) / f"{camera}.env")
 
 
 def camera_location(camera):
