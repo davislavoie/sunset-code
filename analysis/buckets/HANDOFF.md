@@ -225,14 +225,25 @@ outcome prompt, no hint); `bench_report.py` scores it. Results in `bench/`. 46-5
   `influx` (localhost) on the NUC, or `ssh -L 8086:localhost:8086 nuc12` from elsewhere. The web apps (Grafana :3000,
   dashboard :8502, track-map :8090/:8092, tracy :8094, Immich :2283) still work over the tailnet. To undo: put
   the port back to `"8086:8086"` and `docker compose up -d` there (or add auth instead).
+- **Audit 5-7, 9, 13 done** (deployed: dashboard, ai-analysis, imageserver):
+  - 5: `/api/image-proxy` serves .jpg/.png under the photos folder only (404 for folders and other files).
+  - 6: the image server is `imageserver/serve.py` (photos only, no folder listings) instead of `http.server`.
+    Port 8080 stays open on the tailnet: browsers load the stored image urls straight from it.
+  - 7: `/api/data` and `/api/vote` refuse a camera that isn't in InfluxDB (`known_cameras()`), so junk names
+    don't fill the cache.
+  - 9: Add-camera inserts the service as text at the end of `services:` (comments kept); dropped `PICTURES_PATH`.
+  - 13: deleted the 1,072 old 11_/12_ points and 1,138 PNGs (66 of them had no point); removed
+    `drop-ranked`, `store.is_raw_capture` and the backend's label filter. The analysis scripts still skip
+    11_/12_ rows, since exports made before today hold them.
+  - `html_project/test_backend.py` passes (18) in the dashboard image; the old `KeyError: 'zoom'` is gone.
 
 ## Next steps (in order)
 
 1. Rate days with Quick rate (a few hundred), then refit the forecast against My ranking as the target.
 2. After ~3 weeks: `python -m ai_analysis track`: is "good" from the midday call right about half the time?
    Does the combined sunset type match new hand tags (re-tag with `label_set.py` + `jobs/` + `votes.py`)?
-3. Open audit items: image proxy / image server expose more than photos (5-7), `drop-ranked --delete` (13),
-   thumbnail race and pruning (14-15). (12, the watch loop rereading full history, is done: `e1390b2`.)
+3. Open audit items: thumbnail race and pruning (14-15), `/api/minutes` 500 on a bad date and the Flask dev
+   server (16), dead code (section 4). Done: 1-13.
 4. Optional: the combined 1h sky read for the Forecast tab's "what the camera sees at 1h" (fuse1h.py, 65% vs 55%).
 
 ## Older next steps

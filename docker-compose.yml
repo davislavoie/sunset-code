@@ -13,8 +13,9 @@ services:
     image: python:3.12.16-slim-trixie
     restart: unless-stopped
     working_dir: /pictures
-    command: ["python3", "-m", "http.server", "8080"]
+    command: ["python3", "/srv/serve.py", "8080"]   # photos only: no folder listings, no other files
     volumes:
+      - ./imageserver/serve.py:/srv/serve.py:ro
       - pictures_data:/pictures:ro
     ports:
       - "8080:8080"

@@ -57,7 +57,7 @@ docker compose -f docker-compose.existing-infra.yml up -d --build
 
 That starts everything, ai-analysis and Ollama included (add `--remove-orphans` after renaming a service). Pushing to GitHub doesn't deploy: rebuild the changed service yourself, e.g. `docker compose -f docker-compose.existing-infra.yml up -d --build --no-deps ai-analysis`. Ollama uses the Iris Xe iGPU (`/dev/dri`) for the 4B vision model.
 
-Dashboard: `http://<host>:8502/`. Images: `http://<host>:8080/`.
+Dashboard: `http://<host>:8502/`. Images: `http://<host>:8080/<path>.jpg` (`imageserver/serve.py` serves .jpg/.png files only: no folder listings, no other files).
 
 ### Fresh machine
 
@@ -72,7 +72,7 @@ Two addresses to keep straight: `INFLUXDB_HOST` is server-to-server and can be a
 
 ### Adding a camera
 
-Add a `config/<tag>.env` and a matching `capture-<tag>` service in the compose file (copy an existing block), or use **Admin → Config** in the dashboard, which can write both; then run `docker compose -f docker-compose.existing-infra.yml up -d --build` on the NUC.
+Add a `config/<tag>.env` and a matching `capture-<tag>` service in the compose file (copy an existing block), or use **Admin → Config** in the dashboard, which can write both (it adds the service as text at the end of `services:`, so the file's comments stay); then run `docker compose -f docker-compose.existing-infra.yml up -d --build` on the NUC.
 
 ### Without Docker
 
@@ -106,11 +106,10 @@ On Windows PowerShell set `$env:IMAGE_BASE_URL = "http://<image-host>:8080"` fir
 ```bash
 cd html_project/frontend && npm test                                  # scorer, forecast, my ranking, zoom, CSV
 python -m unittest discover -s ai_analysis -t . -p 'test_*.py'        # ai_analysis (no model or database needed)
-python -m unittest html_project.test_backend                          # needs Flask; currently fails with KeyError 'zoom'
+python -m unittest html_project.test_backend                          # needs Flask (run it in the dashboard image)
 ```
 
 ## Known rough edges
 
 - InfluxDB has no password; it's kept off the network instead (see above).
-- `html_project/test_backend.py` fails with `KeyError: 'zoom'` (it seems to need the real database's `day_zoom`).
 - `.cache.sqlite` is the `requests_cache` cache for the weather client.

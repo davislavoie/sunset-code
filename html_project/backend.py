@@ -63,8 +63,6 @@ def get_compose_file():
         return docker_path
     return Path(__file__).parent.parent / "docker-compose.existing-infra.yml"
 
-# Pictures path from env (for compose service template)
-PICTURES_PATH = os.environ.get("PICTURES_PATH", "/home/YOUR_USER/Pictures")
 
 INFLUXDB_HOST = os.environ.get("INFLUXDB_HOST", "100.107.153.41")
 INFLUXDB_PORT = int(os.environ.get("INFLUXDB_PORT", 8086))
@@ -88,10 +86,6 @@ def fetch_camera_data(camera_tag):
     zooms = {**ZOOMED_DAYS.get(camera_tag, {}), **day_zooms(camera_tag)}  # admin settings win over the defaults
 
     for point in results.get_points():
-        # 11_ranked / 12_histogram points are the pipeline's old ranked images; the best shot is worked
-        # out below instead (`python -m ai_analysis drop-ranked` removes them).
-        if point.get("label", "").startswith(("11_", "12_")):
-            continue
         dt_utc = datetime.strptime(point["time"], "%Y-%m-%dT%H:%M:%SZ")
         dt_local = dt_utc.replace(tzinfo=pytz.utc).astimezone(local_tz)
         date_str = dt_local.strftime("%Y-%m-%d")
@@ -303,7 +297,22 @@ def sky_fields(point):
             "reason": point.get("sky_reason")}
 
 
+_known = {"ts": 0, "cameras": set()}
+
+
+def known_cameras():
+    """The camera tags in InfluxDB, re-read every CACHE_TTL: only these get a _cache entry (any other string
+    would add one that never goes away, and cost two queries)."""
+    if time.time() - _known["ts"] > CACHE_TTL:
+        q = client.query("SHOW TAG VALUES FROM sunset_images WITH KEY = camera")
+        _known.update(ts=time.time(), cameras={p["value"] for p in q.get_points()})
+    return _known["cameras"]
+
+
 def fetch_camera_data_cached(camera_tag):
+    """One camera's dashboard data (cached CACHE_TTL); KeyError for a camera that isn't in InfluxDB."""
+    if camera_tag not in known_cameras():
+        raise KeyError(camera_tag)
     now = time.time()
     entry = _cache.get(camera_tag)
     if entry and now - entry["ts"] < CACHE_TTL:
@@ -342,7 +351,10 @@ def data():
     camera = request.args.get("camera")
     if not camera:
         return jsonify({"error": "camera query param required"}), 400
-    return jsonify(fetch_camera_data_cached(camera))
+    try:
+        return jsonify(fetch_camera_data_cached(camera))
+    except KeyError:
+        return jsonify({"error": "unknown camera"}), 404
 
 
 # Photos on disk (the image server's folder, mounted read-only) and the small copies made from them.
@@ -423,13 +435,19 @@ def image_proxy():
     target = urlsplit(url)
     if not IMAGE_BASE_URL or (target.scheme, target.netloc) != (allowed.scheme, allowed.netloc):
         return jsonify({"error": "url must point at IMAGE_BASE_URL"}), 400
+    # Photos only: a folder or any other file would hand out the Pictures tree on the dashboard's origin.
     src = picture_path(url)
-    if src is not None and src.is_file():  # straight off the disk when it's mounted
-        resp = send_file(src, mimetype="image/jpeg")
+    if src is None:
+        return jsonify({"error": "not a photo"}), 404
+    mimetype = "image/png" if src.suffix.lower() == ".png" else "image/jpeg"
+    if src.is_file():  # straight off the disk when it's mounted
+        resp = send_file(src, mimetype=mimetype)
         resp.headers["Cache-Control"] = CACHE_FOREVER
         return resp
-    resp = requests.get(url, timeout=10, allow_redirects=False)
-    return Response(resp.content, mimetype=resp.headers.get("Content-Type", "image/jpeg"))
+    resp = requests.get(url, timeout=10, allow_redirects=False)  # fresh-machine stack: photos not mounted here
+    if resp.status_code != 200:
+        return jsonify({"error": "no such photo"}), 404
+    return Response(resp.content, mimetype=mimetype)
 
 
 FRONTEND_DIST = Path(__file__).parent / "frontend" / "dist"
@@ -592,7 +610,11 @@ def vote():
     camera, date, frm, to = (body.get(k) for k in ("camera", "date", "from", "to"))
     if frm not in (-1, 0, 1) or to not in (-1, 0, 1) or frm == to or not isinstance(camera, str) or not isinstance(date, str):
         return jsonify({"error": "camera, date, and from/to (-1, 0 or 1, different) required"}), 400
-    if not any(r["Date"] == date for r in fetch_camera_data_cached(camera)["ranked_images"]):
+    try:
+        ranked = fetch_camera_data_cached(camera)["ranked_images"]
+    except KeyError:
+        ranked = []
+    if not any(r["Date"] == date for r in ranked):
         return jsonify({"error": "no such ranked day"}), 404  # keeps junk camera/date tags out of the database
     client.write_points([{"measurement": "sunset_votes", "tags": {"camera": camera, "date": date},
                           "time": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%S.%fZ"),
@@ -793,31 +815,44 @@ def add_compose_service():
     if not compose_file.exists():
         return jsonify({"error": "docker-compose file not found"}), 404
 
+    if not re.fullmatch(r"[\w-]+", camera_tag):
+        return jsonify({"error": "camera_tag may only hold letters, digits, _ and -"}), 400
+
     try:
-        with open(compose_file, "r") as f:
-            compose = yaml.safe_load(f)
+        text = compose_file.read_text()
+        compose = yaml.safe_load(text)
 
         service_name = f"capture-{camera_tag}"
         if service_name in compose.get("services", {}):
             return jsonify({"error": f"Service {service_name} already exists"}), 409
 
-        new_service = {
-            "build": ".",  # the one shared image; its default command is the capture loop
-            "restart": "unless-stopped",
-            "env_file": [f"config/{camera_tag}.env"],
-            "environment": {
-                "INFLUXDB_HOST": "influxdb",
-                "INFLUXDB_PORT": "8086",
-                "PICTURES_DIR": "/pictures",
-                "IMAGE_BASE_URL": "${IMAGE_BASE_URL:-http://localhost:8080}"
-            },
-            "volumes": [f"{PICTURES_PATH}:/pictures"]
-        }
+        # Inserted as text at the end of services: (a yaml.dump of the whole file would drop every comment).
+        block = f"""  {service_name}:
+    build: .   # the one shared image (Dockerfile); its default command is the capture loop
+    restart: unless-stopped
+    env_file:
+      - config/{camera_tag}.env
+    environment:
+      INFLUXDB_HOST: influxdb
+      INFLUXDB_PORT: "8086"
+      PICTURES_DIR: /pictures
+      IMAGE_BASE_URL: ${{IMAGE_BASE_URL:-http://localhost:8080}}
+    volumes:
+      - type: bind
+        source: ${{PICTURES_HOST_DIR:-${{HOME}}/Pictures}}
+        target: /pictures
+        bind: {{create_host_path: false}}
 
-        compose["services"][service_name] = new_service
-
-        with open(compose_file, "w") as f:
-            yaml.dump(compose, f, default_flow_style=False, sort_keys=False)
+"""
+        lines = text.splitlines(keepends=True)
+        start = next(i for i, line in enumerate(lines) if line.rstrip() == "services:")
+        after = next((i for i in range(start + 1, len(lines)) if lines[i][:1].isalpha()), len(lines))
+        if after == len(lines) and lines and not lines[-1].endswith("\n"):
+            lines[-1] += "\n"
+        text = "".join(lines[:after]) + ("" if after == len(lines) or lines[after - 1].strip() == "" else "\n") + block + "".join(lines[after:])
+        if service_name not in yaml.safe_load(text).get("services", {}):
+            return jsonify({"error": "could not place the new service in the compose file"}), 500
+        compose_file.write_text(text)
 
         return jsonify({"success": True, "service": service_name})
     except Exception as e:

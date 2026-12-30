@@ -1,6 +1,8 @@
 """Checks for picking each day's best shot (no database needed). Run: python -m unittest html_project.test_backend"""
 
+import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 
 from html_project import backend
@@ -35,10 +37,9 @@ class BestShot(unittest.TestCase):
 
 
 class CameraData(unittest.TestCase):
-    def test_ranked_day_comes_from_the_captures_and_old_ranked_points_are_ignored(self):
+    def test_ranked_day_comes_from_the_captures(self):
         points = [shot("2025-05-17T00:12:00Z", 30.0, "06_5m_pre"),
-                  shot("2025-05-17T00:17:00Z", 55.0, "07_sunset", contrast=1.2, red_points=3.0),
-                  shot("2025-05-17T00:12:00Z", 30.0, "11_ranked_5m_pre"), shot("2025-05-17T00:12:00Z", 30.0, "12_histogram_5m_pre")]
+                  shot("2025-05-17T00:17:00Z", 55.0, "07_sunset", contrast=1.2, red_points=3.0)]
         fake = mock.Mock()
         # The captures for the capture query; nothing for the others (admin zoom settings, ...).
         fake.query.side_effect = lambda q, **kw: mock.Mock(get_points=lambda: iter(points if "day_zoom" not in q else []))
@@ -139,6 +140,33 @@ class AdminPassword(unittest.TestCase):
         with mock.patch.object(backend, "ADMIN_PASSWORD", ""):
             self.assertEqual(self.client.get("/api/admin/camera-requests", headers=basic("")).status_code, 503)
 
+
+
+class Hardening(unittest.TestCase):
+    """Audit 2026-12-26 items 5 and 7."""
+
+    def test_unknown_camera_is_refused_and_not_cached(self):
+        fake = mock.Mock()
+        fake.query.return_value = mock.Mock(get_points=lambda: iter([{"value": "cam"}]))
+        with mock.patch.object(backend, "client", fake), mock.patch.object(backend, "_known", {"ts": 0, "cameras": set()}), \
+                mock.patch.object(backend, "_cache", {}), mock.patch.object(backend, "fetch_camera_data", return_value={}):
+            app = backend.app.test_client()
+            self.assertEqual(app.get("/api/data?camera=made-up").status_code, 404)
+            self.assertEqual(backend._cache, {})
+            self.assertEqual(app.get("/api/data?camera=cam").status_code, 200)
+            self.assertEqual(list(backend._cache), ["cam"])
+
+    def test_image_proxy_serves_photos_only(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(backend, "IMAGE_BASE_URL", "http://img:8080"), \
+                mock.patch.object(backend, "PICTURES_DIR", Path(d)):
+            Path(d, "a").mkdir()
+            Path(d, "a", "x.jpg").write_bytes(b"jpg")
+            Path(d, "a", "notes.txt").write_text("not a photo")
+            app = backend.app.test_client()
+            get = lambda u: app.get("/api/image-proxy", query_string={"url": u}).status_code
+            self.assertEqual(get("http://img:8080/a/x.jpg"), 200)
+            for url in ("http://img:8080/", "http://img:8080/a/", "http://img:8080/a/notes.txt"):
+                self.assertEqual(get(url), 404, url)
 
 
 class Votes(unittest.TestCase):

@@ -18,12 +18,6 @@ HIST_MEASUREMENT = "sunset_hist"  # each capture's sky histograms (same tags and
 LOCAL_TZ = ZoneInfo(os.environ.get("TIMEZONE", "America/New_York"))
 
 
-def is_raw_capture(point):
-    """Photos from the camera, as opposed to the 11_ranked / 12_histogram images the pipeline used to make
-    (`python -m ai_analysis drop-ranked` removes those)."""
-    return not point.get("label", "").startswith(("11_", "12_"))
-
-
 def parse_time(point):
     """Influx RFC3339 time ("2025-05-16T22:17:26Z", maybe with fractions) -> aware datetime."""
     return datetime.fromisoformat(point["time"].replace("Z", "+00:00"))
@@ -39,7 +33,7 @@ def cameras(client):
 
 
 def points(client, camera, recent=None, since=None, before=None):
-    """All points (captures and ranked/histogram images) for a camera, oldest first.
+    """All captures for a camera, oldest first.
 
     recent: InfluxQL duration like "2d". since/before: local dates (datetime.date);
     since is inclusive, before is exclusive.
@@ -57,8 +51,8 @@ def points(client, camera, recent=None, since=None, before=None):
 
 
 def captures(client, camera, recent=None, since=None, before=None):
-    """Raw camera captures only."""
-    return [p for p in points(client, camera, recent, since, before) if is_raw_capture(p)]
+    """The camera's captures (the old 11_ranked / 12_histogram points were deleted 2026-12-29)."""
+    return points(client, camera, recent, since, before)
 
 
 def by_day(day_points):

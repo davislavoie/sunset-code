@@ -61,7 +61,7 @@ docker compose -f docker-compose.existing-infra.yml logs -f ai-analysis
 ```
 
 It uses the same photos folder as the capture containers (`${HOME}/Pictures`): `rescore`
-reads the photos, `drop-ranked --delete` removes the old ranked PNGs.
+reads the photos.
 
 For the commands below, an alias saves typing:
 
@@ -97,13 +97,7 @@ ai rescore --camera all --since 2026-09-01 --before 2026-09-08
 ai rescore --camera all
 ```
 
-The pipeline used to save a ranked image and histogram PNG for each day's best shot (11_ranked /
-12_histogram points). The dashboard no longer uses them; list or remove them with:
-
-```bash
-ai drop-ranked --camera all             # how many
-ai drop-ranked --camera all --delete    # remove the points and their PNGs
-```
+The old 11_ranked / 12_histogram points and PNGs the pipeline used to make were deleted on 2026-12-29.
 
 ## In the dashboard
 

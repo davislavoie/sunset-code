@@ -1,16 +1,13 @@
-"""Rescore captures in place with the current sunset_process.py, and remove the old ranked images.
+"""Rescore captures in place with the current sunset_process.py.
 
 rescore() rewrites each capture's score, its breakdown fields and its histograms on the same point (same
 measurement, tags and time). InfluxDB merges fields, so thumbs, weather, AI verdicts and everything else on
 the capture stay. Nothing is deleted and no images are made: the dashboard picks each day's best shot from
 the scores when it reads them (html_project/backend.py).
-
-drop_ranked() removes the 11_ranked / 12_histogram points and PNGs the pipeline used to make.
 """
 
 import json
 import logging
-import os
 
 from . import store
 
@@ -52,18 +49,3 @@ def flush(client, pending, dry_run):
         client.write_points(pending)
     pending.clear()
 
-
-def drop_ranked(client, camera, delete=False):
-    """The 11_/12_ points and their PNG files. Lists them; delete=True removes them."""
-    ranked = [p for p in store.points(client, camera) if not store.is_raw_capture(p)]
-    log.info("%s: %d ranked/histogram points %s", camera, len(ranked),
-             "deleting" if delete else "would be deleted (dry run; add --delete)")
-    if not delete or not ranked:
-        return
-    client.query(f"DELETE FROM {store.MEASUREMENT} WHERE camera = $camera AND label =~ /^1[12]_/",
-                 bind_params={"camera": camera})
-    for p in ranked:
-        try:
-            os.remove(store.local_path(p))
-        except (OSError, ValueError):
-            pass  # already gone or not on this machine; the point is what matters

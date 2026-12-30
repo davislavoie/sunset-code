@@ -36,7 +36,7 @@ def load_points(export):
     s = json.loads(Path(export).read_text())["results"][0]["series"][0]
     cols = s["columns"]
     pts = [dict(zip(cols, v)) for v in s["values"]]
-    return [p for p in pts if store.is_raw_capture(p)]
+    return [p for p in pts if not str(p.get("label") or "").startswith(("11_", "12_"))]  # old ranked points: exports made before 2026-12-29 still hold them
 
 
 def load_mine():

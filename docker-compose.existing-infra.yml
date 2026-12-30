@@ -9,8 +9,9 @@ services:
     image: python:3.12.16-slim-trixie
     restart: unless-stopped
     working_dir: /pictures
-    command: ["python3", "-m", "http.server", "8080"]
+    command: ["python3", "/srv/serve.py", "8080"]   # photos only: no folder listings, no other files
     volumes:
+      - ./imageserver/serve.py:/srv/serve.py:ro
       - type: bind
         source: ${PICTURES_HOST_DIR:-${HOME}/Pictures}
         target: /pictures
@@ -92,7 +93,6 @@ services:
       INFLUXDB_HOST: influxdb
       INFLUXDB_PORT: "8086"
       IMAGE_BASE_URL: ${IMAGE_BASE_URL:-http://localhost:8080}
-      PICTURES_PATH: ${PICTURES_HOST_DIR:-${HOME}/Pictures}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}   # in .env; gates /admin and /api/admin
     volumes:
       - ./config:/app/config
@@ -143,7 +143,7 @@ services:
       # Stored image urls use the public IMAGE_BASE_URL; fetch them via the compose network instead.
       IMAGE_BASE_URL: ${IMAGE_BASE_URL:-http://localhost:8080}
       IMAGE_FETCH_URL: http://imageserver:8080
-      # Rescoring reads the photos; drop-ranked --delete removes the old ranked PNGs.
+      # Rescoring reads the photos.
       PICTURES_DIR: /pictures
       TIMEZONE: ${TIMEZONE:-America/New_York}
       CONFIG_DIR: /app/config        # camera LAT/LON for weather

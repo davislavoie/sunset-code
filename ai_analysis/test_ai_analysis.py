@@ -76,11 +76,6 @@ class EnsureModelTests(unittest.TestCase):
 
 
 class StoreTests(unittest.TestCase):
-    def test_ranked_and_histogram_images_are_not_judged(self):
-        self.assertTrue(store.is_raw_capture({"label": "07_sunset_05-16-2025.jpg"}))
-        self.assertFalse(store.is_raw_capture({"label": "11_ranked_5m_pre_05-16-2025.jpg.png"}))
-        self.assertFalse(store.is_raw_capture({"label": "12_histogram_5m_pre_05-16-2025.jpg.png"}))
-
     def test_image_fetch_rewrites_public_url_to_internal_server(self):
         server = FakeServer(lambda path: (200, b"jpeg-bytes"))
         os.environ.update(IMAGE_BASE_URL="http://100.107.153.41:8080", IMAGE_FETCH_URL=server.url)

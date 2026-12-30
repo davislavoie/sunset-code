@@ -29,7 +29,7 @@ PARAMS = dict(max_depth=3, learning_rate=0.03, max_iter=400, l2_regularization=1
 
 def load_points():
     s = json.loads((ROOT / "analysis_export" / "sunset_images.json").read_text())["results"][0]["series"][0]
-    return [p for p in (dict(zip(s["columns"], v)) for v in s["values"]) if store.is_raw_capture(p)]
+    return [p for p in (dict(zip(s["columns"], v)) for v in s["values"]) if not str(p.get("label") or "").startswith(("11_", "12_"))]  # old ranked points: exports made before 2026-12-29 still hold them
 
 
 def day_rows(points):

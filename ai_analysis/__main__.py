@@ -18,7 +18,6 @@ after a change to sunset_process.py / hsv_score.json.
   python -m ai_analysis reflect  --camera all   # "Glass lake" badge: mirror score on btv_echo_cam captures
   python -m ai_analysis cleanup  --camera all [--delete]   # list (or remove) entries whose photo you deleted
   python -m ai_analysis rescore  --camera all [--since ...] [--before ...] [--dry-run]   # new HSV scores, in place
-  python -m ai_analysis drop-ranked --camera all [--delete]   # list (or remove) the old 11_ranked / 12_histogram points + PNGs
 
 Dates are the cameras' local dates (TIMEZONE, default America/New_York): --since is
 inclusive, --before is exclusive. --camera all runs every camera.
@@ -38,7 +37,7 @@ from influxdb import InfluxDBClient
 
 from . import band, fan, goes, metar, midday, predict, reflect, sky, skyfuse, skytype, store, views, weather
 from .ollama import ensure_model
-from .rescore import drop_ranked, rescore
+from .rescore import rescore
 
 log = logging.getLogger("ai_analysis")
 
@@ -102,12 +101,6 @@ def rescore_cmd(args):
     client = influx()
     for camera in camera_list(client, args.camera):
         rescore(client, camera, since=args.since, before=args.before, dry_run=args.dry_run)
-
-
-def drop_ranked_cmd(args):
-    client = influx()
-    for camera in camera_list(client, args.camera):
-        drop_ranked(client, camera, delete=args.delete)
 
 
 def weather_cmd(args):
@@ -214,9 +207,6 @@ def main():
     r.add_argument("--camera", required=True, help="camera tag, or 'all'")
     add_date_range(r)
     r.add_argument("--dry-run", action="store_true", help="score and report how much scores would move, without writing")
-    d = sub.add_parser("drop-ranked", help="list (or --delete) the old 11_ranked / 12_histogram points and their PNGs")
-    d.add_argument("--camera", required=True, help="camera tag, or 'all'")
-    d.add_argument("--delete", action="store_true", help="actually remove them (default: just list)")
     w = sub.add_parser("weather", help="add Open-Meteo hourly weather to captures")
     w.add_argument("--camera", required=True, help="camera tag, or 'all'")
     add_date_range(w)
@@ -256,7 +246,7 @@ def main():
     x.add_argument("--camera", required=True, help="camera tag, or 'all'")
     x.add_argument("--delete", action="store_true", help="actually remove them (default: just list)")
     args = parser.parse_args()
-    commands = {"rescore": rescore_cmd, "drop-ranked": drop_ranked_cmd, "weather": weather_cmd, "predict": predict_cmd,
+    commands = {"rescore": rescore_cmd, "weather": weather_cmd, "predict": predict_cmd,
                 "views": views_cmd, "reflect": reflect_cmd, "band": band_cmd, "fan": fan_cmd, "skytype": skytype_cmd, "skyfuse": skyfuse_cmd, "track": track_cmd, "sky": sky_cmd, "metar": metar_cmd, "goes": goes_cmd, "cleanup": cleanup_cmd}
     commands.get(args.command, watch)(args)
 

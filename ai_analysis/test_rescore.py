@@ -45,8 +45,6 @@ def capture(label, time, score, **fields):
 WALL = capture("06_5m_pre_05-16-2025.jpg", "2025-05-17T00:12:00Z", 90.0, thumb=-1)
 SKY_A = capture("07_sunset_05-16-2025.jpg", "2025-05-17T00:17:00Z", 40.0)
 SKY_B = capture("08_5m_post_05-16-2025.jpg", "2025-05-17T00:22:00Z", 60.0)
-RANKED_WALL = [capture("11_ranked_5m_pre_05-16-2025.png", WALL["time"], 90.0),
-               capture("12_histogram_5m_pre_05-16-2025.png", WALL["time"], 90.0)]
 
 
 class RescoreTests(unittest.TestCase):
@@ -67,12 +65,12 @@ class RescoreTests(unittest.TestCase):
         self.assertEqual(store.local_path(SKY_A), os.path.join(self.photo_dir, SKY_A["label"]))
 
     def test_rescore_rewrites_score_breakdown_and_histogram_in_place(self):
-        client = FakeClient([WALL, SKY_A, *RANKED_WALL])
+        client = FakeClient([WALL, SKY_A])
         rescore.rescore(client, "cam", rank_sunset=fake_rank_sunset)
         self.assertEqual([q for q, _ in client.queries if not q.startswith("SELECT")], [])  # nothing deleted
         main = [w for w in client.writes if w["measurement"] == store.MEASUREMENT]
         hist = [w for w in client.writes if w["measurement"] == store.HIST_MEASUREMENT]
-        # captures only (not the old 11_/12_), same tags and time, so InfluxDB merges the fields
+        # same tags and time, so InfluxDB merges the fields
         self.assertEqual([(w["tags"]["label"], w["time"]) for w in main], [(WALL["label"], WALL["time"]), (SKY_A["label"], SKY_A["time"])])
         self.assertEqual(main[0]["fields"], {"score": 55.5, "red_points": 1.0})
         self.assertEqual(hist[0]["fields"], {"hist": '{"hue":[1.0]}'})
@@ -84,18 +82,6 @@ class RescoreTests(unittest.TestCase):
         client = FakeClient([SKY_A, SKY_B])
         rescore.rescore(client, "cam", rank_sunset=lambda path, camera: None if path.endswith(SKY_B["label"]) else fake_rank_sunset(path))
         self.assertEqual(len(client.writes), 2)  # SKY_A's score + histogram
-
-    def test_drop_ranked_lists_then_deletes_only_the_old_ranked_points_and_pngs(self):
-        png = store.local_path(RANKED_WALL[0])
-        open(png, "w").close()
-        client = FakeClient([WALL, SKY_A, *RANKED_WALL])
-        rescore.drop_ranked(client, "cam")
-        self.assertFalse([q for q, _ in client.queries if q.startswith("DELETE")])
-        self.assertTrue(os.path.exists(png))
-        rescore.drop_ranked(client, "cam", delete=True)
-        self.assertEqual([q for q, _ in client.queries if q.startswith("DELETE")],
-                         [f"DELETE FROM {store.MEASUREMENT} WHERE camera = $camera AND label =~ /^1[12]_/"])
-        self.assertFalse(os.path.exists(png))
 
     def test_cleanup_lists_entries_whose_photo_is_gone_and_refuses_when_most_are(self):
         for p in (SKY_A, SKY_B):
