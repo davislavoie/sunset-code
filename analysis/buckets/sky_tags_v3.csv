@@ -202,6 +202,9 @@ bolton_summit_cam,2026-12-24,haze,haze,3 of 3,haze,100,none
 bolton_summit_cam,2026-12-25,overcast,grey,ruling (low),unusable,33,none
 bolton_summit_cam,2026-12-26,breakup,breakup,ruling (medium),overcast,85,some
 bolton_summit_cam,2026-12-27,cirrus,canvas,ruling (medium),cirrus,40,some
+bolton_summit_cam,2026-12-28,haze,haze,3 of 3,haze,100,none
+bolton_summit_cam,2026-12-29,unusable,unusable,ruling (medium),overcast,100,none
+bolton_summit_cam,2026-12-30,haze,haze,ruling (medium),haze,92,none
 btv_echo_cam,2025-05-17,breakup,breakup,3 of 3,breakup,87,some
 btv_echo_cam,2025-05-18,precip,grey,3 of 3,precip,100,none
 btv_echo_cam,2025-05-20,overcast,grey,3 of 3,overcast,97,none
@@ -588,6 +591,8 @@ btv_echo_cam,2026-12-22,mid_broken,canvas,ruling (medium),breakup,65,vivid
 btv_echo_cam,2026-12-23,overcast,grey,3 of 3,overcast,100,none
 btv_echo_cam,2026-12-26,cirrus,canvas,3 of 3,cirrus,70,some
 btv_echo_cam,2026-12-27,cirrus,canvas,ruling (high),unusable,40,vivid
+btv_echo_cam,2026-12-29,overcast,grey,3 of 3,overcast,92,none
+btv_echo_cam,2026-12-30,cirrus,canvas,3 of 3,overcast,38,some
 wcax_tower_sunrise,2026-08-26,mid_broken,canvas,ruling (medium),unusable,65,some
 wcax_tower_sunrise,2026-08-27,cirrus,canvas,3 of 3,unusable,65,vivid
 wcax_tower_sunrise,2026-08-28,breakup,breakup,ruling (high),unusable,45,some
@@ -707,6 +712,9 @@ wcax_tower_sunrise,2026-12-24,unusable,unusable,ruling (high),cirrus,42,none
 wcax_tower_sunrise,2026-12-25,unusable,unusable,ruling (high),unusable,93,none
 wcax_tower_sunrise,2026-12-26,cirrus,canvas,ruling (medium),unusable,19,some
 wcax_tower_sunrise,2026-12-27,cirrus,canvas,3 of 3,overcast,47,vivid
+wcax_tower_sunrise,2026-12-28,overcast,grey,ruling (medium),unusable,67,none
+wcax_tower_sunrise,2026-12-29,precip,grey,3 of 3,precip,100,none
+wcax_tower_sunrise,2026-12-30,precip,grey,3 of 3,precip,100,none
 wcax_tower_sunset,2026-08-26,cirrus,canvas,3 of 3,cirrus,62,vivid
 wcax_tower_sunset,2026-08-27,breakup,breakup,ruling (medium),mid_broken,63,vivid
 wcax_tower_sunset,2026-08-28,mid_broken,canvas,3 of 3,mid_broken,45,vivid
@@ -826,3 +834,6 @@ wcax_tower_sunset,2026-12-24,unusable,unusable,ruling (high),overcast,97,none
 wcax_tower_sunset,2026-12-25,overcast,grey,3 of 3,overcast,95,none
 wcax_tower_sunset,2026-12-26,breakup,breakup,3 of 3,breakup,82,some
 wcax_tower_sunset,2026-12-27,cirrus,canvas,ruling (medium),cirrus,78,some
+wcax_tower_sunset,2026-12-28,overcast,grey,3 of 3,overcast,98,none
+wcax_tower_sunset,2026-12-29,overcast,grey,3 of 3,overcast,100,none
+wcax_tower_sunset,2026-12-30,breakup,breakup,ruling (high),mid_broken,67,vivid

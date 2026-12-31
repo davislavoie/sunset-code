@@ -256,6 +256,13 @@ outcome prompt, no hint); `bench_report.py` scores it. Results in `bench/`. 46-5
   The Forecast tab's "camera sees ..." uses it (falls back to the vision read). Live = training features on 16
   random shots.
 
+- **Live sunset-type check, Dec 28-30** (the combined classifier went live Dec 28; it never saw these days).
+  Tagged with the v3 pipeline (label_set.py, batch b36: 3 Haiku votes, Opus on the 4 disputed days a19;
+  `sky_tags_v3.csv` now 838 days): **7 of 10 right** (70%, LOMO said 73%). Misses: btv Dec 30 called overcast at
+  27% (ref cirrus, 3 of 3); wcax sunrise Dec 28 cirrus vs overcast; wcax sunrise Dec 30 haze vs precip. Bolton Dec 29
+  is "unusable" (snow/ice on the lens all evening) and the classifier said haze 67%: it has no way to say "lens
+  blocked". Tiny sample; repeat around Jan 19 with `track`.
+
 ## Next steps (in order)
 
 1. Rate days with Quick rate (a few hundred), then refit the forecast against My ranking as the target.
