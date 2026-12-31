@@ -64,7 +64,7 @@ def by_day(day_points):
 
 
 def exclusion(point):
-    """Why a capture can't be a day's best shot, or None. Same rule as html_project/backend.py.
+    """Why a capture can't be a day's best shot, or None. The dashboard (html_project/backend.py) imports it.
     The HSV score decides everything else; a thumbs up overrides all of it."""
     thumb = point.get("thumb") or 0
     if thumb > 0:
@@ -78,12 +78,12 @@ def exclusion(point):
 
 # Glass lake (ai_analysis/reflect.py): a mirror-calm lake earns a small bump in the displayed score and when
 # the dashboard picks the day's best shot (html_project/backend.py applies it); the HSV score is untouched.
-# Here only for reflect.py's badge threshold. Same numbers as backend.py (which also skips grey (HSV < 10) and rainy shots).
+# The dashboard imports these numbers (and also skips grey (HSV < 10) and rainy shots); reflect.py uses them for its badge.
 GLASS_BONUS = ((0.45, 8), (0.35, 5))  # (mirror_score at least, points)
 
 
 # Days the camera was zoomed in on the sun: the HSV score maxed out, so the dashboard takes an offset off the
-# shown score. Same table as html_project/backend.py (keep in sync); an admin's Day-view setting (day_zoom) wins.
+# shown score. The dashboard imports it and zooms(); an admin's Day-view setting (day_zoom) wins.
 ZOOMED_DAYS = {
     "btv_echo_cam": dict.fromkeys(["2026-01-30", "2026-01-31", "2026-02-01", "2026-02-26"], -40),
     "wcax_tower_sunset": {"2026-09-14": -40, "2026-09-23": -15, "2026-09-24": -15, "2026-10-06": -15},

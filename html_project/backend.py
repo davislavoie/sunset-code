@@ -18,6 +18,7 @@ import threading
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the repo root, for ai_analysis
+from ai_analysis.store import GLASS_BONUS, exclusion, zooms as day_zoom_table  # noqa: E402  (one copy of the rules)
 from ai_analysis.weather import parse_env as parse_env_file  # noqa: E402
 
 app = Flask(__name__, static_folder=None)
@@ -89,7 +90,7 @@ def fetch_camera_data(camera_tag):
     sunset_data = []
     all_data = []
     days = {}  # date -> [(point, data_item)] for picking each day's best shot
-    zooms = {**ZOOMED_DAYS.get(camera_tag, {}), **day_zooms(camera_tag)}  # admin settings win over the defaults
+    zooms = day_zoom_table(client, camera_tag)  # ZOOMED_DAYS, overridden by the admin's Day-view settings
 
     for point in results.get_points():
         dt_utc = datetime.strptime(point["time"], "%Y-%m-%dT%H:%M:%SZ")
@@ -192,23 +193,7 @@ def breakdown_fields(point):
     return {k: point[k] for k in BREAKDOWN_FIELDS if point.get(k) is not None} if point.get("contrast") is not None else None
 
 
-def exclusion(point):
-    """Why a capture can't be a day's best shot, or None. Keep in sync with ai_analysis/store.py.
-    The HSV score decides everything else; a thumbs up overrides all of it."""
-    thumb = point.get("thumb") or 0
-    if thumb > 0:
-        return None
-    if thumb < 0:
-        return "thumbs down"
-    if point.get("view_blocked"):
-        return "same view as a thumbed-down shot"
-    return None
-
-
-# Glass lake (ai_analysis/reflect.py): mirror-calm lake shots get a small bump. Keep in sync with ai_analysis/store.py.
-GLASS_BONUS = ((0.45, 8), (0.35, 5))  # (mirror_score at least, points)
-
-
+# Glass lake (ai_analysis/reflect.py): mirror-calm lake shots get a small bump (GLASS_BONUS, from ai_analysis/store.py).
 GLASS_MIN_HSV = 10  # a calm lake mirroring a grey sky isn't a sunset; flat grey sky + lake also fools the detector
 
 
@@ -219,22 +204,7 @@ def glass_bonus(point):
     return next((pts for at, pts in GLASS_BONUS if mirror is not None and mirror >= at), 0)
 
 
-# Days the camera was zoomed in on the sun: the sky filled the frame (~3-4x zoom, ~10x the area), so the
-# HSV score maxed out at 100 (102-192 uncapped, like the best wide-view days). Shown score gets this offset.
-ZOOMED_DAYS = {
-    "btv_echo_cam": dict.fromkeys(["2026-01-30", "2026-01-31", "2026-02-01", "2026-02-26"], -40),
-    # 09-23, 09-24 and 10-06 are only slightly zoomed (~1.2-1.3x), so they get a smaller offset.
-    "wcax_tower_sunset": {"2026-09-14": -40, "2026-09-23": -15, "2026-09-24": -15, "2026-10-06": -15},
-}
-
-
 ZOOM_OFFSETS = (0, -15, -40)  # not zoomed, slightly zoomed (~1.2-1.3x), zoomed in on the sun (~3-4x)
-
-
-def day_zooms(camera):
-    """Zoom offsets set by an admin on the Day view (day_zoom measurement), {date: offset}."""
-    rows = client.query("SELECT zoom FROM day_zoom WHERE camera = $camera", bind_params={"camera": camera}).get_points()
-    return {r["time"][:10]: int(r["zoom"]) for r in rows}
 
 
 def shown_score(hsv, point, zoom=0):
@@ -328,9 +298,9 @@ def known_cameras():
 
 
 def fetch_camera_data_cached(camera_tag):
-    """One camera's dashboard data (cached CACHE_TTL); KeyError for a camera that isn't in InfluxDB."""
+    """One camera's dashboard data (cached CACHE_TTL); None for a camera that isn't in InfluxDB."""
     if camera_tag not in known_cameras():
-        raise KeyError(camera_tag)
+        return None
     now = time.time()
     entry = _cache.get(camera_tag)
     if entry and now - entry["ts"] < CACHE_TTL:
@@ -357,11 +327,7 @@ def admin_ping():
 
 @app.route("/api/cameras")
 def cameras():
-    camera_query = client.query("SHOW TAG VALUES FROM sunset_images WITH KEY = camera")
-    camera_tags = [point["value"] for point in camera_query.get_points()]
-    if not camera_tags:
-        camera_tags = ["btv_echo_cam"]
-    return jsonify(camera_tags)
+    return jsonify(sorted(known_cameras()) or ["btv_echo_cam"])
 
 
 @app.route("/api/data")
@@ -369,10 +335,8 @@ def data():
     camera = request.args.get("camera")
     if not camera:
         return jsonify({"error": "camera query param required"}), 400
-    try:
-        return jsonify(fetch_camera_data_cached(camera))
-    except KeyError:
-        return jsonify({"error": "unknown camera"}), 404
+    found = fetch_camera_data_cached(camera)
+    return jsonify(found) if found is not None else (jsonify({"error": "unknown camera"}), 404)
 
 
 # Photos on disk (the image server's folder, mounted read-only) and the small copies made from them.
@@ -473,15 +437,11 @@ def image_proxy():
     url = request.args.get("url")
     if not url:
         return jsonify({"error": "url query param required"}), 400
-    # Only proxy our own image server, otherwise this is an open proxy (SSRF).
-    allowed = urlsplit(IMAGE_BASE_URL)
-    target = urlsplit(url)
-    if not IMAGE_BASE_URL or (target.scheme, target.netloc) != (allowed.scheme, allowed.netloc):
-        return jsonify({"error": "url must point at IMAGE_BASE_URL"}), 400
-    # Photos only: a folder or any other file would hand out the Pictures tree on the dashboard's origin.
+    # Our own image server's photos only (picture_path): anything else is an open proxy (SSRF) or would hand out
+    # the Pictures folder on the dashboard's origin.
     src = picture_path(url)
     if src is None:
-        return jsonify({"error": "not a photo"}), 404
+        return jsonify({"error": "not one of our photos"}), 404
     mimetype = "image/png" if src.suffix.lower() == ".png" else "image/jpeg"
     if src.is_file():  # straight off the disk when it's mounted
         resp = send_file(src, mimetype=mimetype)
@@ -500,10 +460,10 @@ SUNSET_PAGE = re.compile(r"sunset/([A-Za-z0-9_-]+)/(\d{4}-\d{2}-\d{2})")
 def sunset_preview_tags(camera, date):
     """Open Graph tags so a shared /sunset/<camera>/<date> link unfurls with the photo.
     Crawlers don't run JavaScript, so these have to be in the HTML Flask sends."""
-    try:
-        ranked = fetch_camera_data_cached(camera)["ranked_images"]
-    except Exception:
+    found = fetch_camera_data_cached(camera)
+    if found is None:
         return None
+    ranked = found["ranked_images"]
     entry = next((r for r in ranked if r["Date"] == date), None)
     if not entry:
         return None
@@ -641,10 +601,7 @@ def vote():
     camera, date, frm, to = (body.get(k) for k in ("camera", "date", "from", "to"))
     if frm not in (-1, 0, 1) or to not in (-1, 0, 1) or frm == to or not isinstance(camera, str) or not isinstance(date, str):
         return jsonify({"error": "camera, date, and from/to (-1, 0 or 1, different) required"}), 400
-    try:
-        ranked = fetch_camera_data_cached(camera)["ranked_images"]
-    except KeyError:
-        ranked = []
+    ranked = (fetch_camera_data_cached(camera) or {}).get("ranked_images", [])
     if not any(r["Date"] == date for r in ranked):
         return jsonify({"error": "no such ranked day"}), 404  # keeps junk camera/date tags out of the database
     client.write_points([{"measurement": "sunset_votes", "tags": {"camera": camera, "date": date},
@@ -750,6 +707,23 @@ def dismiss_camera_request():
     return jsonify({"ok": True})
 
 
+def config_error(values):
+    """Why these camera settings would break the capture container, or None. It reads LAT/LON/ALTITUDE with
+    float() at start, so a bad one crash-loops it; a line break would add lines to the .env file."""
+    for key, value in values.items():
+        if not isinstance(value, (str, int, float)) or "\n" in str(value) or "\r" in str(value):
+            return f"{key} must be one line of text"
+    for key in ("LAT", "LON", "ALTITUDE"):
+        if key in values:
+            try:
+                float(values[key])
+            except ValueError:
+                return f"{key} must be a number, like 44.48"
+    if "MODE" in values and values["MODE"] not in ("sunset", "sunrise"):
+        return "MODE must be sunset or sunrise"
+    return None
+
+
 @app.route("/api/admin/camera-configs", methods=["POST"])
 def add_camera_config():
     """Create a new camera configuration file."""
@@ -759,6 +733,8 @@ def add_camera_config():
     for field in required_fields:
         if field not in data:
             return jsonify({"error": f"Missing required field: {field}"}), 400
+    if err := config_error({k: data[k] for k in required_fields}):
+        return jsonify({"error": err}), 400
 
     camera_tag = data["CAMERA_TAG"]
     if not re.match(r"^[a-zA-Z0-9_-]+$", camera_tag):
@@ -791,6 +767,8 @@ def update_camera_config(camera_tag):
 
     if not filepath.exists():
         return jsonify({"error": f"Config file {filename} not found"}), 404
+    if err := config_error({k: data[k] for k in editable_fields if k in data}):
+        return jsonify({"error": err}), 400
 
     try:
         # Read existing config

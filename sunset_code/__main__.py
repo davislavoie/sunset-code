@@ -36,6 +36,7 @@ def main(youtube_url, lat, lon, altitude, timezone_str, camera_tag, mode='sunset
             minute_capture(photo_interval, epoch_time, minutes, youtube_url, camera_tag, best)
             continue
 
+        photo_filename = None  # set before the try: the except prints it even when get_photo raised
         try:
             frame, photo_filename = get_photo(photo_interval, youtube_url, camera_tag)
 

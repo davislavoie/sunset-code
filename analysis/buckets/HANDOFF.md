@@ -126,7 +126,7 @@ curl -sG localhost:8086/query --data-urlencode db=sunset_images \
 ### Done 2026-12-27 (commit `0de6541`, deployed)
 
 - **Forecast history fixed:** `predict.WINDOW` includes the `13_*_best` minute frames, and daily bests and shot
-  scores take the zoom offset (`store.ZOOMED_DAYS` + `day_zoom`; keep `store.ZOOMED_DAYS` in sync with backend.py).
+  scores take the zoom offset (`store.ZOOMED_DAYS` + `day_zoom`; since 2026-12-31 the dashboard imports them from store.py).
   `train_live.py` reads `analysis_export/day_zoom.json` (export it with the other two).
   `predict --refill --since 2026-12-16` ran; older forecasts were left as made.
 - **Retrained** with the complete fan history and the fixed targets (still trained through 2026-12-15, since
@@ -262,6 +262,20 @@ outcome prompt, no hint); `bench_report.py` scores it. Results in `bench/`. 46-5
   27% (ref cirrus, 3 of 3); wcax sunrise Dec 28 cirrus vs overcast; wcax sunrise Dec 30 haze vs precip. Bolton Dec 29
   is "unusable" (snow/ice on the lens all evening) and the classifier said haze 67%: it has no way to say "lens
   blocked". Tiny sample; repeat around Jan 19 with `track`.
+
+- **Fresh audit** (`analysis_export/AUDIT_2026-12-31.md`, gitignored): healthy; fixed 1-8, deployed:
+  - 1: a raising frame grab crashed the capture cycle (`photo_filename` unset in the except) and lost the
+    night's minute-frame best; now it logs and carries on (checked: the old code dies, the new one finishes).
+  - 2: Admin → Config refuses settings that would crash-loop a capture container (non-number LAT/LON/ALTITUDE,
+    MODE not sunset/sunrise, line breaks): `config_error`.
+  - 3: the dashboard imports `exclusion`, `GLASS_BONUS` and `zooms` (ZOOMED_DAYS + day_zoom) from
+    `ai_analysis/store.py`; no more hand-synced copies.
+  - 4: watch runs `predict.fill` for the last 3 days only (was every day of history each pass, 4.2 s for btv).
+  - 5, 6: `imageserver/test_serve.py`; the image server sends the cache-forever header only with a 200.
+  - 7, 8: `/api/data` no longer turns internal KeyErrors into "unknown camera"; `/api/cameras` and the image
+    proxy lost their duplicate checks.
+  - Not done (9): the bad-view rule still rereads every capture each pass (4.6 s for btv); fine at this load.
+  - Correction: the midday call does not read the whole history each pass (only `track` does).
 
 ## Next steps (in order)
 

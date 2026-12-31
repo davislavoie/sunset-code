@@ -169,6 +169,16 @@ class Hardening(unittest.TestCase):
                 self.assertEqual(get(url), 404, url)
 
 
+class ConfigCheck(unittest.TestCase):
+    """Audit 2026-12-31 item 2: settings that would crash-loop a capture container are refused."""
+
+    def test_bad_camera_settings_are_refused(self):
+        ok = {"LAT": "44.48", "LON": -73.2, "ALTITUDE": "100", "MODE": "sunset", "YOUTUBE_URL": "https://x"}
+        self.assertIsNone(backend.config_error(ok))
+        for bad in ({"LAT": "44,5"}, {"MODE": "dusk"}, {"YOUTUBE_URL": "https://x\nINFLUXDB_HOST=evil"}, {"LON": None}):
+            self.assertIsNotNone(backend.config_error({**ok, **bad}), bad)
+
+
 class ThumbCache(unittest.TestCase):
     """Audit 2026-12-26 items 14 and 15."""
 

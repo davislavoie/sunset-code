@@ -107,6 +107,7 @@ On Windows PowerShell set `$env:IMAGE_BASE_URL = "http://<image-host>:8080"` fir
 cd html_project/frontend && npm test                                  # scorer, forecast, my ranking, zoom, CSV
 python -m unittest discover -s ai_analysis -t . -p 'test_*.py'        # ai_analysis (no model or database needed)
 python -m unittest html_project.test_backend                          # needs Flask (run it in the dashboard image)
+python -m unittest imageserver.test_serve                             # the image server serves photos only
 ```
 
 ## Known rough edges

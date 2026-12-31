@@ -31,7 +31,7 @@ import argparse
 import logging
 import os
 import time
-from datetime import date
+from datetime import date, timedelta
 
 import requests
 from influxdb import InfluxDBClient
@@ -79,7 +79,8 @@ def watch(_args):
                      lambda: skyfuse.fill(client, camera, recent="1d", refill=True),
                      lambda: sky1h.fill(client, camera, recent="1d", refill=True),
                      lambda: midday.fill(client, camera),
-                     lambda: predict.fill(client, camera),
+                     # Only recent days: older forecasts stay as made (history is still read for percentiles).
+                     lambda: predict.fill(client, camera, since=date.today() - timedelta(days=3)),
                      lambda: views.fill_fingerprints(client, camera, recent=RECENT), lambda: reflect.fill(client, camera, recent=RECENT)]
             steps.append(lambda: views.apply_bad_views(client, camera))
             for step in steps:
