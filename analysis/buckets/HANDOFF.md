@@ -277,6 +277,21 @@ outcome prompt, no hint); `bench_report.py` scores it. Results in `bench/`. 46-5
   - Not done (9): the bad-view rule still rereads every capture each pass (4.6 s for btv); fine at this load.
   - Correction: the midday call does not read the whole history each pass (only `track` does).
 
+- **Dashboard bug hunt** (headless Chromium in `~/.cache/sunset-venv` + `~/.cache/ms-playwright`; every page and
+  tab on desktop and iPhone size, then a click-through with all non-GET requests blocked). No JavaScript errors
+  anywhere. Fixed and deployed:
+  - Quick rate: Ctrl/Cmd/Alt+1-5 (switching browser tabs) also rated the day, and a held key rated several.
+  - Calendar: a bad `date=` (2026-13-45 showed Feb 14 2027) or `view=` (blank page) falls back to the default.
+  - Score tracker: phone date labels overlapped (`monthTicks(..., maxTicks)`); "Total images" is "Days".
+  - Day view colour breakdown: "Pink/Purple 1.1 pts" wrapped into two broken lines.
+  - API: JSON bodies that aren't objects (`[1]`, `"x"`, bad JSON) gave 500 on /api/vote, /api/camera-requests
+    and the admin writes (`json_body()`); /api/hist without a valid `ts` gave 500. Now 400s, with a test.
+  - Frontend tests: `npm test` needs `sunset_code/hsv_score.json`, outside the Docker build context:
+    `docker build --target frontend -t sunset-frontend-test . && docker run --rm -v "$PWD/sunset_code":/sunset_code:ro sunset-frontend-test npm test`
+    (19 pass).
+  - Open: btv 2026-04-23 has 10 captures whose photos were deleted (broken tile in the Year view; `cleanup`
+    lists them). `python -m ai_analysis cleanup --camera btv_echo_cam --delete` removes the rows; not run.
+
 ## Next steps (in order)
 
 1. Rate days with Quick rate (a few hundred), then refit the forecast against My ranking as the target.

@@ -2129,7 +2129,8 @@ a.nav-btn { text-decoration: none; }
 /* ---- Color breakdown bars ---- */
 .score-breakdown-bars { display: flex; flex-direction: column; gap: 6px; }
 .breakdown-row { display: flex; flex-direction: column; gap: 4px; font-size: 0.9em; margin-bottom: 6px; }
-.breakdown-head { display: flex; justify-content: space-between; align-items: baseline; }
+.breakdown-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.breakdown-label, .breakdown-value { white-space: nowrap; }
 .breakdown-label { color: var(--text-secondary); }
 .breakdown-label i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
 .breakdown-detail { color: var(--text-muted); font-size: 0.85em; font-variant-numeric: tabular-nums; }

@@ -56,6 +56,13 @@ def require_admin():
     return Response("Admin password required", 401, {"WWW-Authenticate": 'Basic realm="Sunsets admin"'})
 
 
+def json_body():
+    """The request's JSON object, or {} for anything else (no body, a list, a string, bad JSON): every handler
+    then answers 400 from its own field checks instead of crashing with a 500."""
+    body = request.get_json(silent=True)
+    return body if isinstance(body, dict) else {}
+
+
 # Config directory - check /app/config first (Docker mount), fallback to relative path
 def get_config_dir():
     docker_path = Path("/app/config")
@@ -500,7 +507,7 @@ def frontend(path):
 @app.route("/api/admin/zoom", methods=["POST"])
 def set_zoom():
     """Set a day's zoom offset (0, -15 or -40) for one camera; it replaces any ZOOMED_DAYS default."""
-    body = request.json or {}
+    body = json_body()
     camera, date, zoom = body.get("camera"), body.get("date"), body.get("zoom")
     if zoom not in ZOOM_OFFSETS or not isinstance(camera, str):
         return jsonify({"error": f"camera and zoom (one of {ZOOM_OFFSETS}) required"}), 400
@@ -519,7 +526,7 @@ def set_thumb():
     """Thumbs up (1), down (-1) or clear (0) one capture. bad_view with a thumbs down also
     rules out every near-identical shot from that camera (ai_analysis applies it within ~10 min,
     and re-picks affected days' best shots)."""
-    body = request.json or {}
+    body = json_body()
     camera, label, ts, thumb = (body.get(k) for k in ("camera", "label", "ts", "thumb"))
     if thumb not in (-1, 0, 1) or not all(isinstance(v, str) for v in (camera, label, ts)):
         return jsonify({"error": "camera, label, ts and thumb (-1, 0 or 1) required"}), 400
@@ -557,7 +564,7 @@ def my_ranks():
 def set_my_rank():
     """Set (or with score -1, clear) the chosen frame and score for one camera-day.
     One point per camera-day at that day's midnight UTC, so a new pick overwrites the old."""
-    body = request.json or {}
+    body = json_body()
     camera, date, ts, label, url, score = (body.get(k) for k in ("camera", "date", "ts", "label", "url", "score"))
     if not all(isinstance(v, str) for v in (camera, date, ts, label, url)) or not isinstance(score, (int, float)) \
             or not -1 <= score <= 100:
@@ -597,7 +604,7 @@ def votes():
 @app.route("/api/vote", methods=["POST"])
 def vote():
     """Change this browser's vote on a ranked day from `from` to `to` (1 up, -1 down, 0 none); returns the day's totals."""
-    body = request.json or {}
+    body = json_body()
     camera, date, frm, to = (body.get(k) for k in ("camera", "date", "from", "to"))
     if frm not in (-1, 0, 1) or to not in (-1, 0, 1) or frm == to or not isinstance(camera, str) or not isinstance(date, str):
         return jsonify({"error": "camera, date, and from/to (-1, 0 or 1, different) required"}), 400
@@ -677,7 +684,7 @@ def pending_requests():
 @app.route("/api/camera-requests", methods=["POST"])
 def request_camera():
     """Anyone can ask for a camera to be added; nothing changes until an admin adds it on the Config page."""
-    body = request.json or {}
+    body = json_body()
     fields = {k: str(body.get(k) or "").strip()[:limit] for k, limit in REQUEST_FIELDS.items()}
     if not fields["stream_url"].startswith(("http://", "https://")):
         return jsonify({"error": "A stream or webcam link (http/https) is required"}), 400
@@ -697,7 +704,7 @@ def camera_requests():
 
 @app.route("/api/admin/camera-requests/dismiss", methods=["POST"])
 def dismiss_camera_request():
-    rid = (request.json or {}).get("id")
+    rid = json_body().get("id")
     match = [r for r in client.query("SELECT * FROM camera_requests").get_points() if r["time"] == rid]
     if not match:
         return jsonify({"error": "No such request"}), 404
@@ -727,7 +734,7 @@ def config_error(values):
 @app.route("/api/admin/camera-configs", methods=["POST"])
 def add_camera_config():
     """Create a new camera configuration file."""
-    data = request.json
+    data = json_body()
     required_fields = ["CAMERA_TAG", "YOUTUBE_URL", "LAT", "LON", "ALTITUDE", "TIMEZONE", "MODE"]
 
     for field in required_fields:
@@ -759,7 +766,7 @@ def add_camera_config():
 @app.route("/api/admin/camera-configs/<camera_tag>", methods=["PUT"])
 def update_camera_config(camera_tag):
     """Update an existing camera configuration file."""
-    data = request.json
+    data = json_body()
     editable_fields = ["YOUTUBE_URL", "LAT", "LON", "ALTITUDE", "TIMEZONE", "MODE"]
 
     filename = f"{camera_tag}.env"
@@ -812,7 +819,7 @@ def delete_camera_config(camera_tag):
 @app.route("/api/admin/add-compose-service", methods=["POST"])
 def add_compose_service():
     """Add a new capture service to the docker-compose file."""
-    data = request.json
+    data = json_body()
     camera_tag = data.get("camera_tag")
 
     if not camera_tag:
@@ -894,6 +901,10 @@ def get_minutes():
 @app.route("/api/hist")
 def get_hist():
     """A capture's sky histograms (hue / saturation / value shares), stored by the pipeline in sunset_hist."""
+    try:
+        datetime.strptime(request.args.get("ts", ""), "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        return jsonify({"error": "ts must look like 2025-05-16T22:17:26Z"}), 400
     found = list(client.query("SELECT hist FROM sunset_hist WHERE camera = $camera AND time = $ts",
                               bind_params={"camera": request.args.get("camera", ""), "ts": request.args.get("ts", "")}).get_points())
     if not found:

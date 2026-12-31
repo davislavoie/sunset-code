@@ -57,7 +57,8 @@ export default function QuickRate({ rows, frames, skyTypes, save, onDone }) {
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.target.closest?.("input, textarea")) return;
+      // Not while typing, holding a key down, or pressing a shortcut (Ctrl/Cmd+1 switches browser tabs).
+      if (e.target.closest?.("input, textarea") || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
       const n = Number(e.key);
       if (n >= 1 && n <= 5) rate(LEVELS[n - 1][0]);
       else if (e.key === "s" || e.key === "ArrowRight") skip();

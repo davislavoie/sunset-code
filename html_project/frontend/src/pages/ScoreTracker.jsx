@@ -18,6 +18,7 @@ import { horizonOf, summary } from "../forecast.js";
 import { ForecastSummary } from "../Forecast.jsx";
 import Img, { SIZES } from "../Img.jsx";
 import ScoreOverlay from "../ScoreOverlay.jsx";
+import useMobile from "../useMobile.js";
 import ScoreHistogram from "./ScoreHistogram.jsx";
 import ScoreScatter from "./ScoreScatter.jsx";
 
@@ -31,7 +32,8 @@ export default function ScoreTracker({ data, camera }) {
     rows.map((row) => ({ date: new Date(row.dt_local), score: row.Score, value: row.Score, row })).sort((a, b) => a.date - b.date),
   ), [rows]);
 
-  const xTicks = useMemo(() => (points.length ? monthTicks(points[0].date, points.at(-1).date) : {}), [points]);
+  const mobile = useMobile();
+  const xTicks = useMemo(() => (points.length ? monthTicks(points[0].date, points.at(-1).date, mobile ? 5 : 14) : {}), [points, mobile]);
 
   const header = (
     <>
@@ -113,7 +115,7 @@ export default function ScoreTracker({ data, camera }) {
         <Stat label="Average Score" value={Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)} />
         <Stat label="Highest Score" value={Math.round(Math.max(...scores))} />
         <Stat label="Lowest Score" value={Math.round(Math.min(...scores))} />
-        <Stat label="Total Images" value={rows.length} />
+        <Stat label="Days" value={rows.length} />
       </div>
       {/* How often each forecast shot called the day right (moved off the phone Day view). */}
       <h4>Forecast accuracy</h4>

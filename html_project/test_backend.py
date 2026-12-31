@@ -169,6 +169,18 @@ class Hardening(unittest.TestCase):
                 self.assertEqual(get(url), 404, url)
 
 
+class BadRequests(unittest.TestCase):
+    """Malformed requests get a 400, not a 500 (bug hunt 2026-12-31)."""
+
+    def test_json_that_is_not_an_object_and_a_missing_hist_timestamp(self):
+        app = backend.app.test_client()
+        for body in ("[1, 2]", '"x"', "not json"):
+            self.assertEqual(app.post("/api/vote", data=body, content_type="application/json").status_code, 400, body)
+            self.assertEqual(app.post("/api/camera-requests", data=body, content_type="application/json").status_code, 400, body)
+        self.assertEqual(app.get("/api/hist").status_code, 400)
+        self.assertEqual(app.get("/api/hist?camera=cam&ts=yesterday").status_code, 400)
+
+
 class ConfigCheck(unittest.TestCase):
     """Audit 2026-12-31 item 2: settings that would crash-loop a capture container are refused."""
 

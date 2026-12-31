@@ -43,6 +43,8 @@ function shiftDate(isoStr, { days = 0, months = 0, years = 0 }) {
   return toISODate(d);
 }
 
+const isRealDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && toISODate(fromISODate(s)) === s;
+
 const isoFor = (year, month, day) =>
   `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 
@@ -73,8 +75,11 @@ export default function Calendar({ data, camera, onLoadToHsv, admin = false }) {
   }
 
   // Opens on the latest finished sunset (one with a ranked best shot).
-  const view = params.get("view") || "day";
-  const date = params.get("date") || [...rankedByDate.keys()].sort().at(-1) || [...byDate.keys()].sort().at(-1);
+  // A view or date the URL got wrong (a typo, a hand-edited link) falls back to the default instead of an
+  // empty page or a rolled-over date (2026-13-45 would show as February 2027).
+  const view = VIEWS.some(([key]) => key === params.get("view")) ? params.get("view") : "day";
+  const asked = params.get("date");
+  const date = (asked && isRealDate(asked) && asked) || [...rankedByDate.keys()].sort().at(-1) || [...byDate.keys()].sort().at(-1);
   const expanded = params.get("open");
 
   const update = (changes) =>
