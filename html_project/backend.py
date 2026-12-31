@@ -118,6 +118,7 @@ def fetch_camera_data(camera_tag):
             "Forecast": forecast_fields(point),
             "Sky": sky_fields(point),
             "SkyType": sky_type_fields(point),
+            "Sky1h": sky1h_fields(point),
             "Horizon": point.get("horizon"),  # where rank_sunset cut the sky (share of the height)
         }
 
@@ -293,6 +294,17 @@ def sky_type_fields(point):
         out["chance"] = None
     out["vision"] = point.get("sky_type_vision")
     return out
+
+
+def sky1h_fields(point):
+    """The combined read of the 1h shot's sky (ai_analysis/sky1h.py), or None."""
+    if not point.get("sky1h_bucket"):
+        return None
+    try:
+        chance = json.loads(point.get("sky1h_probs") or "{}").get(point["sky1h_bucket"])
+    except ValueError:
+        chance = None
+    return {"type": point.get("sky1h_type"), "bucket": point["sky1h_bucket"], "chance": chance}
 
 
 def sky_fields(point):

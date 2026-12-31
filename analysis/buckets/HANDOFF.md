@@ -246,13 +246,22 @@ outcome prompt, no hint); `bench_report.py` scores it. Results in `bench/`. 46-5
     `tests/sunset_process_testing.py` (the only user), and the backend uses `ai_analysis.weather.parse_env`.
   - Tests: backend 21, ai_analysis 69, all pass.
 
+### Night of 2026-12-30
+
+- **Combined 1h sky read live** (`ai_analysis/sky1h.py`, `sky1h_model.json`, fitted by `fuse1h.py --write` on the
+  690 v3-voted days): GOES, METAR, HSV, texture and the vision quality read of the 1h shot. LOMO 64.9% vs the
+  vision model's 54.5% (79% on unanimous days). Fields `sky1h_type/bucket/probs` on the 1h shot; the shot's own
+  `sky_type` stays the vision read because the bucket forecast was trained on it. Watch refills the last day each
+  pass; history filled (`python -m ai_analysis sky1h --camera all`: 796 shots; in-sample on training days).
+  The Forecast tab's "camera sees ..." uses it (falls back to the vision read). Live = training features on 16
+  random shots.
+
 ## Next steps (in order)
 
 1. Rate days with Quick rate (a few hundred), then refit the forecast against My ranking as the target.
 2. After ~3 weeks: `python -m ai_analysis track`: is "good" from the midday call right about half the time?
    Does the combined sunset type match new hand tags (re-tag with `label_set.py` + `jobs/` + `votes.py`)?
 3. The 2026-12-26 audit is fully done.
-4. Optional: the combined 1h sky read for the Forecast tab's "what the camera sees at 1h" (fuse1h.py, 65% vs 55%).
 
 ## Older next steps
 

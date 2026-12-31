@@ -97,7 +97,7 @@ export function ForecastCard({ date, dayImages, allData, event = "sunset" }) {
                   <Bubble tone={CALL_TONE[f.call] ?? ""}>{f.call}</Bubble>
                 </td>
                 <td data-label="Sky bucket">
-                  <BucketCell forecast={f} seen={horizonOf(img.Label) === "02_1h_pre" ? img.SkyType : null} />
+                  <BucketCell forecast={f} seen={horizonOf(img.Label) === "02_1h_pre" ? img.Sky1h ?? img.SkyType : null} />
                 </td>
                 <td data-label="Accuracy">
                   {acc ? (

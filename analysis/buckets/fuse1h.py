@@ -1,8 +1,12 @@
 """How well can the sky at the 1h-before shot be typed from every source, against the v3 votes' type_a?
 Compared with the vision model's own 1h read (skytype.py), which feeds the bucket forecast.
 
-    python analysis/buckets/fuse1h.py
+    python analysis/buckets/fuse1h.py            # leave-one-month-out check
+    python analysis/buckets/fuse1h.py --write    # fit on every labelled day -> ai_analysis/sky1h_model.json
+
+Features come from ai_analysis/sky1h.features, exactly as live; photo texture from the imgfeat.py cache.
 """
+import argparse
 import csv
 import json
 import sys
@@ -14,8 +18,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).parent))
-from ai_analysis import skyfeat, skyfuse, skytype, store  # noqa: E402
+from ai_analysis import sky1h, skyfuse, skytype, store  # noqa: E402
 from fuse import IMGFEAT, V3, fit, load_points, to_buckets  # noqa: E402
+from train_live import export_tree  # noqa: E402
 
 
 def votes_a():
@@ -29,23 +34,16 @@ def votes_a():
     return out
 
 
-def features(p, tx, camera, day):
-    x = {k: skyfuse.num(p.get(k)) for k in skyfuse.GOES + ["obs_cloud", "obs_ceiling_ft", "obs_visibility_mi", "obs_rh"]}
-    x.update(skyfuse.metar(p))
-    x.update({k: skyfuse.num(p.get(k)) for k in skyfuse.HSV + skyfuse.SKY + ["horizon_lift"]})
-    x.update({f"tx_{k}": skyfuse.num(tx.get(k)) for k in skyfeat.NAMES})
-    x["season_s"], x["season_c"] = np.sin(2 * np.pi * day.month / 12), np.cos(2 * np.pi * day.month / 12)
-    for c in skyfuse.CAMS:
-        x[f"cam_{c}"] = float(camera == c)
-    return x
-
-
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--write", action="store_true", help="also fit on every labelled day and write sky1h_model.json")
+    args = ap.parse_args()
     cache = json.loads(IMGFEAT.read_text())
     va = votes_a()
     rows, soft, vis, keys = [], [], [], []
-    for camera in skyfuse.CAMS[:3]:  # sunset cameras: the sunrise camera's 1h shot is dark
-        pts = [p for p in load_points() if p["camera"] == camera]
+    points = load_points()
+    for camera in sky1h.CAMS:
+        pts = [p for p in points if p["camera"] == camera]
         for day, dp in store.by_day(pts).items():
             one_h = next((p for p in dp if p["label"].startswith("02_1h_pre")), None)
             v = va.get((camera, str(day)))
@@ -54,7 +52,7 @@ def main():
             top, n = v.most_common(1)[0]
             if skytype.BUCKET[top] not in skytype.BUCKETS:
                 continue
-            rows.append(features(one_h, cache.get(one_h["url"], {}), camera, day))
+            rows.append(sky1h.features(one_h, cache.get(one_h["url"], {}), camera, day))
             soft.append({t: c / sum(v.values()) for t, c in v.items() if skytype.BUCKET[t] in skytype.BUCKETS})
             vis.append(skytype.BUCKET.get(one_h.get("sky_type")) if (one_h.get("sky_type_model") or "").startswith("qwen") else None)
             keys.append((camera, str(day), top, n))
@@ -85,6 +83,18 @@ def main():
                        ("combined, unanimous days", pred, unanimous)):
         rec = " ".join(f"{b} {np.mean(p[m & (y == b)] == b):.2f}" for b in skytype.BUCKETS if (m & (y == b)).any())
         print(f"{name:26s} acc {np.mean(p[m] == y[m]):.3f} (n {m.sum()})  {rec}")
+    if args.write:
+        clf = fit(X, t, soft)
+        classes = list(clf.classes_)
+        model = {"features": names, "trained_days": len(keys), "labels": "v3 votes type_a",
+                 "classifier": {"classes": classes, "baseline": [float(v) for v in np.ravel(clf._baseline_prediction)],
+                                "trees": [[export_tree(it[k]) for it in clf._predictors] for k in range(len(classes))]}}
+        # The plain-Python evaluator must agree with scikit-learn.
+        sk = to_buckets(clf, X)
+        mine = np.array([skyfuse.classify(model, dict(zip(names, row)))[0] for row in X], dtype=object)
+        assert (sk == mine).mean() > 0.995, (sk == mine).mean()
+        sky1h.MODEL_FILE.write_text(json.dumps(model, separators=(",", ":")))
+        print(f"wrote {sky1h.MODEL_FILE} ({sky1h.MODEL_FILE.stat().st_size // 1024} KB) from {len(keys)} days")
 
 
 if __name__ == "__main__":
