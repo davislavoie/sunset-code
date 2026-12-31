@@ -192,6 +192,9 @@ export default function App() {
         </div>
       </aside>
 
+      {/* Phones: the open sidebar covers the page and the tabs; a tap beside it closes it (CSS shows this only there). */}
+      <div className="sidebar-backdrop" aria-hidden="true" onClick={() => setCollapsed(true)} />
+
       {/* Phones only: the sidebar slides off screen there, so this floating button brings it back. */}
       <Tip label="Expand sidebar" side="right">
         <button

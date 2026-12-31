@@ -286,6 +286,10 @@ outcome prompt, no hint); `bench_report.py` scores it. Results in `bench/`. 46-5
   - Day view colour breakdown: "Pink/Purple 1.1 pts" wrapped into two broken lines.
   - API: JSON bodies that aren't objects (`[1]`, `"x"`, bad JSON) gave 500 on /api/vote, /api/camera-requests
     and the admin writes (`json_body()`); /api/hist without a valid `ts` gave 500. Now 400s, with a test.
+  - Phone: the More menu had no way to close but its Collapse button (taps beside it went to the page, and it
+    covered the Best/Stats tabs); now a dimmed backdrop closes it.
+  - Day view: arrow keys under the fullscreen photo changed the shot hidden behind it; Alt/Ctrl/Cmd+arrows
+    (Alt+Left = Back) stepped it too.
   - Frontend tests: `npm test` needs `sunset_code/hsv_score.json`, outside the Docker build context:
     `docker build --target frontend -t sunset-frontend-test . && docker run --rm -v "$PWD/sunset_code":/sunset_code:ro sunset-frontend-test npm test`
     (19 pass).

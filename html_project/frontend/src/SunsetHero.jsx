@@ -22,6 +22,8 @@ export default function SunsetHero({ shots, index, onSelect, best, camera, date 
   useEffect(() => {
     const onKey = (e) => {
       if (e.target.closest("input, textarea, select, [contenteditable]")) return;
+      // Not under the fullscreen photo (closing it would show a different shot) or with Alt/Ctrl/Cmd (Alt+Left is Back).
+      if (document.querySelector(".lightbox-overlay.open") || e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === "ArrowLeft") step(-1);
       if (e.key === "ArrowRight") step(1);
     };

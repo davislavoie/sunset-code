@@ -2799,7 +2799,7 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
 }
 
 /* ---------- Phone navigation: camera bar on top, tabs at the bottom ---------- */
-.mobile-top, .mobile-tabs { display: none; }
+.mobile-top, .mobile-tabs, .sidebar-backdrop { display: none; }
 @media (max-width: 768px) {
   .expand-btn { display: none !important; }
   .mobile-top {
@@ -2822,8 +2822,11 @@ main#content.is-stale { opacity: 0.5; pointer-events: none; }
   }
   .mobile-tabs .active { color: var(--sun); }
   main#content { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
-  /* The sidebar (via More) opens over the tabs. */
+  /* The sidebar (via More) opens over the tabs; tapping the dimmed page beside it closes it. */
   .sidebar { z-index: 30; }
+  .layout:not(.sidebar-collapsed) .sidebar-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 29; background: rgb(0 0 0 / 0.35);
+  }
 }
 
 /* ---------- Phones: Ranked images as a photo grid ---------- */
